@@ -1,0 +1,83 @@
+<section class="page">
+  <header class="page__head">
+    <h1>03 · Components</h1>
+    <p>One small task — a reusable <code>&lt;app-rating-card&gt;</code> — that exercises all <strong>14 component concepts</strong>. Interact below, watch the lifecycle log on the right, then skim the syntax map.</p>
+  </header>
+
+  <div class="layout">
+    <div class="main">
+
+      <!-- ============ LIVE DEMO ============ -->
+      <section class="block">
+        <h2 class="h2">▶ Live demo</h2>
+        <div class="cards">
+          <app-rating-card
+            #movie="ratingCard"
+            title="Interstellar"
+            [max]="5"
+            (rated)="onRated('Interstellar', $event)"
+          >
+            <span badge>🎬</span>
+            Rate this movie.
+            <span footer>exportAs ref reads live: {{ movie.value() }}★</span>
+          </app-rating-card>
+
+          <app-rating-card
+            title="Pizza place"
+            [max]="5"
+            (rated)="onRated('Pizza place', $event)"
+          >
+            <span badge>🍕</span>
+            How was the food?
+            <span footer>Hover me — the host class changes.</span>
+          </app-rating-card>
+        </div>
+
+        <p class="lastrated">Last <code>(rated)</code> output received → <strong>{{ lastRated() }}</strong></p>
+
+        <div class="dyn">
+          <button class="btn" (click)="addDynamic()">+ Add card programmatically</button>
+          <button class="btn btn--ghost" (click)="clearDynamic()">Clear dynamic</button>
+          <div class="dyn__slot"><ng-container #slot></ng-container></div>
+        </div>
+      </section>
+
+      <!-- ============ 14 CONCEPT SYNTAX MAP ============ -->
+      <section class="block">
+        <h2 class="h2">🗺️ The 14 concepts — syntax map</h2>
+        <div class="grid">
+          @for (c of concepts; track c.no) {
+            <article class="cc">
+              <div class="cc__top"><span class="cc__no">{{ c.no }}</span><h3 class="cc__name">{{ c.name }}</h3></div>
+              <p class="cc__note">{{ c.note }}</p>
+              <pre><code>{{ c.code }}</code></pre>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- ============ ANGULAR ELEMENTS ============ -->
+      <section class="block">
+        <h2 class="h2">🧩 Angular Elements — overview (concept 14)</h2>
+        <p class="lead">Package this same component as a browser-native custom element — usable in any HTML, framework-free. (Needs the <code>&#64;angular/elements</code> package; shown here as reference.)</p>
+        <pre class="wide"><code>{{ elementsSnippet }}</code></pre>
+      </section>
+
+    </div>
+
+    <!-- ============ LIFECYCLE / EVENT LOG ============ -->
+    <aside class="console">
+      <div class="console__head">
+        <span>Lifecycle &amp; event log</span>
+        <button class="clear" (click)="log.clear()">Clear</button>
+      </div>
+      <div class="console__body">
+        @for (line of log.lines(); track $index) {
+          <div class="console__line">{{ line }}</div>
+        } @empty {
+          <div class="console__empty">Click stars / add a card →</div>
+        }
+      </div>
+    </aside>
+  </div>
+</section>

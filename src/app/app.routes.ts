@@ -10,6 +10,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/02-javascript/javascript').then((m) => m.JsConcepts),
   },
+  {
+    path: 'components',
+    loadComponent: () =>
+      import('./features/03-components/components').then((m) => m.Components),
+  },
 
   // Every not-yet-built topic → the shared placeholder page.
   // `data.topic` is bound to the component's `topic` input via
