@@ -1,10 +1,25 @@
 import { Routes } from '@angular/router';
+import { TOPICS } from './core/topics';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'javascript' },
+
+  // Built modules (real components, lazy-loaded).
   {
     path: 'javascript',
     loadComponent: () =>
       import('./features/02-javascript/javascript').then((m) => m.JsConcepts),
   },
+
+  // Every not-yet-built topic → the shared placeholder page.
+  // `data.topic` is bound to the component's `topic` input via
+  // withComponentInputBinding() (see app.config.ts).
+  ...TOPICS.filter((t) => !t.done).map((t) => ({
+    path: t.path,
+    loadComponent: () =>
+      import('./shared/components/placeholder/placeholder').then((m) => m.Placeholder),
+    data: { topic: t },
+  })),
+
+  { path: '**', redirectTo: 'javascript' },
 ];

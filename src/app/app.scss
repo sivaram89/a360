@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.shell__side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.shell__main {
+  min-width: 0; /* let wide content scroll instead of stretching the grid */
+  background: #f7f7fb;
+}
+
+@media (max-width: 800px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .shell__side {
+    position: static;
+    height: auto;
+    max-height: 45vh;
+  }
+}

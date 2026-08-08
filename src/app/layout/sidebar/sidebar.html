@@ -1,0 +1,31 @@
+<nav class="side">
+  <a class="side__brand" routerLink="/">
+    <span class="side__logo">A</span>
+    <span class="side__brandtext">
+      <strong>Angular 360°</strong>
+      <small>learn &amp; refresh</small>
+    </span>
+  </a>
+
+  @for (g of groups; track g.title) {
+    <div class="side__group">
+      <p class="side__grouptitle">{{ g.title }}</p>
+      @for (t of g.topics; track t.path) {
+        <a
+          class="side__link"
+          [routerLink]="['/', t.path]"
+          routerLinkActive="is-active"
+        >
+          <span class="side__icon">{{ t.icon }}</span>
+          <span class="side__no">{{ t.no }}</span>
+          <span class="side__label">{{ t.label }}</span>
+          @if (t.done) {
+            <span class="side__badge" title="Built">✓</span>
+          } @else {
+            <span class="side__soon" title="Coming soon">•</span>
+          }
+        </a>
+      }
+    </div>
+  }
+</nav>
