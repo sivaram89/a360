@@ -26,7 +26,7 @@ topic, we build its `*.routes.ts` + demo component(s) inside that folder and add
 | # | Folder | Status | Focus |
 |---|--------|--------|-------|
 | 01 | `features/01-typescript`       | ☐ | TS foundations: types, generics, utility types, guards, decorators |
-| 02 | `features/02-javascript`       | ☐ | JS essentials: closures, `this`, destructuring, promises, async/await |
+| 02 | `features/02-javascript`       | ☑ | Core JS for architects: 10 clustered branches + JS→Angular map (interactive) |
 | 03 | `features/03-components`       | ☐ | Standalone components, lifecycle, signal I/O, queries, projection |
 | 04 | `features/04-templates`        | ☐ | Bindings, two-way, control flow, `@defer`, `@let`, template refs |
 | 05 | `features/05-directives`       | ☐ | Attribute / structural / custom / host directives |

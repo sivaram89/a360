@@ -1,0 +1,547 @@
+<section class="page">
+  <header class="page__head">
+    <h1>02 · Core JS for Angular Architects</h1>
+    <p>The language running under TypeScript &amp; Angular — clustered into 10 branches. Click a branch to jump, hit <strong>Run</strong> on any card, and watch the live console.</p>
+  </header>
+
+  <div class="layout">
+    <div class="main">
+
+      <!-- ============ MIND MAP OVERVIEW ============ -->
+      <section class="mindmap">
+        <div class="mindmap__core">Core JS<br />for Angular</div>
+        <div class="mindmap__branches">
+          <button class="chip" (click)="scrollTo('s1')">🧠 1 · Execution &amp; Runtime</button>
+          <button class="chip" (click)="scrollTo('s2')">⚙️ 2 · Scope &amp; Closures</button>
+          <button class="chip" (click)="scrollTo('s3')">🧩 3 · Functions &amp; Context</button>
+          <button class="chip" (click)="scrollTo('s4')">🧱 4 · Objects &amp; Prototypes</button>
+          <button class="chip" (click)="scrollTo('s5')">🔄 5 · Async Programming</button>
+          <button class="chip" (click)="scrollTo('s6')">📦 6 · Modules &amp; Imports</button>
+          <button class="chip" (click)="scrollTo('s7')">🧮 7 · Data &amp; Array Methods</button>
+          <button class="chip" (click)="scrollTo('s8')">🔁 8 · Control Flow &amp; Errors</button>
+          <button class="chip" (click)="scrollTo('s9')">🧠 9 · Performance &amp; Memory</button>
+          <button class="chip" (click)="scrollTo('s10')">🎯 10 · DOM &amp; Events</button>
+        </div>
+      </section>
+
+      <!-- ============ MIND-MAPPING TIPS ============ -->
+      <aside class="tips">
+        <h3>🗺️ How to mind-map this</h3>
+        <ol>
+          <li><strong>Cluster, don't list.</strong> Hold <em>10 branches</em> in your head, not 40 loose facts. Each branch above is one memory slot.</li>
+          <li><strong>One hero demo per branch.</strong> Pick a single runnable example you can reproduce from memory (e.g. the <code>1,2,3,4</code> event-loop order).</li>
+          <li><strong>Draw the edge to Angular.</strong> Every JS concept wires into a framework feature — that edge is the real memory hook (see the map at the very bottom).</li>
+          <li><strong>Ask "what breaks without it?"</strong> Not knowing <code>this</code> → broken event callbacks. Not knowing immutability → change detection misses updates.</li>
+          <li><strong>Layer it: JS → TS → Angular.</strong> When a syntax confuses you, first place which layer it belongs to.</li>
+        </ol>
+      </aside>
+
+      <!-- ============ FOUNDATIONS QUICK-REFERENCE ============ -->
+      <details class="pack pack--foundations">
+        <summary>📚 JS foundations quick-reference — types, <code>==</code> vs <code>===</code>, truthy/falsy, null vs undefined</summary>
+        <div class="pack__body">
+          <p class="pack__hint">The bedrock facts. Skim to refresh; expand any line for the full answer.</p>
+          @for (f of foundations; track f.q) {
+            <details class="qa">
+              <summary>{{ f.q }}</summary>
+              <p>{{ f.a }}</p>
+            </details>
+          }
+        </div>
+      </details>
+
+      <!-- ============ 1 · EXECUTION & RUNTIME ============ -->
+      <section class="group" id="s1">
+        <h2 class="group__title">🧠 1 · Execution &amp; Runtime</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Event loop &amp; queues</h3>
+            <p>Call stack (sync) first → <strong>microtasks</strong> (Promises) → <strong>macrotasks</strong> (timers). This ordering drives <em>change-detection timing</em> in Angular.</p>
+            <pre><code>{{ snip.eventLoop }}</code></pre>
+            <button class="run" (click)="runEventLoop()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Micro drains before macro</h3>
+            <p>All microtasks (even chained) finish before the <em>next</em> macrotask. Single-threaded, yet concurrent via this queue.</p>
+            <pre><code>{{ snip.microMacro }}</code></pre>
+            <button class="run" (click)="runMicroMacro()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Single-threaded model</h3>
+            <p>One call stack. Heavy sync work <em>blocks everything</em> — the queued task can't run until the loop drains. Concurrency comes from the queue + host APIs, <strong>not extra threads</strong>.</p>
+            <pre><code>{{ snip.singleThread }}</code></pre>
+            <button class="run" (click)="runSingleThread()">Run</button>
+          </article>
+        </div>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.execution.hook }}</p>
+            <div class="pack__grid">
+              <div>
+                <h4>🎯 Use cases</h4>
+                <ul>@for (u of packs.execution.useCases; track u) { <li>{{ u }}</li> }</ul>
+              </div>
+              <div>
+                <h4>⚖️ Trade-offs</h4>
+                <ul>@for (t of packs.execution.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul>
+              </div>
+              <div>
+                <h4>💡 Tips &amp; gotchas</h4>
+                <ul>@for (tip of packs.execution.tips; track tip) { <li>{{ tip }}</li> }</ul>
+              </div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.execution.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ 2 · SCOPE & CLOSURES ============ -->
+      <section class="group" id="s2">
+        <h2 class="group__title">⚙️ 2 · Scope &amp; Closures</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Lexical scope</h3>
+            <p>Variables resolve by <em>where code is written</em>, not where it runs.</p>
+            <pre><code>{{ snip.lexical }}</code></pre>
+            <button class="run" (click)="runLexicalScope()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Closures</h3>
+            <p>A function retaining its outer scope. Powers <strong>DI</strong>, factories, and private state. Click twice — count survives.</p>
+            <pre><code>{{ snip.closure }}</code></pre>
+            <button class="run" (click)="runClosure()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Hoisting &amp; TDZ</h3>
+            <p><code>var</code> is hoisted &amp; pre-set to <code>undefined</code>; <code>let</code>/<code>const</code> sit in the temporal dead zone until assigned.</p>
+            <pre><code>{{ snip.hoisting }}</code></pre>
+            <button class="run" (click)="runHoisting()">Run</button>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.scope.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.scope.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.scope.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.scope.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.scope.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 3 · FUNCTIONS & CONTEXT ============ -->
+      <section class="group" id="s3">
+        <h2 class="group__title">🧩 3 · Functions &amp; Context</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Arrow vs regular <code>this</code></h3>
+            <p>Arrows have <em>no own</em> <code>this</code>; regular functions get it from the call site (lost when detached). The #1 callback bug.</p>
+            <pre><code>{{ snip.thisBinding }}</code></pre>
+            <button class="run" (click)="runThisBinding()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Higher-order &amp; callbacks</h3>
+            <p>Functions that take/return functions. A callback is one you hand over to be called later.</p>
+            <pre><code>{{ snip.higherOrder }}</code></pre>
+            <button class="run" (click)="runHigherOrder()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>bind · call · apply</h3>
+            <p>Set <code>this</code> explicitly. <code>bind</code> returns a new fn; <code>call</code>/<code>apply</code> invoke now.</p>
+            <pre><code>{{ snip.bindCallApply }}</code></pre>
+            <button class="run" (click)="runBindCallApply()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Default · rest · spread</h3>
+            <p>Flexible params — the everyday tools behind config objects and array ops.</p>
+            <pre><code>{{ snip.params }}</code></pre>
+            <button class="run" (click)="runParams()">Run</button>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.functions.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.functions.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.functions.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.functions.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.functions.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 4 · OBJECTS & PROTOTYPES ============ -->
+      <section class="group" id="s4">
+        <h2 class="group__title">🧱 4 · Objects &amp; Prototypes</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Prototype chain</h3>
+            <p>Missing property? JS walks up the prototype chain. This IS JS inheritance.</p>
+            <pre><code>{{ snip.prototype }}</code></pre>
+            <button class="run" (click)="runPrototype()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Class syntax (ES6)</h3>
+            <p>Sugar over prototypes. Angular <strong>components &amp; services are classes</strong>.</p>
+            <pre><code>{{ snip.classSyntax }}</code></pre>
+            <button class="run" (click)="runClass()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Destructuring &amp; shorthand</h3>
+            <p>Pull fields out; build objects tersely. Everywhere in Angular configs.</p>
+            <pre><code>{{ snip.destructuring }}</code></pre>
+            <button class="run" (click)="runDestructuring()">Run</button>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.objects.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.objects.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.objects.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.objects.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.objects.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 5 · ASYNC PROGRAMMING ============ -->
+      <section class="group" id="s5">
+        <h2 class="group__title">🔄 5 · Asynchronous Programming</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Promises</h3>
+            <p>A value that isn't ready yet. <code>.then</code> on success, <code>.catch</code> on failure.</p>
+            <pre><code>{{ snip.promise }}</code></pre>
+            <button class="run" (click)="runPromise()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>async / await</h3>
+            <p>Promises that read top-to-bottom. Behind <code>HttpClient</code> patterns &amp; async pipes.</p>
+            <pre><code>{{ snip.asyncAwait }}</code></pre>
+            <button class="run" (click)="runAsync()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Error propagation</h3>
+            <p>Rejections jump to <code>catch</code> across awaits; <code>finally</code> always runs.</p>
+            <pre><code>{{ snip.asyncError }}</code></pre>
+            <button class="run" (click)="runAsyncError()">Run</button>
+          </article>
+
+          <article class="card card--note">
+            <h3>Observable vs Promise</h3>
+            <p>A Promise = <strong>one</strong> future value. An Observable = a <strong>stream</strong> (0..∞, cancellable). RxJS is built on this — covered fully in <em>module 09</em>.</p>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.async.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.async.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.async.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.async.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.async.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 6 · MODULES & IMPORTS ============ -->
+      <section class="group" id="s6">
+        <h2 class="group__title">📦 6 · Modules &amp; Imports</h2>
+        <div class="cards">
+          <article class="card card--note">
+            <h3>ES Modules</h3>
+            <p>Each file is a module. <code>export</code> what others need; <code>import</code> what you use. This is encapsulation at the file level.</p>
+            <pre><code>{{ snip.esModules }}</code></pre>
+          </article>
+
+          <article class="card card--note">
+            <h3>Dynamic import → lazy loading</h3>
+            <p><code>import()</code> returns a Promise and loads code <em>on demand</em>. <strong>This very page</strong> was loaded that way by the router:</p>
+            <pre><code>{{ snip.dynamicImport }}</code></pre>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.modules.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.modules.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.modules.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.modules.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.modules.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 7 · DATA & ARRAY METHODS ============ -->
+      <section class="group" id="s7">
+        <h2 class="group__title">🧮 7 · Data Structures &amp; Array Methods</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>map · filter · reduce · find · some · every</h3>
+            <p>The transformation toolkit — exactly what templates use to shape data.</p>
+            <pre><code>{{ snip.arrayMethods }}</code></pre>
+            <button class="run" (click)="runArrayMethods()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Set &amp; Map</h3>
+            <p><code>Set</code> = unique values; <code>Map</code> = keyed collection with any key type.</p>
+            <pre><code>{{ snip.setMap }}</code></pre>
+            <button class="run" (click)="runSetMap()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>JSON parse / stringify</h3>
+            <p>Serialize to text and back — the bread and butter of API payloads.</p>
+            <pre><code>{{ snip.json }}</code></pre>
+            <button class="run" (click)="runJson()">Run</button>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.data.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.data.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.data.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.data.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.data.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 8 · CONTROL FLOW & ERRORS ============ -->
+      <section class="group" id="s8">
+        <h2 class="group__title">🔁 8 · Control Flow &amp; Error Handling</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Conditionals &amp; loops</h3>
+            <p><code>for...of</code>, <code>switch</code> — the everyday flow (Angular's <code>&#64;for</code>/<code>&#64;switch</code> mirror these).</p>
+            <pre><code>{{ snip.controlFlow }}</code></pre>
+            <button class="run" (click)="runControlFlow()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>try / catch / finally + custom errors</h3>
+            <p>Throw typed errors; handle centrally. Feeds Angular's global <code>ErrorHandler</code>.</p>
+            <pre><code>{{ snip.errorHandling }}</code></pre>
+            <button class="run" (click)="runErrorHandling()">Run</button>
+          </article>
+
+          <article class="card">
+            <h3>Graceful fallback</h3>
+            <p><code>?.</code> guards missing paths; <code>??</code> falls back only on null/undefined (keeps <code>0</code>/<code>''</code>).</p>
+            <pre><code>{{ snip.fallback }}</code></pre>
+            <button class="run" (click)="runFallback()">Run</button>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.control.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.control.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.control.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.control.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.control.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 9 · PERFORMANCE & MEMORY ============ -->
+      <section class="group" id="s9">
+        <h2 class="group__title">🧠 9 · Performance &amp; Memory</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Immutability &amp; pure functions</h3>
+            <p>Return a <em>new</em> object instead of mutating → new reference → cheap change detection. The heart of Signals/NgRx.</p>
+            <pre><code>{{ snip.immutability }}</code></pre>
+            <button class="run" (click)="runImmutability()">Run</button>
+          </article>
+
+          <article class="card card--note">
+            <h3>Garbage collection</h3>
+            <p>JS frees memory once nothing references a value. <strong>Leak risk in Angular:</strong> forgotten subscriptions/listeners keep references alive — always unsubscribe / <code>takeUntilDestroyed</code>.</p>
+          </article>
+
+          <article class="card card--note">
+            <h3>Event delegation = perf</h3>
+            <p>One listener on a parent instead of N on children → less memory, works for dynamic lists. Demo it in section 10 →</p>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.perf.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.perf.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.perf.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.perf.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.perf.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ 10 · DOM & EVENTS ============ -->
+      <section class="group" id="s10">
+        <h2 class="group__title">🎯 10 · DOM &amp; Events</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Event bubbling</h3>
+            <p>A click bubbles inner → middle → outer. <code>event.target</code> = what you clicked. Toggle <code>stopPropagation()</code> and re-click.</p>
+            <div class="box box--outer" data-layer="outer" (click)="onBox('outer', $event)">
+              outer
+              <div class="box box--middle" data-layer="middle" (click)="onBox('middle', $event)">
+                middle
+                <div class="box box--inner" data-layer="inner" (click)="onBox('inner', $event)">
+                  inner — click me
+                </div>
+              </div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" [checked]="stopBubbling()" (change)="toggleStop($event)" />
+              stopPropagation()
+            </label>
+          </article>
+
+          <article class="card">
+            <h3>Event delegation</h3>
+            <p>ONE handler on the <code>&lt;ul&gt;</code> catches clicks on every <code>&lt;li&gt;</code> (via bubbling). Click any item:</p>
+            <ul class="dlist" (click)="onListClick($event)">
+              @for (item of items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Custom events</h3>
+            <p>Your own named events with a <code>detail</code> payload — the DOM-level idea behind Angular's <code>&#64;Output()</code>.</p>
+            <pre><code>{{ snip.customEvent }}</code></pre>
+            <button class="run" (click)="runCustomEvent()">Run</button>
+          </article>
+        </div>
+      </section>
+
+        <details class="pack">
+          <summary>🏛️ Architect's deep-dive — use cases, trade-offs, interview Qs</summary>
+          <div class="pack__body">
+            <p class="pack__hook">🧠 <strong>Mind-map anchor:</strong> {{ packs.dom.hook }}</p>
+            <div class="pack__grid">
+              <div><h4>🎯 Use cases</h4><ul>@for (u of packs.dom.useCases; track u) { <li>{{ u }}</li> }</ul></div>
+              <div><h4>⚖️ Trade-offs</h4><ul>@for (t of packs.dom.tradeoffs; track t.title) { <li><strong>{{ t.title }}:</strong> {{ t.detail }}</li> }</ul></div>
+              <div><h4>💡 Tips &amp; gotchas</h4><ul>@for (tip of packs.dom.tips; track tip) { <li>{{ tip }}</li> }</ul></div>
+            </div>
+            <h4 class="pack__qh">💬 Architect interview questions</h4>
+            @for (qa of packs.dom.interview; track qa.q) {
+              <details class="qa"><summary>{{ qa.q }}</summary><p>{{ qa.a }}</p></details>
+            }
+          </div>
+        </details>
+
+      <!-- ============ ANGULAR RELEVANCE MAP ============ -->
+      <section class="group" id="map">
+        <h2 class="group__title">🎯 JS → Angular relevance</h2>
+        <p class="group__lead">The memory edges: every concept above earns its place because Angular leans on it.</p>
+        <div class="table-wrap">
+          <table class="map-table">
+            <thead>
+              <tr><th>JS concept</th><th>Where Angular uses it</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Closures</td><td>Dependency injection, encapsulation, factory providers</td></tr>
+              <tr><td>Event loop</td><td>Change-detection timing, zones, async rendering</td></tr>
+              <tr><td>Async / await</td><td><code>HttpClient</code>, resolvers, async pipe interop</td></tr>
+              <tr><td>Array methods</td><td>Template data transformations, <code>&#64;for</code> lists</td></tr>
+              <tr><td>Modules</td><td>Lazy loading, standalone imports, code splitting</td></tr>
+              <tr><td>Prototypes / classes</td><td>Component &amp; service classes, decorators</td></tr>
+              <tr><td>Error handling</td><td>Global <code>ErrorHandler</code>, interceptors, retry</td></tr>
+              <tr><td>Immutability</td><td>Signals, OnPush change detection, NgRx state</td></tr>
+              <tr><td><code>this</code> binding</td><td>Event callbacks, arrow methods in components</td></tr>
+              <tr><td>Custom events</td><td><code>&#64;Output()</code> / <code>EventEmitter</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ ON-SCREEN CONSOLE ============ -->
+    <aside class="console">
+      <div class="console__head">
+        <span>Output</span>
+        <button class="clear" (click)="clear()">Clear</button>
+      </div>
+      <div class="console__body">
+        @for (line of log(); track $index) {
+          <div class="console__line">{{ line }}</div>
+        } @empty {
+          <div class="console__empty">Click any “Run” button →</div>
+        }
+      </div>
+    </aside>
+  </div>
+</section>
