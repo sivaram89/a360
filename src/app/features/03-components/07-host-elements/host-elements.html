@@ -1,5 +1,150 @@
-<section class="stub">
-  <p class="stub__no">Concept 07</p>
-  <h1 class="stub__title">Component host elements</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 07</p>
+    <h1>Component host elements</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> the DOM element that matches a component’s selector is its <em>host</em> — and Angular lets the component take charge of that outer element itself.</p>
+  </header>
+
+  <!-- ============ AT A GLANCE ============ -->
+  <section class="glance">
+    <p class="glance__def">Every component shows up in the page as its own tag. That outer tag is the <strong>host element</strong>. Instead of only filling the inside, the component can own its whole outer shell — so it stays self-contained rather than making its parent wrap or configure it.</p>
+    <p class="glance__lead">Where this matters in real apps:</p>
+    <ul class="glance__list">
+      <li>♿ <strong>Accessibility</strong> — the component announces <em>what it is</em> to screen readers (a slider, a dialog, a button).</li>
+      <li>🖱️ <strong>Whole-component interaction</strong> — react when the user clicks, hovers, or types anywhere on it, not just one inner piece.</li>
+      <li>🎨 <strong>Theming from one place</strong> — the component colours itself and everything inside it.</li>
+      <li>⚙️ <strong>Self-configuring look</strong> — it adjusts its own appearance from a simple label on its tag (e.g. “primary” vs “secondary”).</li>
+    </ul>
+  </section>
+
+  <!-- ============ FULL MINI EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">📦 The complete example — all syntax in one place</h2>
+    <pre class="code"><code>{{ fullExample }}</code></pre>
+  </section>
+
+  <!-- ============ EXPLORATIVE PUZZLE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Explore — toggle state, watch the host element</h2>
+    <div class="puzzle">
+      <app-host-box #box variation="primary" tabindex="0">host box</app-host-box>
+
+      <div class="puzzle__controls">
+        <button class="chip" (click)="box.toggleActive()">toggle <code>.active</code></button>
+        <button class="chip" (click)="box.toggleError()">toggle error</button>
+        <button class="chip" (click)="box.toggleDisabled()">toggle disabled</button>
+        <button class="chip" (click)="box.dec()">– value</button>
+        <button class="chip" (click)="box.inc()">+ value</button>
+      </div>
+
+      <p class="example__cap">the host element right now →</p>
+      <pre class="code"><code>&lt;app-host-box role="slider"
+  variation="primary"
+  aria-valuenow="{{ box.value() }}"{{ box.isActive() ? '\n  class="active"' : '' }}
+  tabindex="{{ box.disabled() ? -1 : 0 }}"
+  style="background: {{ box.hasError() ? '#fdecec (error)' : '#e9f9ef (ok)' }}"&gt;</code></pre>
+      <p class="puzzle__tip">Every attribute above is driven by a signal through <code>host: {{ '{' }} … {{ '}' }}</code> — no template markup touched.</p>
+    </div>
+  </section>
+
+  <!-- ============ MCQ DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ COMPACT REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — when to use, syntax, collisions &amp; caveats</summary>
+    <div class="ref__body">
+      <h4>🎯 When to use (real-world)</h4>
+      <p class="ref__heuristic">Use the host when the behaviour belongs to the component’s <strong>own element</strong> — not its inner template.</p>
+      <ul class="ref__use">
+        <li><strong>Accessibility</strong> — <code>role</code>, <code>aria-*</code> on the host.</li>
+        <li><strong>Events on the host</strong> — <code>keydown</code>, <code>click</code>, <code>focus</code>.</li>
+        <li><strong>Theming</strong> — dynamic styles &amp; CSS custom properties (<code>[style.--accent]</code>).</li>
+        <li><strong>Lightweight config</strong> — read a static attribute (variation/mode) without an <code>@Input</code>.</li>
+      </ul>
+
+      <h4>Syntax</h4>
+      <div class="ref__grid">
+        <div>
+          <p class="ref__lbl"><code>host</code> property (preferred)</p>
+          <pre class="code"><code>host: {{ '{' }}
+  'role': 'slider',
+  '[class.active]': 'isActive()',
+  '[style.--accent]': 'color()',
+  '(keydown)': 'onKey($event)',
+{{ '}' }}</code></pre>
+        </div>
+        <div>
+          <p class="ref__lbl">Read static attribute</p>
+          <pre class="code"><code>variation = inject(
+  new HostAttributeToken('variation'),
+  {{ '{' }} optional: true {{ '}' }}
+);</code></pre>
+        </div>
+      </div>
+      <p class="ref__note"><code>&#64;HostBinding</code> / <code>&#64;HostListener</code> still exist but are <strong>legacy</strong> — prefer <code>host</code>. Global event targets: <code>document:</code>, <code>window:</code>, <code>body:</code>.</p>
+
+      <h4>⚔️ Binding collisions (parent binding vs host binding)</h4>
+      <ul class="ref__use">
+        <li>Both <strong>static</strong> → the parent instance binding wins.</li>
+        <li><strong>Static vs dynamic</strong> → the dynamic value wins.</li>
+        <li>Both <strong>dynamic</strong> → the component’s host binding wins.</li>
+      </ul>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li><strong>Prefer <code>host</code></strong> over <code>&#64;HostBinding</code>/<code>&#64;HostListener</code> (backwards-compat only).</li>
+        <li><strong><code>HostAttributeToken</code> is static-only</strong> — you can’t read a dynamic <code>[attr]</code> binding with it.</li>
+        <li>A CSS custom property set on the host <strong>cascades to children</strong>.</li>
+      </ul>
+    </div>
+  </details>
 </section>
