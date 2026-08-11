@@ -12,8 +12,8 @@ export const routes: Routes = [
   },
   {
     path: 'components',
-    loadComponent: () =>
-      import('./features/03-components/components').then((m) => m.Components),
+    loadChildren: () =>
+      import('./features/03-components/components.routes').then((m) => m.COMPONENTS_ROUTES),
   },
 
   // Every not-yet-built topic → the shared placeholder page.

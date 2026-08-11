@@ -13,3 +13,27 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* Shared "coming soon" placeholder used by unbuilt concept pages */
+.stub {
+  max-width: 640px;
+  margin: 12vh auto 0;
+  padding: 2rem;
+  text-align: center;
+}
+.stub__no {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7c3aed;
+}
+.stub__title {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 2rem;
+}
+.stub__soon {
+  margin: 0;
+  color: #6b7280;
+}

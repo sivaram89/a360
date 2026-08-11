@@ -1,0 +1,151 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 06</p>
+    <h1>Content projection <code>&lt;ng-content&gt;</code></h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> a placeholder in a child template where the parent passes markup in — one component, many uses (Card, Modal, Dialog…).</p>
+  </header>
+
+  <!-- ============ FULL MINI EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">📦 The complete example — all syntax in one place</h2>
+    <div class="example">
+      <pre class="code"><code>{{ fullExample }}</code></pre>
+      <div class="example__render">
+        <p class="example__cap">renders →</p>
+        <app-proj-card>
+          <span header>Jane Doe</span>
+          Frontend architect. From <strong>{{ who() }}</strong>.
+          <button footer class="mini">Follow</button>
+        </app-proj-card>
+        <app-proj-card>
+          <h4 ngProjectAs="[header]">Movie</h4>
+          Great film.
+        </app-proj-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORATIVE PUZZLE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Explore — toggle slots, watch it change</h2>
+    <div class="puzzle">
+      <div class="puzzle__controls">
+        <label><input type="checkbox" [checked]="showHeader()" (change)="showHeader.set($any($event.target).checked)" /> header slot</label>
+        <label><input type="checkbox" [checked]="showBody()" (change)="showBody.set($any($event.target).checked)" /> body (default)</label>
+        <label><input type="checkbox" [checked]="showFooter()" (change)="showFooter.set($any($event.target).checked)" /> footer slot</label>
+        <label><input type="checkbox" [checked]="useProjectAs()" (change)="useProjectAs.set($any($event.target).checked)" [disabled]="!showFooter()" /> footer via <code>ngProjectAs</code></label>
+      </div>
+      <div class="puzzle__stage">
+        <pre class="code"><code>{{ puzzleCode() }}</code></pre>
+        <div class="puzzle__result">
+          <p class="example__cap">result →</p>
+          <app-proj-card>
+            @if (showHeader()) { <span header>My header</span> }
+            @if (showBody()) { Body content }
+            @if (showFooter()) {
+              @if (useProjectAs()) { <b ngProjectAs="[footer]">via ngProjectAs</b> }
+              @else { <span footer>Real footer</span> }
+            }
+          </app-proj-card>
+          <p class="puzzle__tip">Turn a slot off → its fallback shows. That’s the whole mental model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MCQ DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) {
+            <p class="mcq__why">💡 {{ m.why }}</p>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ COMPACT REFERENCE (collapsed) ============ -->
+  <details class="ref">
+    <summary>📖 Reference — syntax, features &amp; caveats</summary>
+    <div class="ref__body">
+      <h4>🎯 When to use (real-world)</h4>
+      <p class="ref__heuristic">Reach for it whenever the <strong>wrapper is reusable but the inner content changes per use</strong>.</p>
+      <ul class="ref__use">
+        <li><strong>Modal / Dialog</strong> — one window shell, any content projected in.</li>
+        <li><strong>Card / Panel / Tile</strong> — fixed header/body/footer slots, varying content.</li>
+        <li><strong>Layout shells</strong> — page/section wrappers (toolbar + <code>&lt;ng-content&gt;</code> body).</li>
+        <li><strong>Tabs / Accordion / Expansion</strong> — project each tab or panel’s content.</li>
+        <li><strong>Form field wrapper</strong> — slots for label, input, hint, and error.</li>
+        <li><strong>Alert / Toast / Tooltip</strong> — same styled container, custom message.</li>
+        <li><strong>Buttons / Chips</strong> — icon slot + label slot for flexible composition.</li>
+      </ul>
+
+      <div class="ref__grid">
+        <div>
+          <h4>Syntax</h4>
+          <ul>
+            <li><code>&lt;ng-content&gt;</code> — default slot</li>
+            <li><code>&lt;ng-content select="[header]"&gt;</code> — named slot</li>
+            <li><code>&lt;ng-content&gt;fallback&lt;/ng-content&gt;</code> — default content</li>
+            <li><code>ngProjectAs="[footer]"</code> — alias a native element to a slot</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Key features</h4>
+          <ul>
+            <li>Multiple slots via <code>select</code></li>
+            <li>Fallback content per slot</li>
+          </ul>
+        </div>
+      </div>
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li><strong>Static:</strong> can’t add/remove at runtime — avoid <code>&#64;if</code>/<code>&#64;for</code> directly on <code>&lt;ng-content&gt;</code>.</li>
+        <li><strong>Parent-owned:</strong> shows in the child but bindings resolve in the parent’s scope.</li>
+        <li><strong>Change detection:</strong> projected content is checked when the <em>parent</em> runs CD.</li>
+      </ul>
+    </div>
+  </details>
+</section>
