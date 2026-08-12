@@ -45,6 +45,36 @@
     small { color: var(--side-muted); font-size: 0.72rem; }
   }
 
+  &__modes {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0 0.5rem 0.5rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid #262a4a;
+  }
+
+  &__mode {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 0.32rem 0;
+    border: 1px solid #2a2f52;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--side-muted);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+
+    &:hover { background: #1f2340; color: var(--side-ink); }
+
+    &.is-on {
+      background: #2a2d55;
+      color: #fff;
+      border-color: var(--side-accent);
+    }
+  }
+
   &__group {
     margin-top: 0.9rem;
   }
@@ -89,6 +119,14 @@
     width: 1.2rem;
   }
 
+  /* One-letter stand-in for the label, shown only in minimal/collapsed mode. */
+  &__abbr {
+    display: none;
+    flex: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
   &__label {
     flex: 1;
     white-space: nowrap;
@@ -108,5 +146,108 @@
     color: #565c7a;
     font-size: 1.1rem;
     line-height: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Collapsed presentation: shared by "minimal" and the resting state   */
+/* of "hover". Shows a compact rail — logo, one-letter labels, no text. */
+/* ------------------------------------------------------------------ */
+@mixin collapsed {
+  padding: 1rem 0.4rem 2rem;
+
+  .side__brandtext,
+  .side__grouptitle,
+  .side__no,
+  .side__label,
+  .side__badge,
+  .side__soon {
+    display: none;
+  }
+
+  .side__brand {
+    justify-content: center;
+    padding: 0.4rem 0 1rem;
+  }
+
+  .side__modes {
+    flex-direction: column;
+    padding: 0 0.15rem 0.5rem;
+  }
+
+  .side__link {
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.45rem 0.2rem;
+  }
+
+  .side__abbr {
+    display: inline;
+  }
+}
+
+.side[data-mode='minimal'] {
+  @include collapsed;
+}
+
+/* Hover mode: a thin sliver at rest, expands to the full panel on hover. */
+.side[data-mode='hover'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  transform: translateX(-234px); /* leave a 16px sliver peeking out */
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  &::after {
+    /* accent grip so the resting sliver is discoverable */
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--side-accent);
+    opacity: 0.7;
+  }
+
+  &:hover,
+  &:focus-within {
+    transform: translateX(0);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45);
+
+    &::after { opacity: 0; }
+  }
+}
+
+/* On narrow screens the sidebar stacks above the content, so drop the
+   overlay/collapse behaviour and always show the full panel. */
+@media (max-width: 800px) {
+  .side[data-mode='hover'],
+  .side[data-mode='minimal'] {
+    position: static;
+    width: auto;
+    height: 100%;
+    transform: none;
+    box-shadow: none;
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .side[data-mode='hover']::after { display: none; }
+
+  .side[data-mode='minimal'] {
+    .side__brandtext,
+    .side__grouptitle,
+    .side__no,
+    .side__label,
+    .side__badge,
+    .side__soon {
+      display: revert;
+    }
+    .side__abbr { display: none; }
+    .side__modes { flex-direction: row; }
+    .side__brand { justify-content: flex-start; }
+    .side__link { justify-content: flex-start; gap: 0.55rem; }
   }
 }

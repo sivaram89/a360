@@ -6,6 +6,15 @@
   display: grid;
   grid-template-columns: 250px 1fr;
   min-height: 100vh;
+
+  &[data-side='minimal'] {
+    grid-template-columns: 64px 1fr;
+  }
+
+  /* Hover mode: reserve only a thin sliver; the panel overlays on hover. */
+  &[data-side='hover'] {
+    grid-template-columns: 16px 1fr;
+  }
 }
 
 .shell__side {
@@ -15,18 +24,28 @@
   overflow: hidden;
 }
 
+/* In hover mode the expanded panel needs to escape the thin column. */
+.shell[data-side='hover'] .shell__side {
+  overflow: visible;
+  z-index: 20;
+}
+
 .shell__main {
   min-width: 0; /* let wide content scroll instead of stretching the grid */
   background: #f7f7fb;
 }
 
 @media (max-width: 800px) {
-  .shell {
+  .shell,
+  .shell[data-side='minimal'],
+  .shell[data-side='hover'] {
     grid-template-columns: 1fr;
   }
-  .shell__side {
+  .shell__side,
+  .shell[data-side='hover'] .shell__side {
     position: static;
     height: auto;
     max-height: 45vh;
+    overflow: hidden;
   }
 }

@@ -1,4 +1,4 @@
-<nav class="side">
+<nav class="side" [attr.data-mode]="mode()">
   <a class="side__brand" routerLink="/">
     <span class="side__logo">A</span>
     <span class="side__brandtext">
@@ -6,6 +6,22 @@
       <small>learn &amp; refresh</small>
     </span>
   </a>
+
+  <div class="side__modes" role="group" aria-label="Sidebar display">
+    @for (m of modes; track m.id) {
+      <button
+        type="button"
+        class="side__mode"
+        [class.is-on]="mode() === m.id"
+        [title]="m.label"
+        [attr.aria-label]="m.label"
+        [attr.aria-pressed]="mode() === m.id"
+        (click)="setMode(m.id)"
+      >
+        {{ m.icon }}
+      </button>
+    }
+  </div>
 
   @for (g of groups; track g.title) {
     <div class="side__group">
@@ -15,9 +31,11 @@
           class="side__link"
           [routerLink]="['/', t.path]"
           routerLinkActive="is-active"
+          [title]="t.label"
         >
           <span class="side__icon">{{ t.icon }}</span>
           <span class="side__no">{{ t.no }}</span>
+          <span class="side__abbr" aria-hidden="true">{{ t.label.charAt(0) }}</span>
           <span class="side__label">{{ t.label }}</span>
           @if (t.done) {
             <span class="side__badge" title="Built">✓</span>
