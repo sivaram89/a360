@@ -1,5 +1,175 @@
-<section class="stub">
-  <p class="stub__no">Concept 08</p>
-  <h1 class="stub__title">Component lifecycle</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 08</p>
+    <h1>Component lifecycle</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> a component's lifecycle is the sequence of steps that happen between the component's creation and its destruction.</p>
+  </header>
+
+  <!-- ============ AT A GLANCE ============ -->
+  <section class="glance">
+    <p class="glance__def">A component is <strong>born, updated many times, then destroyed</strong>. Hooks are the moments Angular offers you to plug in — set things up, react to changes, touch the DOM once it exists, and clean up on the way out.</p>
+    <p class="glance__lead">Where this matters in real apps:</p>
+    <ul class="glance__list">
+      <li>🚀 <strong>Setup</strong> → load data when the component appears.</li>
+      <li>🔄 <strong>React</strong> → re-run work when an input changes (e.g. reload for a new id).</li>
+      <li>🖼️ <strong>DOM</strong> → measure, focus, or plug in a chart/map once the view exists.</li>
+      <li>🧹 <strong>Cleanup</strong> → unsubscribe and clear timers when it leaves.</li>
+    </ul>
+  </section>
+
+  <!-- ============ WHY ngOnChanges ============ -->
+  <section class="callout">
+    <strong>“But inputs already update the template — why <code>ngOnChanges</code>?”</strong>
+    Right: if you just want the new value shown, Angular does it <em>automatically</em>. You only need <code>ngOnChanges</code> when a change should trigger <strong>extra work</strong> — e.g. an <code>id</code> input changes and you must fetch that record from the API.
+  </section>
+
+  <!-- ============ THE HOOKS TABLE ============ -->
+  <section class="block">
+    <h2 class="h2">🗂️ The hooks — at a glance</h2>
+    <div class="table-wrap">
+      <table class="hooks">
+        <thead>
+          <tr><th>Phase</th><th>Hook</th><th>When it runs (watches)</th><th>Use case &amp; example</th></tr>
+        </thead>
+        <tbody>
+          @for (h of hooks; track h.hook) {
+            <tr [class]="'row-' + h.cls">
+              <td class="ph"><span class="dot"></span>{{ h.phase }}</td>
+              <td><code>{{ h.hook }}</code></td>
+              <td>{{ h.when }}@if (h.watches !== '—') { <span class="watch"> · watches {{ h.watches }}</span> }</td>
+              <td><ul class="cell-list">@for (b of h.use; track b) { <li>{{ b }}</li> }</ul></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Mental model: <strong>Setup</strong> (constructor, ngOnInit) → <strong>React</strong> (ngOnChanges, ngDoCheck) → <strong>DOM</strong> (ngAfterContentInit, ngAfterViewInit) → <strong>Cleanup</strong> (ngOnDestroy).</p>
+  </section>
+
+  <!-- ============ COMMONLY CONFUSED ============ -->
+  <section class="block">
+    <h2 class="h2">🤔 Commonly confused</h2>
+    <div class="confuse">
+      @for (c of confusions; track c.title) {
+        <article class="confuse__card">
+          <h3>{{ c.title }}</h3>
+          <ul>@for (p of c.points; track p) { <li>{{ p }}</li> }</ul>
+          <p class="confuse__ex"><strong>Example:</strong> {{ c.example }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ FULL EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">📦 The complete example</h2>
+    <pre class="code"><code>{{ fullExample }}</code></pre>
+  </section>
+
+  <!-- ============ EXPLORE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Explore — watch hooks fire in order</h2>
+    <div class="puzzle">
+      <div class="puzzle__controls">
+        <button class="chip" (click)="toggleMount()">{{ mounted() ? 'Unmount (destroy)' : 'Mount (create)' }}</button>
+        <button class="chip" (click)="changeInput()" [disabled]="!mounted()">Change input → {{ childLabel() }}</button>
+        <button class="chip" (click)="log.clear()">Clear log</button>
+      </div>
+
+      <div class="stage">
+        <div class="stage__live">
+          <p class="example__cap">live component →</p>
+          @if (mounted()) {
+            <app-life-child [label]="childLabel()">projected content</app-life-child>
+          } @else {
+            <p class="stage__gone">— unmounted —</p>
+          }
+        </div>
+        <aside class="console">
+          <div class="console__head"><span>Lifecycle log</span></div>
+          <div class="console__body">
+            @for (line of log.lines(); track $index) { <div class="console__line">{{ line }}</div> }
+            @empty { <div class="console__empty">Mount / change input →</div> }
+          </div>
+        </aside>
+      </div>
+      <p class="puzzle__tip">Mount → see the full init order. Change input → <code>ngOnChanges</code> fires again. Unmount → <code>ngOnDestroy</code>.</p>
+    </div>
+  </section>
+
+  <!-- ============ MCQ DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — execution order, render phases &amp; caveats</summary>
+    <div class="ref__body">
+      <h4>Execution order — initialization</h4>
+      <p class="order"><code>constructor</code> → <code>ngOnChanges</code> → <code>ngOnInit</code> → <code>ngDoCheck</code> → <code>ngAfterContentInit</code> → <code>ngAfterContentChecked</code> → <code>ngAfterViewInit</code> → <code>ngAfterViewChecked</code> → <code>afterNextRender / afterEveryRender</code></p>
+      <h4>Execution order — subsequent updates</h4>
+      <p class="order"><code>ngOnChanges</code> → <code>ngDoCheck</code> → <code>ngAfterContentChecked</code> → <code>ngAfterViewChecked</code> → <code>afterEveryRender</code></p>
+
+      <h4>afterNextRender / afterEveryRender phases</h4>
+      <p class="ref__note">For DOM work you can split into phases to avoid layout thrashing: <code>earlyRead</code> → <code>write</code> → <code>mixedReadWrite</code> → <code>read</code>. Render callbacks never run during server-side rendering.</p>
+
+      <h4>Interfaces</h4>
+      <p class="ref__note">Each hook has a TS interface (the method name without <code>ng</code>): <code>OnInit</code>, <code>OnChanges</code>, <code>OnDestroy</code>, … Implement them to catch typos.</p>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li><strong>Don’t change state in the <code>*Checked</code> / after-init hooks</strong> → causes <code>ExpressionChangedAfterItHasBeenCheckedError</code>.</li>
+        <li><strong><code>ngDoCheck</code> &amp; <code>*Checked</code> run on every change detection</strong> — avoid unless truly needed (performance).</li>
+        <li>Angular visits each component <strong>once per traversal</strong> — never trigger further state changes mid-traversal.</li>
+        <li>Ordering between a component and directives on the same element is <strong>not guaranteed</strong>.</li>
+      </ul>
+    </div>
+  </details>
 </section>
