@@ -173,33 +173,33 @@ export class LoginComponent {
   readonly compare: CompareRow[] = [
     {
       concern: 'What you get',
-      id: 'A raw HTMLElement (the DOM node)',
-      query: "The Angular thing — a component instance or ElementRef",
-    },
-    {
-      concern: 'Scope',
-      id: 'Global to the whole page — ids can collide across components',
-      query: "Scoped to THIS component's template only",
+      id: 'A raw HTMLElement (the DOM node) — ✅ works',
+      query: 'The Angular thing — a component instance or ElementRef',
     },
     {
       concern: 'Type safety',
-      id: 'Loosely typed, casts everywhere, no IDE help',
-      query: 'Fully typed — ElementRef<HTMLInputElement>, autocomplete',
+      id: '❌ Not type-safe — no IDE help',
+      query: '✅ Type-safe — ElementRef<HTMLInputElement>, IDE autocomplete',
     },
     {
-      concern: 'Refactoring',
-      id: 'A magic string — rename the id and it breaks silently',
-      query: 'Compiler-checked — a wrong ref is a build error',
+      concern: 'Brittleness',
+      id: '❌ Brittle — the id string can change',
+      query: '✅ Refactorable — a wrong ref is a build error',
     },
     {
       concern: 'Testing',
-      id: 'You must mock document.getElementById',
-      query: 'Angular resolves it inside the test harness',
+      id: '❌ Hard to test — mocking document is annoying',
+      query: '✅ Testable — Angular resolves it in the test harness',
     },
     {
-      concern: 'Angular awareness',
-      id: "The framework doesn't know about it",
-      query: 'Angular manages timing — ready at ngAfterViewInit',
+      concern: 'Scope',
+      id: '❌ Global scope — ids conflict across components',
+      query: '✅ Scoped to this component only',
+    },
+    {
+      concern: 'The Angular way',
+      id: "❌ Not the Angular way — the framework doesn't know about it",
+      query: '✅ Angular manages it — ready at ngAfterViewInit',
     },
   ];
 
@@ -207,7 +207,7 @@ export class LoginComponent {
   readonly jobs: JobCard[] = [
     {
       icon: '🎯',
-      title: 'Grab a DOM element',
+      title: 'Get DOM elements to control them',
       lead: 'For low-level DOM work Angular has no API for: focus, scroll, measure.',
       code: `box = viewChild<ElementRef<HTMLInputElement>>('search');
 this.box()?.nativeElement.focus();`,
@@ -215,8 +215,8 @@ this.box()?.nativeElement.focus();`,
     },
     {
       icon: '🎛️',
-      title: 'Grab a child component instance',
-      lead: "Reach a child's public methods and state — parent drives the child.",
+      title: 'Access child components to call their methods',
+      lead: 'A query helps the parent access a child’s methods and state — parent drives the child.',
       code: `player = viewChild(VideoComponent);
 this.player()?.play();`,
       example: 'A page presses Play/Pause on a <video-player>; a form calls child.reset().',

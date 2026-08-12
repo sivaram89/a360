@@ -1,5 +1,305 @@
-<section class="stub">
-  <p class="stub__no">Concept 09</p>
-  <h1 class="stub__title">Referencing children with queries</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 09</p>
+    <h1>Referencing children with queries</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> a query lets a parent reach into its view to — <strong>access child components to call their methods</strong>, and <strong>get DOM elements to control them</strong> (focus, scroll, measure). You reach for it only when plain <code>&#64;Input</code> / <code>&#64;Output</code> aren’t enough — when the parent must grab the <em>actual child object</em>, not just pass data to it.</p>
+  </header>
+
+  <!-- ============ AT A GLANCE ============ -->
+  <section class="glance">
+    <p class="glance__def">Bindings (<code>[value]</code>, <code>(click)</code>) cover most parent→child talk. But sometimes a parent must reach <strong>into</strong> its view — focus an input, call a child’s method, count what was projected in. A <strong>query</strong> hands you that child as a real object you can use in code.</p>
+    <p class="glance__lead">Where this actually shows up:</p>
+    <ul class="glance__list">
+      <li>🎯 <strong>Focus / measure</strong> a DOM element (an input, a canvas).</li>
+      <li>🎛️ <strong>Call a child’s method</strong> (reset a form, play a video).</li>
+      <li>📊 <strong>Read projected content</strong> (count the tabs a parent passed in).</li>
+      <li>🧩 <strong>Wire an instance</strong> to a chart / map / editor library.</li>
+    </ul>
+  </section>
+
+  <!-- ============ WHY DOES THIS EXIST AT ALL ============ -->
+  <section class="why">
+    <h2 class="h2">🤔 First — why does this concept come into the picture at all?</h2>
+    <p class="lead">This is the part that takes the longest to click. Bindings already connect parent and child — so when do you actually <em>need</em> a query?</p>
+    <div class="qa">
+      <p class="qa__q">Why are queries needed?</p>
+      <p class="qa__a">Most parent→child talk is done with <code>&#64;Input</code> / <code>&#64;Output</code>. But sometimes the parent must reach <strong>into</strong> its view and grab the actual thing — to <strong>call a child’s method</strong>, or to <strong>control a DOM element</strong> (focus / scroll / measure). Bindings can’t do that; a query can.</p>
+    </div>
+    <div class="qa">
+      <p class="qa__q">Why can’t I just say “give me this DOM element” or “give me this child component instance” directly?</p>
+      <p class="qa__a">That’s exactly what a query does — but you need a <strong>handle</strong> to point at. In the template that handle is a <strong>template reference</strong> (<code>#ref</code>). Without a name, Angular has nothing to resolve.</p>
+    </div>
+    <div class="qa">
+      <p class="qa__q">But why a template reference — why not an <code>id</code>?</p>
+      <p class="qa__a">An <code>id</code> gives you the raw DOM element (and it’s <strong>global</strong> — ids collide across components). A <code>#ref</code> is <strong>scoped to your component</strong> and lets Angular hand you the <strong>Angular object</strong> (the child instance / a typed <code>ElementRef</code>), not just the DOM node.</p>
+    </div>
+    <div class="qa">
+      <p class="qa__q">But why do we even need to control children?</p>
+      <p class="qa__a">Real features need it: a parent <strong>focuses</strong> a search box, presses <strong>play</strong> on a video child, <strong>resets</strong> a form, <strong>counts</strong> the tabs projected in. These are “parent drives child” actions that inputs alone can’t express.</p>
+    </div>
+    <div class="qa">
+      <p class="qa__q">And for focus — why is a reference needed at all?</p>
+      <p class="qa__a">Angular has no <code>focus()</code> API (it’s a low-level DOM op). To call <code>element.focus()</code> you first need the element — and the safe, typed, component-scoped way to get it is a query, not <code>getElementById</code>.</p>
+    </div>
+    <div class="qa">
+      <p class="qa__q">What if we didn’t have queries at all?</p>
+      <p class="qa__a">You’d fall back to <code>document.getElementById</code> / jQuery-style DOM hunting — untyped, global, brittle — and you’d only ever get the <strong>DOM element</strong>, never Angular’s wrapped instance (e.g. <code>NgForm</code> and its <code>.valid</code>).</p>
+    </div>
+  </section>
+
+  <!-- ============ THE CORE WHY ============ -->
+  <section class="callout">
+    <strong>“But why not just <code>document.getElementById()</code>?”</strong>
+    <strong>The problem: you’re getting the DOM element, not the Angular object.</strong> You can’t use <code>getElementById</code> because Angular wraps the form in <code>NgForm</code> — you need the query to access Angular’s validation API (<code>.valid</code>), or a child’s methods. And it gives you only the one inside your own component.
+  </section>
+
+  <!-- ============ THE ONE IDEA ============ -->
+  <section class="block">
+    <h2 class="h2">🧠 The one idea — DOM element vs Angular object</h2>
+    <p class="lead">This is the whole reason queries exist. Take form validation. Using an <code>id</code> helps you focus the DOM element only — but not the DOM <em>instance</em>, because Angular wraps it. Angular’s validation state (<code>.valid</code>) lives on the <code>NgForm</code> wrapper — a separate object.</p>
+    <div class="split">
+      <div class="split__col split__col--bad">
+        <p class="split__cap">❌ id → wrong object</p>
+        <pre class="code"><code>{{ codeIdFail }}</code></pre>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">✅ query → Angular’s object</p>
+        <pre class="code"><code>{{ codeQueryWin }}</code></pre>
+      </div>
+    </div>
+    <p class="hint"><code>HTMLElement</code> has no <code>.valid</code> property. Angular wraps <code>&lt;form&gt;</code> in an <code>NgForm</code> that tracks <code>valid / dirty / touched</code> — the DOM element and the Angular object are two different things, and a query is how you reach the Angular one.</p>
+  </section>
+
+  <!-- ============ WHY NOT ID / CLASS ============ -->
+  <section class="block">
+    <h2 class="h2">🆔 Why not an <code>id</code> or <code>class</code>?</h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>Concern</th><th>id / <code>getElementById</code></th><th>Query (<code>#ref</code> + <code>viewChild</code>)</th></tr>
+        </thead>
+        <tbody>
+          @for (r of compare; track r.concern) {
+            <tr>
+              <td class="cmp__k">{{ r.concern }}</td>
+              <td class="cmp__bad">{{ r.id }}</td>
+              <td class="cmp__good">{{ r.query }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="split">
+      <div class="split__col split__col--bad">
+        <p class="split__cap">❌ Scope — the big one: ids are global</p>
+        <pre class="code"><code>{{ codeScopeId }}</code></pre>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">✅ A template ref is component-scoped</p>
+        <pre class="code"><code>{{ codeScopeRef }}</code></pre>
+      </div>
+    </div>
+    <p class="hint">The real issue with IDs isn’t “the name changing” — it’s that IDs are <strong>global</strong> (can conflict) and <strong>scattered across multiple files</strong> (template, CSS, JS). Template variables are component-scoped; IDs are global.</p>
+  </section>
+
+  <!-- ============ THE 3 JOBS ============ -->
+  <section class="block">
+    <h2 class="h2">🧰 What a query actually gives you — three jobs</h2>
+    <div class="jobs">
+      @for (j of jobs; track j.title) {
+        <article class="job">
+          <h3>{{ j.icon }} {{ j.title }}</h3>
+          <p class="job__lead">{{ j.lead }}</p>
+          <pre class="code code--sm"><code>{{ j.code }}</code></pre>
+          <p class="job__ex"><strong>e.g.</strong> {{ j.example }}</p>
+        </article>
+      }
+    </div>
+    <p class="hint"><code>viewChild</code> = something in your <strong>own</strong> template. <code>contentChild</code> = something a parent <strong>projected</strong> into your <code>&lt;ng-content&gt;</code> — that’s a <em>content query</em>. (Ties to <a routerLink="/components/lifecycle">lifecycle</a>: view is ready at <code>ngAfterViewInit</code>, content at <code>ngAfterContentInit</code>.)</p>
+  </section>
+
+  <!-- ============ INTERACTIVE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Try it — a parent driving its children</h2>
+    <div class="demo">
+      <!-- demo 1: DOM element -->
+      <div class="demo__panel">
+        <p class="demo__title">1 · Grab a <span class="tagname">DOM element</span> → focus it</p>
+        <input #search class="demo__input" placeholder="I’m an <input #search> …" />
+        <div class="demo__row">
+          <button class="chip" (click)="focusBox()">Focus &amp; fill via query</button>
+          <button class="chip" (click)="clearBox()">Clear</button>
+        </div>
+        @if (focusMsg()) { <p class="demo__note">✅ {{ focusMsg() }}</p> }
+        <p class="demo__code"><code>search()?.nativeElement.focus()</code> — no id, Angular has no focus API.</p>
+      </div>
+
+      <!-- demo 2: component instance -->
+      <div class="demo__panel">
+        <p class="demo__title">2 · Grab a <span class="tagname">component instance</span> → call its methods</p>
+        <app-query-child></app-query-child>
+        <div class="demo__row">
+          <button class="chip" (click)="bump()">child().increment()</button>
+          <button class="chip" (click)="resetChild()">child().reset()</button>
+        </div>
+        @if (childMsg()) { <p class="demo__note">✅ {{ childMsg() }}</p> }
+        <p class="demo__code">The parent holds the child <em>instance</em> — so it can call its public methods.</p>
+      </div>
+    </div>
+    <p class="puzzle__tip">Neither button touches the DOM by id. The query gives the parent the exact element / instance, typed and scoped.</p>
+  </section>
+
+  <!-- ============ JQUERY STORY ============ -->
+  <section class="block">
+    <h2 class="h2">🕰️ Why the query is needed <em>now</em> — the jQuery → Angular story</h2>
+    <div class="split">
+      <div class="split__col split__col--bad">
+        <p class="split__cap">Then — jQuery: manual everything</p>
+        <pre class="code"><code>{{ codeJquery }}</code></pre>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">Now — Angular: NgForm + a query</p>
+        <pre class="code"><code>{{ codeAngularForm }}</code></pre>
+      </div>
+    </div>
+
+    <div class="note">
+      <p class="note__lead">What’s happening (jQuery):</p>
+      <ul class="note__list">
+        <li>You manually write validation logic</li>
+        <li>You manually manipulate DOM classes</li>
+        <li>You manually track state</li>
+        <li>You manually handle everything</li>
+      </ul>
+    </div>
+
+    <div class="note note--good">
+      <p class="note__lead">Angular’s solution — the NgForm wrapper:</p>
+      <ul class="note__list">
+        <li>NgForm automatically tracks state (valid, invalid, pristine, dirty, touched, untouched)</li>
+        <li>Validators built-in (required, email, minlength)</li>
+        <li>Two-way binding with ngModel</li>
+        <li>Automatic error tracking per field — no manual validation logic</li>
+      </ul>
+    </div>
+
+    <div class="note note--info">
+      <p class="note__lead">Why <code>viewChild</code> is necessary (the real reason):</p>
+      <ul class="note__list">
+        <li>It connects your TypeScript code to Angular’s <code>NgForm</code> abstraction</li>
+        <li>If you removed it, you’d lose access to <code>NgForm</code> and be back to jQuery style — manual everything</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ NO FOCUS API ============ -->
+  <section class="block">
+    <h2 class="h2">🎯 Why is there no Angular <code>focus()</code> API?</h2>
+    <p class="lead">Angular doesn’t provide a focus API because:</p>
+    <ul class="plain-list">
+      <li><strong>Focus is low-level</strong> — it’s a direct DOM operation.</li>
+      <li><strong>Browser API is simple</strong> — <code>element.focus()</code> is straightforward.</li>
+    </ul>
+    <div class="note note--good">
+      <p class="note__lead">Angular abstracts what’s frequent and complex:</p>
+      <ul class="note__list">
+        <li>Form validation ✅ (NgForm, NgControl)</li>
+        <li>Event handling ✅ (event binding)</li>
+        <li>Change detection ✅ (automatic)</li>
+        <li>DOM rendering ✅ (structural directives)</li>
+      </ul>
+      <p class="note__foot">But rarely-used DOM operations like focus, scroll, etc. stay low-level.</p>
+    </div>
+    <p class="hint"><strong>Bottom line:</strong> Angular doesn’t have a <code>.focus()</code> API because it’s a low-level DOM operation. Queries (or directives) are the Angular way to do it safely.</p>
+  </section>
+
+  <!-- ============ FULL EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">📦 The complete example — all three, together</h2>
+    <pre class="code"><code>{{ fullExample }}</code></pre>
+  </section>
+
+  <!-- ============ MCQ DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — syntax, options &amp; timing</summary>
+    <div class="ref__body">
+      <h4>Signal queries (current style)</h4>
+      <p class="order"><code>viewChild(Type | 'ref')</code> · <code>viewChildren(...)</code> · <code>contentChild(...)</code> · <code>contentChildren(...)</code> — each returns a <strong>signal</strong>; read it with <code>()</code>.</p>
+
+      <h4>Decorator queries (older style)</h4>
+      <p class="order"><code>&#64;ViewChild</code> · <code>&#64;ViewChildren</code> · <code>&#64;ContentChild</code> · <code>&#64;ContentChildren</code> — set as fields; multi-queries give a <code>QueryList</code>.</p>
+
+      <h4>View vs Content — what &amp; when</h4>
+      <ul class="ref__caveats">
+        <li><strong>View query</strong> — elements/components in your <em>own</em> template. Resolved by <code>ngAfterViewInit</code>.</li>
+        <li><strong>Content query</strong> — elements a parent <em>projected</em> into your <code>&lt;ng-content&gt;</code>. Resolved by <code>ngAfterContentInit</code>.</li>
+      </ul>
+
+      <h4>Common options</h4>
+      <ul class="ref__caveats">
+        <li><code>required: true</code> — fail loudly if nothing matches (non-null value).</li>
+        <li><code>read: ElementRef</code> — choose <em>what</em> to read from the match (the DOM node vs the directive/instance).</li>
+        <li><code>descendants: true</code> (content queries) — also match nested, not just direct children.</li>
+      </ul>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li>A query is <strong>empty in the constructor</strong> — the view/content doesn’t exist yet. Use it in the matching <code>After*Init</code> hook (or read the signal later).</li>
+        <li>Prefer <code>&#64;Input()</code> / <code>&#64;Output()</code> for normal parent↔child talk. Reach for a query only for <strong>DOM ops</strong> or <strong>calling a child’s methods</strong>.</li>
+        <li><code>nativeElement</code> is raw DOM — guard it for server-side rendering (no DOM there).</li>
+      </ul>
+    </div>
+  </details>
 </section>
