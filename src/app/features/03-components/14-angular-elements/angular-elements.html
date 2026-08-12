@@ -1,5 +1,82 @@
-<section class="stub">
-  <p class="stub__no">Concept 14</p>
-  <h1 class="stub__title">Angular elements overview</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 14</p>
+    <h1>Angular elements overview</h1>
+    <p class="page__sub"><strong>In one sentence:</strong> Angular Elements lets you build a component <strong>once in Angular</strong> and use it in <strong>any framework or any website</strong>, like a standard HTML element.</p>
+  </header>
+
+  <!-- ============ BIG PICTURE ============ -->
+  <section class="block">
+    <h2 class="h2">🖼️ Big picture — the real problem it solves</h2>
+
+    <p class="lead"><strong>The situation:</strong> one company, many teams, each on a different framework — all needing the <em>same</em> components (date picker, modal, button, table…).</p>
+    <pre class="code code--sm"><code>{{ companyTree }}</code></pre>
+
+    <div class="cmp">
+      <div class="cmp__col cmp__col--bad">
+        <p class="cmp__cap">❌ Without custom elements — nightmare</p>
+        <p class="cmp__note">Each team rebuilds the same thing in their own framework:</p>
+        <pre class="code code--sm"><code>{{ without }}</code></pre>
+      </div>
+      <div class="cmp__col cmp__col--good">
+        <p class="cmp__cap">✅ With custom elements — one solution</p>
+        <p class="cmp__note">Angular team builds it once; everyone uses the exact same tag:</p>
+        <pre class="code code--sm"><code>{{ withCustom }}</code></pre>
+      </div>
+    </div>
+    <p class="hint">Same component everywhere. <strong>Built once. Used everywhere.</strong></p>
+
+    <p class="lead lead--mt"><strong>Real business impact</strong></p>
+    <div class="impact">
+      <div class="impact__col impact__col--bad">
+        <p class="impact__cap">Before — rebuilding everywhere</p>
+        <ul>
+          <li>4 date pickers written by different teams</li>
+          <li>4 different bugs to fix</li>
+          <li>4× the maintenance cost</li>
+          <li>Features don't match</li>
+        </ul>
+      </div>
+      <div class="impact__col impact__col--good">
+        <p class="impact__cap">After — custom elements</p>
+        <ul>
+          <li>1 date picker shared everywhere</li>
+          <li>Fix a bug once → fixed everywhere</li>
+          <li>Improvements shared across all products</li>
+          <li>Consistent UX across the company</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="lead lead--mt"><strong>Concrete example — a UI component library</strong> (button, modal, date picker, table, form inputs):</p>
+    <div class="cmp">
+      <div class="cmp__col cmp__col--bad">
+        <p class="cmp__cap">Old way — one library per framework</p>
+        <pre class="code code--sm"><code>{{ libraryOld }}</code></pre>
+      </div>
+      <div class="cmp__col cmp__col--good">
+        <p class="cmp__cap">New way — one library, used by all</p>
+        <pre class="code code--sm"><code>{{ libraryNew }}</code></pre>
+      </div>
+    </div>
+
+    <div class="one-line">
+      <p class="one-line__q">So what is this, in one sentence?</p>
+      <p class="one-line__a">Angular Elements lets you build a component <strong>once in Angular</strong> and use it in <strong>any framework or any website</strong>, like a standard HTML element. Everything else is just <em>how</em> it technically works.</p>
+    </div>
+  </section>
+
+  <!-- ============ QUICK SUMMARY ============ -->
+  <section class="block">
+    <h2 class="h2">⚡ Quick summary</h2>
+    <p class="lead"><strong>What it is:</strong> package an Angular component as a <strong>custom element</strong> (Web Component) — a standard HTML tag that works anywhere, even outside Angular.</p>
+    <pre class="code code--sm"><code>{{ quickUse }}</code></pre>
+    <p class="lead lead--mt"><strong>Why use it</strong></p>
+    <ul class="why-list">
+      <li>🌐 <strong>Framework-agnostic</strong> → use in React, Vue, plain HTML, etc.</li>
+      <li>📦 <strong>Self-contained</strong> → the component bootstraps itself when added to the DOM.</li>
+      <li>🙅 <strong>No Angular knowledge needed</strong> → just treat it as a normal element.</li>
+      <li>⚙️ <strong>Automatic setup</strong> → change detection and data binding are handled for you.</li>
+    </ul>
+  </section>
 </section>
