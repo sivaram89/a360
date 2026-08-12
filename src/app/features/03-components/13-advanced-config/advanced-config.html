@@ -1,5 +1,94 @@
-<section class="stub">
-  <p class="stub__no">Concept 13</p>
-  <h1 class="stub__title">Advanced component configuration</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 13</p>
+    <h1>Advanced component configuration</h1>
+    <p class="page__sub"><strong>Summary in one line:</strong> advanced configuration lets you fine-tune <strong>change detection</strong> (performance), <strong>whitespace handling</strong> (template rendering), and <strong>custom element support</strong> (integration with Web Components).</p>
+  </header>
+
+  <!-- ============ 1 · CHANGE DETECTION ============ -->
+  <section class="block">
+    <h2 class="h2">1 · <code>ChangeDetectionStrategy</code></h2>
+    <p class="lead"><strong>What it does:</strong> controls <em>when</em> Angular checks if your component needs to update.</p>
+    <ul class="mini-list">
+      <li><strong><code>OnPush</code></strong> → faster; checks only when an <strong>input changes</strong>, an <strong>event fires</strong> in this component, or you call <code>markForCheck()</code>.</li>
+      <li><strong><code>Default</code></strong> → slower; checks on <strong>any activity app-wide</strong> (clicks, timers, network…).</li>
+    </ul>
+    <p class="when"><strong>When:</strong> use <code>OnPush</code> for performance in large apps · use <code>Default</code> if you need reactive updates everywhere.</p>
+    <pre class="code code--sm"><code>{{ exChangeDetection }}</code></pre>
+  </section>
+
+  <!-- ============ 2 · PRESERVE WHITESPACES ============ -->
+  <section class="block">
+    <h2 class="h2">2 · <code>preserveWhitespaces</code></h2>
+    <p class="lead"><strong>What it does:</strong> keep or remove formatting (spaces, newlines, indentation) in templates. <strong>Default:</strong> Angular strips extra whitespace.</p>
+    <p class="when"><strong>When:</strong> keep the default for most components · set <code>true</code> only if whitespace matters (text formatting, preformatted code).</p>
+    <pre class="code code--sm"><code>{{ exWhitespace }}</code></pre>
+  </section>
+
+  <!-- ============ 3 · CUSTOM ELEMENT SCHEMAS ============ -->
+  <section class="block">
+    <h2 class="h2">3 · Custom element schemas</h2>
+    <p class="lead"><strong>What it does:</strong> allow unknown HTML elements (web components, custom tags). <strong>Default:</strong> Angular throws an error on unknown elements.</p>
+    <p class="when"><strong>When:</strong> web components from external libraries · your own custom HTML elements.</p>
+    <pre class="code code--sm"><code>{{ exSchemas }}</code></pre>
+  </section>
+
+  <p class="bottom"><strong>Bottom line:</strong> use <code>OnPush</code> for performance, keep whitespace defaults, and use schemas only for web components.</p>
+
+  <!-- ============ GOOD TO KNOW ============ -->
+  <section class="block">
+    <h2 class="h2">💡 Good to know — change detection fundamentals</h2>
+    <p class="lead"><strong>The problem:</strong> Angular needs to know <em>“did the data change — should I re-render?”</em>. <strong>Change detection</strong> is the process that checks for changes and updates the DOM.</p>
+    <div class="cd">
+      <div class="cd__col">
+        <p class="cd__cap">🐢 Eager / <code>Default</code> — checks everything</p>
+        <p class="cd__note">Runs on <strong>any</strong> app-wide activity — a click, an API response, a timer — and checks every component.</p>
+        <pre class="code code--sm"><code>{{ eagerDiagram }}</code></pre>
+      </div>
+      <div class="cd__col">
+        <p class="cd__cap">⚡ <code>OnPush</code> — checks only affected components</p>
+        <p class="cd__note">Checks a component only when its <strong>input changes</strong>, an <strong>event fires</strong> in it, or <code>markForCheck()</code> is called — ignores changes from elsewhere.</p>
+        <pre class="code code--sm"><code>{{ onPushDiagram }}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ SYNTAX ============ -->
+  <details class="ref">
+    <summary>📖 Syntax used</summary>
+    <div class="ref__body">
+      <ul class="ref__syntax">
+        <li><code>changeDetection: ChangeDetectionStrategy.OnPush</code> — check only on input change / local event / <code>markForCheck()</code>.</li>
+        <li><code>ChangeDetectorRef.markForCheck()</code> — manually flag an <code>OnPush</code> component for the next check.</li>
+        <li><code>preserveWhitespaces: true</code> — keep template whitespace instead of stripping it.</li>
+        <li><code>schemas: [CUSTOM_ELEMENTS_SCHEMA]</code> — allow unknown / custom HTML elements in the template.</li>
+      </ul>
+    </div>
+  </details>
 </section>

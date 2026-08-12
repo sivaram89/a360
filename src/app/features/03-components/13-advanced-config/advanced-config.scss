@@ -1,2 +1,69 @@
-:host { display: block; }
-/* Add advanced-config-specific styles here when we build this page. */
+:host {
+  display: block;
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #7c3aed;
+  --accent-soft: #f0eefe;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page { max-width: 1040px; margin: 0 auto; padding: 1.5rem; }
+.page__crumb { margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--muted);
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; } }
+.page__head h1 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+.page__sub { margin: 0 0 1.25rem; color: #374151; line-height: 1.5; font-size: 0.92rem; }
+
+code { background: var(--accent-soft); padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+
+.block { margin-bottom: 1.5rem; }
+.h2 { margin: 0 0 0.6rem; font-size: 1.08rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-soft);
+  code { background: #f3f0fe; } }
+.lead { margin: 0 0 0.6rem; font-size: 0.9rem; line-height: 1.55; color: #374151; }
+
+.mini-list { margin: 0 0 0.6rem; padding-left: 1.2rem;
+  li { margin: 0.3rem 0; font-size: 0.86rem; line-height: 1.5; color: #374151; } }
+.when { margin: 0 0 0.7rem; font-size: 0.84rem; line-height: 1.5; color: #374151; background: #fbfaff; border-left: 3px solid var(--accent); padding: 0.45rem 0.65rem; border-radius: 6px; }
+
+.code { margin: 0; background: #f6f7fb; color: #1f2430; border: 1px solid #e3e1f2; padding: 0.9rem 1.05rem; border-radius: 8px; overflow-x: auto;
+  font-family: "Cascadia Code", "Consolas", "SF Mono", monospace; font-size: 0.83rem; line-height: 1.65;
+  code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  &--sm { font-size: 0.8rem; } }
+
+.bottom { margin: 0 0 1.5rem; font-size: 0.88rem; line-height: 1.55; color: var(--ink); background: var(--accent-soft); border: 1px solid #d6cffc; border-radius: 10px; padding: 0.7rem 0.95rem; }
+
+/* ---- change-detection comparison ---- */
+.cd { display: grid; grid-template-columns: 1fr; gap: 0.8rem;
+  @media (min-width: 720px) { grid-template-columns: 1fr 1fr; } }
+.cd__col { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.cd__cap { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--ink); code { background: #f3f0fe; } }
+.cd__note { margin: 0; font-size: 0.83rem; line-height: 1.45; color: #374151; }
+.cd .code { margin-top: auto; }
+
+/* ---- MCQ ---- */
+.score { float: right; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.link { border: 0; background: none; color: var(--accent); cursor: pointer; font-size: 0.8rem; text-decoration: underline; padding: 0; margin-left: 0.4rem; }
+.mcqs { display: grid; gap: 0.9rem; }
+.mcq { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 0.85rem 1rem; }
+.mcq__q { margin: 0 0 0.6rem; font-weight: 600; font-size: 0.9rem; }
+.mcq__opts { display: grid; gap: 0.4rem; }
+.opt { text-align: left; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 0.5rem 0.7rem; cursor: pointer; font-size: 0.85rem;
+  display: flex; justify-content: space-between; align-items: center; transition: background 0.12s, border-color 0.12s;
+  &:hover { border-color: #c4b5fd; background: var(--accent-soft); }
+  &.correct { border-color: #16a34a; background: #e9f9ef; cursor: default; }
+  &.wrong { border-color: #dc2626; background: #fdecec; cursor: default; }
+  &.muted { opacity: 0.55; cursor: default; } }
+.tick { color: #16a34a; font-weight: 700; }
+.cross { color: #dc2626; font-weight: 700; }
+.mcq__why { margin: 0.6rem 0 0; font-size: 0.82rem; color: #374151; background: #fbfaff; border-left: 3px solid var(--accent); padding: 0.45rem 0.6rem; border-radius: 6px; line-height: 1.5; }
+
+/* ---- syntax reference ---- */
+.ref { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.ref > summary { cursor: pointer; padding: 0.7rem 1rem; font-weight: 600; font-size: 0.9rem; color: var(--accent);
+  list-style: none; &::-webkit-details-marker { display: none; } &::after { content: " ▸"; } }
+.ref[open] > summary { border-bottom: 1px solid var(--line); &::after { content: " ▾"; } }
+.ref__body { padding: 0.9rem 1rem; }
+.ref__syntax { margin: 0; padding-left: 1.1rem;
+  li { margin: 0.35rem 0; font-size: 0.85rem; line-height: 1.5; color: #374151;
+    code { background: #f3f0fe; color: #5b21b6; } } }
