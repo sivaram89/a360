@@ -1,2 +1,67 @@
-:host { display: block; }
-/* Add inheritance-specific styles here when we build this page. */
+:host {
+  display: block;
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #7c3aed;
+  --accent-soft: #f0eefe;
+  --ok: #16a34a;
+  --bad: #dc2626;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page { max-width: 1040px; margin: 0 auto; padding: 1.5rem; }
+.page__crumb { margin: 0 0 0.4rem; font-size: 0.8rem; color: var(--muted);
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; } }
+.page__head h1 { margin: 0 0 0.3rem; font-size: 1.5rem; }
+.page__sub { margin: 0 0 1.25rem; color: #374151; line-height: 1.5; font-size: 0.92rem; }
+
+code { background: var(--accent-soft); padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+
+.block { margin-bottom: 1.75rem; }
+.h2 { margin: 0 0 0.75rem; font-size: 1.12rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--accent-soft);
+  code { background: #f3f0fe; } }
+.lead { margin: 0 0 0.8rem; font-size: 0.9rem; line-height: 1.55; color: #374151; }
+
+/* ---- glance / when-to-use ---- */
+.glance { border: 1px solid #d6cffc; background: var(--accent-soft); border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 0.9rem; }
+.glance__lead { margin: 0 0 0.4rem; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.glance__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem;
+  li { font-size: 0.85rem; line-height: 1.4; color: #374151; } }
+
+/* ---- note (quick rule) ---- */
+.note { border: 1px solid var(--line); border-left: 3px solid var(--muted); border-radius: 8px; background: #fafafd; padding: 0.75rem 1rem;
+  &--good { border-left-color: var(--ok); background: #f4fbf6; } }
+.note__lead { margin: 0 0 0.45rem; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.note__list { margin: 0; padding-left: 1.2rem;
+  li { margin: 0.32rem 0; font-size: 0.86rem; line-height: 1.5; color: #374151; } }
+
+/* ---- code ---- */
+.code { margin: 0; background: #f6f7fb; color: #1f2430; border: 1px solid #e3e1f2; padding: 0.9rem 1.05rem; border-radius: 8px; overflow-x: auto;
+  font-family: "Cascadia Code", "Consolas", "SF Mono", monospace; font-size: 0.83rem; line-height: 1.65;
+  code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  &--sm { font-size: 0.8rem; } }
+
+/* ---- the 4 patterns ---- */
+.pat { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: #fff; padding: 0.8rem 1rem; margin-bottom: 0.7rem; }
+.pat__title { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 0.55rem; }
+.pat__n { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem;
+  border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 700; flex: none; }
+.pat__lead { margin: 0 0 0.5rem; font-size: 0.86rem; line-height: 1.5; color: #374151;
+  &:last-child { margin-bottom: 0; } }
+.pat__list { margin: 0 0 0.5rem; padding-left: 1.2rem;
+  li { margin: 0.3rem 0; font-size: 0.85rem; line-height: 1.5; color: #374151; } }
+.pat .code { margin-top: 0.2rem; }
+
+/* ---- worked examples ---- */
+.ex { border: 1px solid var(--line); border-radius: 12px; background: #fbfaff; padding: 0.9rem 1rem; margin-bottom: 0.85rem; }
+.ex__title { margin: 0 0 0.6rem; font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+.ex__why { margin: 0.65rem 0 0; font-size: 0.83rem; line-height: 1.5; color: #374151; background: #fff; border-left: 3px solid var(--accent); padding: 0.5rem 0.65rem; border-radius: 6px; }
+
+/* ---- split (side by side) ---- */
+.split { display: grid; grid-template-columns: 1fr; gap: 0.7rem; align-items: start;
+  @media (min-width: 640px) { grid-template-columns: 1fr 1fr; } }
+.split__col { border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem; background: #fff;
+  &--good { border-top: 3px solid var(--ok); } }
+.split__cap { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 600; color: #374151; }

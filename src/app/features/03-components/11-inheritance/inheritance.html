@@ -1,5 +1,112 @@
-<section class="stub">
-  <p class="stub__no">Concept 11</p>
-  <h1 class="stub__title">Inheritance</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 11</p>
+    <h1>Inheritance</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> A child component <code>extends</code> a base component and automatically gets its inputs, outputs, event handlers, and methods — no duplication. Everything is inherited <strong>except</strong> the <code>selector</code> and <code>template</code>.</p>
+  </header>
+
+  <!-- ============ 1 · WHAT'S THIS ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 What is Inheritance?</h2>
+    <p class="lead">A child component <code>extends</code> a base component and automatically gets its <strong>inputs</strong>, <strong>outputs</strong>, <strong>event handlers</strong>, and <strong>methods</strong>. No duplication needed.</p>
+
+    <div class="glance">
+      <p class="glance__lead">When to use it</p>
+      <ul class="glance__list">
+        <li>🔁 Multiple components share the same logic or properties.</li>
+        <li>👪 Building a <strong>family</strong> of related components (e.g. different button types from a base button).</li>
+      </ul>
+    </div>
+
+    <div class="note note--good">
+      <p class="note__lead">Quick rule</p>
+      <ul class="note__list">
+        <li>✅ Use inheritance to <strong>avoid repeating</strong> component logic.</li>
+        <li>✅ Child inherits everything <strong>except</strong> <code>selector</code> and <code>template</code>.</li>
+        <li>✅ If overriding lifecycle methods or constructors, call <code>super</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 · WHAT GETS INHERITED — 4 PATTERNS ============ -->
+  <section class="block">
+    <h2 class="h2">📦 What gets inherited — the 4 patterns</h2>
+
+    <article class="pat">
+      <p class="pat__title"><span class="pat__n">1</span> Inputs &amp; Outputs</p>
+      <p class="pat__lead">Inherited <strong>automatically</strong>. The child can use every <code>&#64;Input()</code> / <code>&#64;Output()</code> the base declared.</p>
+    </article>
+
+    <article class="pat">
+      <p class="pat__title"><span class="pat__n">2</span> Services / Dependencies</p>
+      <p class="pat__lead">Two ways:</p>
+      <ul class="pat__list">
+        <li><strong>Property initializer</strong> (easier): <code>protected element = inject(ElementRef)</code> — child inherits it, nothing extra to do.</li>
+        <li><strong>Constructor params</strong>: the child must call <code>super(element)</code> to pass the dependency up.</li>
+      </ul>
+    </article>
+
+    <article class="pat">
+      <p class="pat__title"><span class="pat__n">3</span> Event Handlers</p>
+      <p class="pat__lead">All <strong>combined</strong> — the base's and the child's handlers both run.</p>
+      <pre class="code code--sm"><code>{{ patEvents }}</code></pre>
+    </article>
+
+    <article class="pat">
+      <p class="pat__title"><span class="pat__n">4</span> Lifecycle Methods</p>
+      <p class="pat__lead">Child <strong>overrides</strong> the parent — call <code>super</code> first, then add your logic.</p>
+      <pre class="code code--sm"><code>{{ patLifecycle }}</code></pre>
+    </article>
+  </section>
+
+  <!-- ============ 3 · SIMPLE FULL EXAMPLE PER TOPIC ============ -->
+  <section class="block">
+    <h2 class="h2">🛠️ One simple full example per topic</h2>
+
+    <!-- Inputs & Outputs -->
+    <article class="ex">
+      <p class="ex__title">1 · Inputs &amp; Outputs — inherited automatically</p>
+      <div class="split">
+        <div class="split__col split__col--good">
+          <p class="split__cap">Base</p>
+          <pre class="code code--sm"><code>{{ exInputsBase }}</code></pre>
+        </div>
+        <div class="split__col split__col--good">
+          <p class="split__cap">Child — no re-declaring</p>
+          <pre class="code code--sm"><code>{{ exInputsChild }}</code></pre>
+        </div>
+      </div>
+      <p class="ex__why">💡 <code>label</code> and <code>clicked</code> just work on the child — they were never redeclared.</p>
+    </article>
+
+    <!-- Services / DI -->
+    <article class="ex">
+      <p class="ex__title">2 · Services / Dependencies — two ways</p>
+      <div class="split">
+        <div class="split__col split__col--good">
+          <p class="split__cap">✅ Property initializer (easier)</p>
+          <pre class="code code--sm"><code>{{ exDiProp }}</code></pre>
+        </div>
+        <div class="split__col">
+          <p class="split__cap">Constructor params — must call super</p>
+          <pre class="code code--sm"><code>{{ exDiCtor }}</code></pre>
+        </div>
+      </div>
+      <p class="ex__why">💡 Prefer <code>inject()</code> in a property — no <code>super()</code> plumbing needed.</p>
+    </article>
+
+    <!-- Event handlers -->
+    <article class="ex">
+      <p class="ex__title">3 · Event Handlers — both run</p>
+      <pre class="code code--sm"><code>{{ exEvents }}</code></pre>
+      <p class="ex__why">💡 Handlers are <strong>additive</strong> — the child doesn't lose the base's <code>keydown</code>.</p>
+    </article>
+
+    <!-- Lifecycle -->
+    <article class="ex">
+      <p class="ex__title">4 · Lifecycle Methods — override + super</p>
+      <pre class="code code--sm"><code>{{ exLifecycle }}</code></pre>
+      <p class="ex__why">💡 Forget <code>super.ngOnInit()</code> and the base's setup silently never runs.</p>
+    </article>
+  </section>
 </section>
