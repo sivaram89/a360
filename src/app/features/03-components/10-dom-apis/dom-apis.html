@@ -1,5 +1,249 @@
-<section class="stub">
-  <p class="stub__no">Concept 10</p>
-  <h1 class="stub__title">Using DOM APIs</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 10</p>
+    <h1>Using DOM APIs</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> Angular manages the DOM for you, so touching it by hand is a last resort. Prefer <strong>template bindings</strong>, then <strong>queries</strong>; drop to <strong>DOM APIs</strong> (<code>ElementRef</code>, <code>Renderer2</code>, <code>afterNextRender</code>) only for rare jobs like focus or measuring — and <strong>never</strong> reach for <code>document.getElementById</code> or <code>innerHTML</code>.</p>
+  </header>
+
+  <!-- ============ AT A GLANCE ============ -->
+  <section class="glance">
+    <p class="glance__def">Angular creates, updates, and removes elements as state changes — it keeps the DOM in sync. You normally don’t touch the DOM directly. But sometimes you need special control (focus, measure, integrate a library) — that’s where DOM APIs come in.</p>
+    <p class="glance__lead">The only cases that justify a DOM API:</p>
+    <ul class="glance__list">
+      <li>🎯 <strong>Managing focus</strong> on an element.</li>
+      <li>📐 <strong>Measuring geometry</strong> (<code>getBoundingClientRect</code>).</li>
+      <li>📄 <strong>Reading text content</strong>.</li>
+      <li>👀 <strong>Setting up observers</strong> (<code>MutationObserver</code>, <code>ResizeObserver</code>).</li>
+    </ul>
+  </section>
+
+  <!-- ============ THE FULL PICTURE — THE LADDER ============ -->
+  <section class="block">
+    <h2 class="h2">🪜 The full picture — four ways, in order of preference</h2>
+    <p class="lead">Angular gives you multiple ways to interact with the DOM. Always start at the top rung and only drop down when the rung above genuinely can’t do the job.</p>
+    <div class="ladder">
+      @for (t of tiers; track t.rank) {
+        <article class="tier" [class]="'tier--' + t.tone">
+          <div class="tier__head">
+            <span class="tier__rank">{{ t.rank }}</span>
+            <span class="tier__level">{{ t.level }}</span>
+            <span class="tier__tag">{{ t.tag }}</span>
+          </div>
+          <pre class="code code--sm"><code>{{ t.code }}</code></pre>
+          <p class="tier__why"><strong>Why:</strong> {{ t.why }}</p>
+        </article>
+      }
+    </div>
+    <p class="hint"><strong>Rule of thumb:</strong> if a binding can express it, use a binding. If you must reach a child, use a <a routerLink="/components/queries">query</a>. DOM APIs are the necessary evil for the last 5%.</p>
+  </section>
+
+  <!-- ============ WHY NOT ID / CLASS ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Why not just an <code>id</code> or <code>class</code>?</h2>
+    <p class="lead"><code>id</code>/<code>class</code> are <strong>global DOM selectors</strong> (<code>document.getElementById</code>, <code>querySelector</code>). They don’t know about Angular’s component tree or lifecycle — so if Angular re-renders, hides, or recreates an element, your raw reference can break. And you only ever get a bare DOM node, never the Angular instance.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>Concern</th><th><code>id</code> / <code>class</code> (raw DOM)</th><th><code>ElementRef</code> / <code>Renderer2</code> (Angular-aware)</th></tr>
+        </thead>
+        <tbody>
+          @for (r of compare; track r.concern) {
+            <tr>
+              <td class="cmp__k">{{ r.concern }}</td>
+              <td class="cmp__bad">{{ r.raw }}</td>
+              <td class="cmp__good">{{ r.angular }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint"><strong>One line:</strong> <code>id</code>/<code>class</code> = raw DOM, unsafe, not Angular-aware · <code>ElementRef.nativeElement</code> = a safe reference to a DOM node inside Angular · <code>Renderer2</code> = Angular’s secure, cross-platform way to manipulate the DOM.</p>
+  </section>
+
+  <!-- ============ LEVEL 3: THE DOM APIS ============ -->
+  <section class="block">
+    <h2 class="h2">🛠️ Level 3 — the DOM APIs (rare cases)</h2>
+    <p class="lead">When a binding and a query aren’t enough, these three are the tools — reach for them sparingly.</p>
+    <div class="apis">
+      @for (a of apis; track a.id) {
+        <article class="api">
+          <h3><span class="api__id">{{ a.id }}</span> {{ a.title }}</h3>
+          <p class="api__lead">{{ a.lead }}</p>
+          <pre class="code code--sm"><code>{{ a.code }}</code></pre>
+        </article>
+      }
+    </div>
+    <p class="hint"><code>afterNextRender</code> runs once after the next render; <code>afterEveryRender</code> runs after every render. Both are the <strong>only</strong> place Angular guarantees the DOM is ready.</p>
+  </section>
+
+  <!-- ============ afterNextRender vs DIRECT DOM ============ -->
+  <section class="block">
+    <h2 class="h2">⏱️ <code>afterNextRender</code> vs focusing via a lifecycle hook</h2>
+    <p class="lead">Same goal — focus an input when the component appears — but the timing is the whole story.</p>
+    <div class="split">
+      <div class="split__col split__col--bad">
+        <p class="split__cap">❌ Direct DOM API (in <code>ngAfterViewInit</code>)</p>
+        <pre class="code code--sm"><code>{{ codeDirectFocus }}</code></pre>
+        <p class="miss__why">Sometimes fails if Angular hasn’t finished rendering — it may run too early.</p>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">✅ <code>afterNextRender</code></p>
+        <pre class="code code--sm"><code>{{ codeAfterRenderFocus }}</code></pre>
+        <p class="miss__why">Always focuses the input <em>after</em> Angular paints → reliable user experience.</p>
+      </div>
+    </div>
+    <div class="note note--good">
+      <p class="note__lead">Summary in one line:</p>
+      <ul class="note__list">
+        <li><strong>DOM API directly</strong> = risky, may run too early.</li>
+        <li><strong><code>afterNextRender</code></strong> = safe, guaranteed DOM ready — perfect for one-time actions like focusing inputs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ RENDERER2 — TWO QUICK ANSWERS ============ -->
+  <section class="block">
+    <h2 class="h2">🟢 Two quick answers about <code>Renderer2</code></h2>
+    <div class="qa">
+      <p class="qa__q">Why does Angular provide <code>Renderer2</code>?</p>
+      <p class="qa__a">Direct DOM manipulation (<code>nativeElement.innerHTML</code>, <code>document.querySelector</code>) is unsafe — it <strong>breaks Angular’s encapsulation</strong> (styles, shadow DOM), <strong>doesn’t work in SSR or web workers</strong>, and can cause <strong>security issues</strong> (XSS via <code>innerHTML</code>). <code>Renderer2</code> gives you a safe, Angular-aware way to touch the DOM instead.</p>
+    </div>
+    <div class="qa">
+      <p class="qa__q"><code>Renderer2</code> vs queries — what’s the difference?</p>
+      <p class="qa__a"><strong>Queries</strong> (<code>viewChild</code>, <code>contentChild</code>) <em>find</em> children — a component instance to call methods on (<code>form.reset()</code>) or an <code>ElementRef</code> to measure/focus. <strong>Renderer2</strong> <em>manipulates</em> those nodes safely — set styles, classes, and listeners without breaking Angular’s rules. Analogy: a query hands you the <strong>remote control</strong> to a child; <code>Renderer2</code> is <strong>using that remote safely</strong> to change its settings.</p>
+    </div>
+  </section>
+
+  <!-- ============ INTERACTIVE ============ -->
+  <section class="block">
+    <h2 class="h2">🧪 Try it — the two DOM APIs you’ll actually use</h2>
+    <div class="demo">
+      <!-- demo 1: ElementRef → focus -->
+      <div class="demo__panel">
+        <p class="demo__title">1 · <span class="tagname">ElementRef</span> → focus an input</p>
+        <input #field class="demo__input" placeholder="I’m an <input #field> …" />
+        <div class="demo__row">
+          <button class="chip" (click)="focusField()">Focus via ElementRef</button>
+        </div>
+        @if (focusMsg()) { <p class="demo__note">✅ {{ focusMsg() }}</p> }
+        <p class="demo__code">No <code>id</code>, no <code>getElementById</code> — the query hands us the exact element, typed and scoped.</p>
+      </div>
+
+      <!-- demo 2: Renderer2 → toggle class -->
+      <div class="demo__panel">
+        <p class="demo__title">2 · <span class="tagname">Renderer2</span> → toggle a class</p>
+        <div #box class="demo__swatch">a &lt;div #box&gt; Renderer2 controls</div>
+        <div class="demo__row">
+          <button class="chip" (click)="toggleHighlight()">{{ lit() ? 'renderer.removeClass()' : 'renderer.addClass()' }}</button>
+        </div>
+        <p class="demo__code"><code>renderer.addClass(el, 'is-lit')</code> — respects style encapsulation and works on the server.</p>
+      </div>
+    </div>
+    <p class="puzzle__tip">Open the console: <code>afterNextRender</code> logs the host element only once the DOM is guaranteed to exist.</p>
+  </section>
+
+  <!-- ============ COMMON MISTAKES (+ AVOID) ============ -->
+  <section class="block">
+    <h2 class="h2">⚠️ Common mistakes — and what to do instead</h2>
+    <p class="lead">Three traps cover almost every DOM-API bug. Each is the same shape: a tempting shortcut on the left, the clean fix on the right.</p>
+
+    @for (m of mistakes; track m.title) {
+      <div class="miss">
+        <p class="miss__title">{{ m.title }}</p>
+        <div class="split">
+          <div class="split__col split__col--bad">
+            <p class="split__cap">❌ Don’t</p>
+            <pre class="code code--sm"><code>{{ m.bad }}</code></pre>
+          </div>
+          <div class="split__col split__col--good">
+            <p class="split__cap">✅ Do</p>
+            <pre class="code code--sm"><code>{{ m.good }}</code></pre>
+          </div>
+        </div>
+        <p class="miss__why">💡 {{ m.why }}</p>
+      </div>
+    }
+
+    <div class="note note--bad">
+      <p class="note__lead">The golden rules (straight from the docs):</p>
+      <ul class="note__list">
+        <li><strong>Avoid direct DOM manipulation whenever possible.</strong> Always prefer expressing your DOM’s structure in component templates and updating it with bindings.</li>
+        <li><strong>Render callbacks never run</strong> during server-side rendering or build-time pre-rendering.</li>
+        <li><strong>Never manipulate the DOM in other lifecycle hooks.</strong> Angular only guarantees a fully-rendered DOM inside render callbacks; reading/writing the DOM elsewhere can cause <em>layout thrashing</em> and hurt performance.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ MCQ DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — the APIs at a glance</summary>
+    <div class="ref__body">
+      <h4>ElementRef</h4>
+      <p class="order"><code>inject(ElementRef)</code> → <code>.nativeElement</code> is the host DOM node. Use for focus, <code>getBoundingClientRect()</code>, or passing a node to a chart/map library.</p>
+
+      <h4>Renderer2</h4>
+      <p class="order"><code>setStyle</code> · <code>addClass</code> / <code>removeClass</code> · <code>listen</code> · <code>setAttribute</code> — Angular’s secure, cross-platform DOM manipulation that respects style encapsulation.</p>
+
+      <h4>Render callbacks</h4>
+      <p class="order"><code>afterNextRender(cb)</code> — once after the next render · <code>afterEveryRender(cb)</code> — after every render. The only place the DOM is guaranteed ready. Browser-only (skipped during SSR).</p>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li><code>nativeElement</code> is raw DOM — guard it for server-side rendering (no DOM there).</li>
+        <li>Never access the DOM in the constructor or lifecycle hooks — use a render callback.</li>
+        <li>Prefer bindings and <a routerLink="/components/queries">queries</a>; DOM APIs are the last resort.</li>
+      </ul>
+    </div>
+  </details>
 </section>
