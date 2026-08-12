@@ -229,6 +229,15 @@
   <details class="ref">
     <summary>📖 Reference — the APIs at a glance</summary>
     <div class="ref__body">
+      <h4>Syntax</h4>
+      <ul class="ref__caveats">
+        <li><code>inject(ElementRef)</code> — a safe reference to this component's host DOM node.</li>
+        <li><code>.nativeElement</code> — the raw DOM node on an <code>ElementRef</code> (focus, measure).</li>
+        <li><code>Renderer2</code> — Angular's secure DOM API: <code>addClass</code>, <code>setStyle</code>, <code>listen</code>.</li>
+        <li><code>afterNextRender(cb)</code> — run once after the next render; DOM guaranteed ready.</li>
+        <li><code>afterEveryRender(cb)</code> — run after every render.</li>
+      </ul>
+
       <h4>ElementRef</h4>
       <p class="order"><code>inject(ElementRef)</code> → <code>.nativeElement</code> is the host DOM node. Use for focus, <code>getBoundingClientRect()</code>, or passing a node to a chart/map library.</p>
 

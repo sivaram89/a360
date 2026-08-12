@@ -109,4 +109,88 @@
       <p class="ex__why">💡 Forget <code>super.ngOnInit()</code> and the base's setup silently never runs.</p>
     </article>
   </section>
+
+  <!-- ============ QUICK DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — inheritance at a glance</summary>
+    <div class="ref__body">
+      <h4>Syntax</h4>
+      <ul class="ref__caveats">
+        <li><code>class Child extends Base</code> — inherit the base's inputs, outputs, handlers, and methods.</li>
+        <li><code>super(dep)</code> — call the base constructor from the child's constructor.</li>
+        <li><code>super.ngOnInit()</code> — run the base's lifecycle logic from inside an override.</li>
+        <li><code>override</code> — mark a child member that replaces one on the base.</li>
+      </ul>
+
+      <h4>What extends gives you</h4>
+      <p class="order"><code>class Child extends Base</code> — the child inherits <strong>inputs</strong>, <strong>outputs</strong>, <strong>event handlers</strong>, and <strong>methods</strong> automatically.</p>
+
+      <h4>What it does NOT give you</h4>
+      <p class="order">The <code>selector</code> and <code>template</code> — each component declares its own.</p>
+
+      <h4>Dependencies</h4>
+      <p class="order"><code>protected x = inject(Dep)</code> is inherited as-is. With constructor params, the child must call <code>super(dep)</code>.</p>
+
+      <h4>Lifecycle &amp; constructors</h4>
+      <p class="order">Overriding replaces the parent — use <code>override</code> and call <code>super.ngOnInit()</code> (and <code>super(...)</code> in constructors) so base setup still runs.</p>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li>Prefer <strong>composition</strong> for cross-cutting concerns; deep inheritance couples the child to base internals.</li>
+        <li>Forgetting <code>super.ngOnInit()</code> silently skips the base's setup.</li>
+        <li>Event handlers <strong>combine</strong> — they don't replace each other.</li>
+      </ul>
+    </div>
+  </details>
 </section>

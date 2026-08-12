@@ -1,5 +1,184 @@
-<section class="stub">
-  <p class="stub__no">Concept 12</p>
-  <h1 class="stub__title">Programmatically rendering components</h1>
-  <p class="stub__soon">🚧 Coming soon — syntax · how it works · use cases · good to know.</p>
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/components">03 · Components</a> › 12</p>
+    <h1>Programmatically rendering components</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> Usually you declare components in a template. When the component isn't known until runtime — dialogs, overlays, plugins, lazy-loaded views — you render it <strong>dynamically</strong> instead, either declaratively with <code>NgComponentOutlet</code> or imperatively with <code>ViewContainerRef.createComponent()</code>.</p>
+  </header>
+
+  <!-- ============ 1 · WHY ============ -->
+  <section class="block">
+    <h2 class="h2">🤔 Why programmatic rendering?</h2>
+    <p class="lead">Normally you declare components right in the template. But sometimes that isn't enough:</p>
+    <div class="glance">
+      <ul class="glance__list">
+        <li>🎲 The component <strong>type isn't known at compile time</strong> — it's decided at runtime.</li>
+        <li>🐢 You want to <strong>conditionally load heavy components</strong> (lazy load).</li>
+        <li>🧩 You need <strong>dynamic UIs</strong> — dialogs, popups, dashboards, plugin systems.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 · TWO MAIN APPROACHES ============ -->
+  <section class="block">
+    <h2 class="h2">🛣️ Two main approaches</h2>
+
+    <!-- A -->
+    <article class="appr appr--a">
+      <p class="appr__title"><span class="appr__badge">A</span> <code>NgComponentOutlet</code> — template-driven</p>
+      <p class="appr__lead"><strong>What it is:</strong> a structural directive (<code>*ngComponentOutlet</code>) that renders a component dynamically <em>inside a template</em>.</p>
+      <ul class="appr__list">
+        <li><strong>Key feature:</strong> declarative style → you stay in the template, no imperative code.</li>
+        <li><strong>Best for:</strong> conditional rendering (e.g. <code>AdminBio</code> vs <code>StandardBio</code>).</li>
+      </ul>
+      <pre class="code code--sm"><code>{{ exOutlet }}</code></pre>
+    </article>
+
+    <!-- B -->
+    <article class="appr appr--b">
+      <p class="appr__title"><span class="appr__badge">B</span> <code>ViewContainerRef</code> / <code>createComponent</code> — code-driven</p>
+      <p class="appr__lead"><strong>What it is:</strong> an imperative API that creates and inserts components directly in TypeScript.</p>
+      <ul class="appr__list">
+        <li><strong>Key feature:</strong> full control → you decide exactly <em>when</em> and <em>where</em> to insert / remove a component.</li>
+        <li><strong>Best for:</strong> popups, overlays, modals (attach to <code>document.body</code>) · lazy-loading heavy components with dynamic <code>import()</code>.</li>
+      </ul>
+      <pre class="code code--sm"><code>{{ exVcr }}</code></pre>
+    </article>
+
+    <div class="note note--good">
+      <p class="note__lead">Which one?</p>
+      <ul class="note__list">
+        <li><strong>Just swapping which component shows</strong> in a slot → <code>NgComponentOutlet</code> (simpler).</li>
+        <li><strong>Need to create / destroy on demand</strong>, or render outside the template → <code>ViewContainerRef</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WHY NOT IF/ELSE ============ -->
+  <section class="block">
+    <h2 class="h2">🧐 Why not just <code>&#64;if</code> / <code>*ngIf</code> instead?</h2>
+    <p class="lead"><code>*ngIf</code> works great when the components are <strong>known and imported</strong> at compile time — you're only toggling which pre-declared one shows.</p>
+    <div class="split">
+      <div class="split__col split__col--bad">
+        <p class="split__cap">❌ <code>*ngIf</code> — both types hardcoded</p>
+        <pre class="code code--sm"><code>{{ exIfElse }}</code></pre>
+        <p class="split__note">Angular must <strong>compile both components ahead of time</strong>, even if one is never used — and the type is fixed in the template.</p>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">✅ <code>NgComponentOutlet</code> — type from code</p>
+        <pre class="code code--sm"><code>{{ exOutletFn }}</code></pre>
+        <p class="split__note">The component <strong>class</strong> is decided at runtime — not hardcoded in the template.</p>
+      </div>
+    </div>
+    <div class="note note--good">
+      <p class="note__lead">The difference in one line</p>
+      <ul class="note__list">
+        <li><code>*ngIf</code> chooses between <strong>components you already named</strong> in the template.</li>
+        <li><code>NgComponentOutlet</code> renders a <strong>component class chosen at runtime</strong> — the type itself is dynamic.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3 · USE CASES ============ -->
+  <section class="block">
+    <h2 class="h2">📌 Use cases</h2>
+    <div class="glance">
+      <ul class="glance__list">
+        <li>💬 <strong>Dynamic dialogs / popups</strong> — render a modal only when needed.</li>
+        <li>🪟 <strong>Overlay components</strong> — attach popups to <code>document.body</code>, outside the normal hierarchy.</li>
+        <li>🧱 <strong>Plugin / dashboard tiles</strong> — render components chosen from config at runtime.</li>
+        <li>🐢 <strong>Lazy-loaded heavy views</strong> — create them only after a dynamic <code>import()</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4 · QUICK FULL EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">🛠️ Quick full example — a toast shown on demand</h2>
+    <p class="lead">A tiny <code>Toast</code> component that doesn't exist in any template — the host <strong>creates</strong> it on click and <strong>destroys</strong> it after two seconds.</p>
+    <pre class="code code--sm"><code>{{ exFull }}</code></pre>
+    <p class="ex__why">💡 <code>createComponent()</code> builds it · <code>setInput()</code> passes data in · <code>ref.destroy()</code> removes it. That create → configure → destroy cycle is the whole pattern.</p>
+  </section>
+
+  <!-- ============ QUICK DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — the two APIs at a glance</summary>
+    <div class="ref__body">
+      <h4>Syntax</h4>
+      <ul class="ref__caveats">
+        <li><code>*ngComponentOutlet="cmp"</code> — declaratively render a runtime-chosen component in the template.</li>
+        <li><code>NgComponentOutlet</code> — the directive to import from <code>&#64;angular/common</code>.</li>
+        <li><code>ViewContainerRef</code> — the anchor where components are created imperatively.</li>
+        <li><code>vcr.createComponent(Cmp)</code> — create &amp; insert a component in code; returns a <code>ComponentRef</code>.</li>
+        <li><code>ref.setInput('name', value)</code> — pass an input into the created component.</li>
+        <li><code>ref.destroy()</code> — remove the created component.</li>
+      </ul>
+
+      <h4>NgComponentOutlet (declarative)</h4>
+      <p class="order"><code>*ngComponentOutlet="cmp"</code> from <code>&#64;angular/common</code> — renders a component chosen at runtime, right in the template. Best for swapping which component shows.</p>
+
+      <h4>ViewContainerRef (imperative)</h4>
+      <p class="order"><code>vcr.createComponent(Cmp)</code> → returns a <code>ComponentRef</code> · <code>ref.setInput('x', v)</code> passes data · <code>ref.destroy()</code> removes it. Full control over when and where.</p>
+
+      <h4>Getting a ViewContainerRef</h4>
+      <p class="order"><code>viewChild.required('slot', &#123; read: ViewContainerRef &#125;)</code> on a <code>&lt;ng-container #slot /&gt;</code> anchor, or <code>inject(ViewContainerRef)</code>.</p>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li>Always <code>destroy()</code> what you create, or you leak components.</li>
+        <li>Prefer template control flow (<code>&#64;if</code> / <code>&#64;for</code>) when the set of components <em>is</em> known — reach for these APIs only when it isn't.</li>
+        <li>Pair with dynamic <code>import()</code> to lazy-load heavy components on demand.</li>
+      </ul>
+    </div>
+  </details>
 </section>
