@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
 export class TemplatesHome {
   readonly items = [
     { no: '01', path: 'binding', label: 'Binding dynamic text, properties & attributes', blurb: 'Interpolation, [property], [attr.x], class & style bindings, ARIA.', done: true },
-    { no: '02', path: 'event-listeners', label: 'Adding event listeners', blurb: '(click), $event, key modifiers, event options.' },
+    { no: '02', path: 'event-listeners', label: 'Adding event listeners', blurb: '(click), $event, key modifiers, preventDefault, custom event plugins.', done: true },
     { no: '03', path: 'two-way', label: 'Two-way binding', blurb: '[(x)] banana-in-a-box with model() and [(ngModel)].' },
     { no: '04', path: 'control-flow', label: 'Control flow', blurb: '@if / @else, @for + track, @switch, @empty.' },
     { no: '05', path: 'pipes', label: 'Pipes', blurb: 'Transform values in templates: | date, | currency, custom.' },

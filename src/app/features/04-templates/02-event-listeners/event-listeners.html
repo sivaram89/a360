@@ -1,0 +1,118 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/templates">04 · Templates</a> › 02</p>
+    <h1>Adding event listeners</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> bind to any DOM event with <code>(event)="statement"</code>. Angular registers the listener and tears it down when the component is destroyed — no manual <code>removeEventListener</code>.</p>
+  </header>
+
+  <!-- ============ KEY SYNTAX ============ -->
+  <section class="block">
+    <h2 class="h2">🔑 Key syntax</h2>
+    <pre class="code code--sm"><code>{{ syntax }}</code></pre>
+  </section>
+
+  <!-- ============ 1) EVENT CATEGORIES ============ -->
+  <section class="block">
+    <h2 class="h2">📚 Event categories</h2>
+    <p class="lead">Every element exposes a wide set of events — full list on <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element#events" target="_blank" rel="noopener">MDN: Element events ↗</a>.</p>
+    <div class="cats">
+      @for (c of cats; track c.name) {
+        <article class="cat">
+          <p class="cat__name">{{ c.name }}</p>
+          <p class="cat__note">{{ c.note }}</p>
+          <code class="cat__events">{{ c.events }}</code>
+        </article>
+      }
+    </div>
+    <p class="hint"><strong>IME</strong> = Input Method Editor: it helps compose a character step by step until you commit the final one. Also used for accented characters, <mark>emoji</mark> input, or speech-to-text.</p>
+  </section>
+
+  <!-- ============ 2) $event ============ -->
+  <section class="block">
+    <h2 class="h2">🎯 The <code>$event</code> object</h2>
+    <p class="lead">Angular provides a variable named <code>$event</code> that contains a reference to the event object.</p>
+    <pre class="code code--sm"><code>{{ evObj }}</code></pre>
+  </section>
+
+  <!-- ============ 3) KEYBOARD ============ -->
+  <section class="block">
+    <h2 class="h2">⌨️ Keyboard events</h2>
+    <p class="lead">Beyond filtering with <code>event.key</code> in code, Angular filters declaratively with dot-modifiers — chain modifier keys with the final key:</p>
+    <pre class="code code--sm"><code>{{ kbd }}</code></pre>
+  </section>
+
+  <!-- ============ 4) preventDefault ============ -->
+  <section class="block">
+    <h2 class="h2">🚫 Preventing default behavior</h2>
+    <p class="lead">Always prefer explicitly calling <code>preventDefault</code> — this approach makes the code's intent obvious.</p>
+    <pre class="code code--sm"><code>{{ prevent }}</code></pre>
+  </section>
+
+  <!-- ============ 5) CUSTOM EVENTS ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Extend event handling — custom events</h2>
+    <p class="lead">Custom events are user-defined handlers that extend Angular's native event system beyond standard browser events. They're created via <strong>Event Plugins</strong> registered through the <code>EVENT_MANAGER_PLUGINS</code> injection token — letting you create reusable event patterns across your app.</p>
+
+    <div class="split">
+      <div class="split__col split__col--bad">
+        <p class="split__cap">❌ Without a plugin — debounce lives in the component</p>
+        <pre class="code code--sm"><code>{{ without }}</code></pre>
+        <p class="miss__why">Repetitive code, harder to reuse, less readable template.</p>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">✅ With a plugin — clean component, declarative template</p>
+        <pre class="code code--sm"><code>{{ withPlugin }}</code></pre>
+        <p class="miss__why">Cleaner component, reusable plugin, clear intent in the template.</p>
+      </div>
+    </div>
+
+    <p class="hint">The plugin — <code>supports()</code> claims the event name, <code>addEventListener()</code> wires it up and returns a teardown fn:</p>
+    <pre class="code code--sm"><code>{{ plugin }}</code></pre>
+  </section>
+
+  <!-- ============ ARCHITECT NOTE ============ -->
+  <div class="note note--warn">
+    <p class="note__lead">⚡ Worth knowing</p>
+    <p class="note__p">Each fired event runs change detection. On high-frequency events (<code>mousemove</code>, <code>scroll</code>, <code>input</code>) that can get expensive — debounce, or handle them outside Angular's zone.</p>
+  </div>
+
+  <!-- ============ DRILL ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — key syntax</summary>
+    <div class="ref__body">
+      <ul class="ref__caveats">
+        <li><code>(event)="statement"</code> — bind a handler to any DOM event.</li>
+        <li><code>$event</code> — reference to the event object, passed into the handler.</li>
+        <li><code>(keyup.enter)</code> / <code>(keyup.shift.enter)</code> — filter by key with dot-modifiers.</li>
+        <li><code>$event.preventDefault()</code> — explicitly cancel the default behavior.</li>
+        <li><code>(input.debounce.500)</code> — custom event from an <code>EventManagerPlugin</code> registered via <code>EVENT_MANAGER_PLUGINS</code>.</li>
+      </ul>
+    </div>
+  </details>
+</section>
