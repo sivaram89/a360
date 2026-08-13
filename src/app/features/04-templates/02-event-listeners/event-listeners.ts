@@ -1,5 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CodeBlock } from '../../../shared/components/code-block/code-block';
 
 interface Cat {
   name: string;
@@ -15,7 +16,7 @@ interface Mcq {
 
 @Component({
   selector: 'app-tpl-event-listeners',
-  imports: [RouterLink],
+  imports: [RouterLink, CodeBlock],
   templateUrl: './event-listeners.html',
   styleUrl: './event-listeners.scss',
 })

@@ -8,7 +8,7 @@
   <!-- ============ KEY SYNTAX ============ -->
   <section class="block">
     <h2 class="h2">🔑 Key syntax</h2>
-    <pre class="code code--sm"><code>{{ syntax }}</code></pre>
+    <code-block lang="html" [code]="syntax" />
   </section>
 
   <!-- ============ 1) EVENT CATEGORIES ============ -->
@@ -31,21 +31,21 @@
   <section class="block">
     <h2 class="h2">🎯 The <code>$event</code> object</h2>
     <p class="lead">Angular provides a variable named <code>$event</code> that contains a reference to the event object.</p>
-    <pre class="code code--sm"><code>{{ evObj }}</code></pre>
+    <code-block lang="ts" [code]="evObj" />
   </section>
 
   <!-- ============ 3) KEYBOARD ============ -->
   <section class="block">
     <h2 class="h2">⌨️ Keyboard events</h2>
     <p class="lead">Beyond filtering with <code>event.key</code> in code, Angular filters declaratively with dot-modifiers — chain modifier keys with the final key:</p>
-    <pre class="code code--sm"><code>{{ kbd }}</code></pre>
+    <code-block lang="html" [code]="kbd" />
   </section>
 
   <!-- ============ 4) preventDefault ============ -->
   <section class="block">
     <h2 class="h2">🚫 Preventing default behavior</h2>
     <p class="lead">Always prefer explicitly calling <code>preventDefault</code> — this approach makes the code's intent obvious.</p>
-    <pre class="code code--sm"><code>{{ prevent }}</code></pre>
+    <code-block lang="ts" [code]="prevent" />
   </section>
 
   <!-- ============ 5) CUSTOM EVENTS ============ -->
@@ -56,18 +56,18 @@
     <div class="split">
       <div class="split__col split__col--bad">
         <p class="split__cap">❌ Without a plugin — debounce lives in the component</p>
-        <pre class="code code--sm"><code>{{ without }}</code></pre>
+        <code-block lang="ts" [code]="without" />
         <p class="miss__why">Repetitive code, harder to reuse, less readable template.</p>
       </div>
       <div class="split__col split__col--good">
         <p class="split__cap">✅ With a plugin — clean component, declarative template</p>
-        <pre class="code code--sm"><code>{{ withPlugin }}</code></pre>
+        <code-block lang="ts" [code]="withPlugin" />
         <p class="miss__why">Cleaner component, reusable plugin, clear intent in the template.</p>
       </div>
     </div>
 
     <p class="hint">The plugin — <code>supports()</code> claims the event name, <code>addEventListener()</code> wires it up and returns a teardown fn:</p>
-    <pre class="code code--sm"><code>{{ plugin }}</code></pre>
+    <code-block lang="ts" [code]="plugin" />
   </section>
 
   <!-- ============ ARCHITECT NOTE ============ -->
