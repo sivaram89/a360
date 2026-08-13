@@ -1,0 +1,309 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/templates">04 · Templates</a> › 01</p>
+    <h1>Binding — dynamic text, properties &amp; attributes</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> a <strong>binding</strong> is a live wire between your component's data and the template. Change the data (ideally a <a routerLink="/signals">signal</a>) and Angular updates the rendered DOM for you. There are four shapes: <code>{{ '{{ }}' }}</code> text, <code>[prop]</code> properties, <code>[attr.x]</code> attributes, and <code>[class]</code>/<code>[style]</code>.</p>
+  </header>
+
+  <!-- ============ AT A GLANCE ============ -->
+  <section class="glance">
+    <p class="glance__def">A binding creates a dynamic connection between a component's template and its data, so changes to the data automatically update the rendered template. You describe <em>what</em> the DOM should show; Angular does the updating.</p>
+    <p class="glance__lead">The four things you can bind:</p>
+    <ul class="glance__list">
+      <li>📝 <strong>Text</strong> — <code>{{ '{{ value }}' }}</code> renders a value as text.</li>
+      <li>🔌 <strong>Properties</strong> — <code>[disabled]="x"</code> sets a DOM / component / directive property.</li>
+      <li>🏷️ <strong>Attributes</strong> — <code>[attr.role]="x"</code> when no DOM property exists.</li>
+      <li>🎨 <strong>Classes &amp; styles</strong> — <code>[class.open]</code>, <code>[style.height.px]</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ============ INTERACTIVE PLAYGROUND ============ -->
+  <section class="block">
+    <h2 class="h2">🧪 One badge, four bindings — change a control, watch the DOM</h2>
+    <p class="lead">Every knob below drives a signal. The badge on the right uses <strong>text interpolation</strong> (name), a <strong>property binding</strong> (title), <strong>class bindings</strong> (theme + online) and a <strong>style binding</strong> (size) — all at once.</p>
+    <div class="demo">
+      <div class="demo__controls">
+        <label class="ctrl">
+          <span class="ctrl__k">Name <em>{{ '{{ name() }}' }}</em></span>
+          <input class="ctrl__input" [value]="name()" (input)="onName($event)" placeholder="Type a name…" />
+        </label>
+
+        <div class="ctrl">
+          <span class="ctrl__k">Theme <em>[class]</em></span>
+          <div class="ctrl__row">
+            @for (t of themes; track t) {
+              <button class="chip" [class.chip--on]="theme() === t" (click)="setTheme(t)">{{ t }}</button>
+            }
+          </div>
+        </div>
+
+        <label class="ctrl">
+          <span class="ctrl__k">Font size <em>[style.font-size.px]</em> — {{ size() }}px</span>
+          <input class="ctrl__range" type="range" min="12" max="34" [value]="size()" (input)="onSize($event)" />
+        </label>
+
+        <label class="ctrl ctrl--switch">
+          <input type="checkbox" [checked]="online()" (change)="online.set($any($event.target).checked)" />
+          <span class="ctrl__k">Online <em>[class.online]</em></span>
+        </label>
+      </div>
+
+      <div class="demo__stage">
+        <span
+          class="badge"
+          [class]="theme()"
+          [class.online]="online()"
+          [style.font-size.px]="size()"
+          [attr.aria-label]="name() + '’s status'"
+        >{{ name() }}</span>
+        <p class="demo__hint">Bound <code>aria-label</code>: <code>{{ name() }}’s status</code></p>
+      </div>
+    </div>
+    <p class="demo__code-cap">What Angular effectively renders right now:</p>
+    <pre class="code code--sm"><code>{{ renderedBadge() }}</code></pre>
+  </section>
+
+  <!-- ============ THE FOUR SYNTAXES ============ -->
+  <section class="block">
+    <h2 class="h2">🧭 The full picture — four binding syntaxes</h2>
+    <p class="lead">One mental model: <strong>square brackets set things</strong> (properties, attributes, classes, styles); <strong>double braces write text</strong>. Learn these four and every template makes sense.</p>
+    <div class="kinds">
+      @for (k of kinds; track k.name) {
+        <article class="kind" [class]="'kind--' + k.tone">
+          <div class="kind__head">
+            <code class="kind__syntax">{{ k.syntax }}</code>
+            <span class="kind__name">{{ k.name }}</span>
+          </div>
+          <p class="kind__what">{{ k.what }}</p>
+          <pre class="code code--sm"><code>{{ k.example }}</code></pre>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ TEXT INTERPOLATION ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Text interpolation — <code>{{ '{{ }}' }}</code></h2>
+    <p class="lead">Double curly braces tell Angular it owns the expression inside and must keep it up to date. You can use it anywhere you'd write text in HTML. All values are converted to a string (objects/arrays via <code>toString</code>).</p>
+    <div class="split">
+      <div class="split__col split__col--warn">
+        <p class="split__cap">Plain field — may not update</p>
+        <pre class="code code--sm"><code>{{ codeInterpPlain }}</code></pre>
+        <p class="miss__why">No guarantee the view refreshes when this changes.</p>
+      </div>
+      <div class="split__col split__col--good">
+        <p class="split__cap">Signal — always updates</p>
+        <pre class="code code--sm"><code>{{ codeInterpSignal }}</code></pre>
+        <p class="miss__why">Angular tracks signals read in the template and re-renders on change.</p>
+      </div>
+    </div>
+    <p class="hint">Click a button that calls <code>theme.set('light')</code> and the <code>&lt;p&gt;</code> re-renders to the new value — no manual DOM work.</p>
+  </section>
+
+  <!-- ============ PROPERTY BINDING — 4 TARGETS ============ -->
+  <section class="block">
+    <h2 class="h2">🔌 Property binding — one syntax, four targets</h2>
+    <p class="lead"><code>[thing]="expr"</code> sets <code>thing</code> on whatever the element <em>is</em>. Same brackets, different target:</p>
+    <div class="targets">
+      @for (t of targets; track t.id) {
+        <article class="target" [class]="'target--' + t.tone">
+          <h3><span class="target__id">{{ t.id }}</span> {{ t.title }}</h3>
+          <p class="target__lead">{{ t.lead }}</p>
+          <pre class="code code--sm"><code>{{ t.code }}</code></pre>
+        </article>
+      }
+    </div>
+    <p class="hint"><strong>Interpolation inside an attribute</strong> is also a property binding under the hood:</p>
+    <pre class="code code--sm"><code>{{ interpAlt }}</code></pre>
+  </section>
+
+  <!-- ============ PROPERTY vs ATTRIBUTE ============ -->
+  <section class="block">
+    <h2 class="h2">🏷️ Property vs attribute — the one that trips people up</h2>
+    <p class="lead">HTML attributes seed an element; DOM <em>properties</em> are the live values. Angular binds to <strong>properties by default</strong>. Reach for <code>[attr.]</code> only when there's no property to bind.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>Concern</th><th><code>[prop]</code> — property</th><th><code>[attr.x]</code> — attribute</th></tr>
+        </thead>
+        <tbody>
+          @for (r of propVsAttr; track r.concern) {
+            <tr>
+              <td class="cmp__k">{{ r.concern }}</td>
+              <td class="cmp__good">{{ r.prop }}</td>
+              <td class="cmp__bad">{{ r.attr }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint"><strong>Rule:</strong> try <code>[prop]</code> first. Need SVG, ARIA, <code>data-*</code>, or <code>colspan</code>? Those have no DOM property → use <code>[attr.x]</code>. A <code>null</code> value removes the attribute.</p>
+  </section>
+
+  <!-- ============ CLASS BINDINGS ============ -->
+  <section class="block">
+    <h2 class="h2">🎨 CSS class bindings</h2>
+    <p class="lead">Toggle a single class with <code>[class.name]</code>, or drive the whole list with <code>[class]</code> — which accepts a string, an array, or a record.</p>
+    <div class="table-wrap">
+      <table class="cmp cmp--forms">
+        <thead>
+          <tr><th>Syntax</th><th>Bound value</th><th>Renders</th></tr>
+        </thead>
+        <tbody>
+          @for (f of classForms; track f.type) {
+            <tr>
+              <td class="cmp__k"><code>{{ f.type }}</code></td>
+              <td><code>{{ f.value }}</code></td>
+              <td class="cmp__good"><code>{{ f.renders }}</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="note note--good">
+      <p class="note__lead">Angular combines them intelligently:</p>
+      <pre class="code code--sm"><code>&lt;ul class="list" [class]="listType()" [class.expanded]="isExpanded()"&gt;
+// listType() = 'box', isExpanded() = true  →  class="list box expanded"</code></pre>
+      <ul class="note__list">
+        <li>Compared by reference (<code>===</code>) for arrays/objects — assign a <strong>new</strong> instance to trigger updates.</li>
+        <li>No guaranteed class order; invalid class strings are ignored.</li>
+        <li>Need space-separated keys or object mutation? Use the <a routerLink="/directives">ngClass</a> directive instead.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ STYLE BINDINGS ============ -->
+  <section class="block">
+    <h2 class="h2">🖌️ CSS style bindings</h2>
+    <p class="lead">Set one property with <code>[style.prop]</code> (optionally with a <code>.unit</code> suffix), or many at once with <code>[style]</code> as a string or record.</p>
+    <div class="table-wrap">
+      <table class="cmp cmp--forms">
+        <thead>
+          <tr><th>Syntax</th><th>Example</th><th>Renders</th></tr>
+        </thead>
+        <tbody>
+          @for (f of styleForms; track f.type) {
+            <tr>
+              <td class="cmp__k"><code>{{ f.type }}</code></td>
+              <td><code>{{ f.value }}</code></td>
+              <td class="cmp__good"><code>{{ f.renders }}</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Same reference rule as classes: mutating a style object won't update — assign a new one. Collisions between multiple bindings for the same property resolve by <strong>style precedence order</strong>.</p>
+  </section>
+
+  <!-- ============ ARIA ============ -->
+  <section class="block">
+    <h2 class="h2">♿ ARIA attributes</h2>
+    <p class="lead">Bind string values straight to ARIA attributes. Angular writes the string and removes the attribute when the value is <code>null</code>.</p>
+    <pre class="code code--sm"><code>{{ codeAria }}</code></pre>
+    <p class="hint">Some ARIA features expose DOM properties or directive inputs that accept structured values (like element references) — use a normal <code>[prop]</code> binding for those. See the <a routerLink="/components">accessibility</a> guidance for details.</p>
+  </section>
+
+  <!-- ============ COMMON MISTAKES ============ -->
+  <section class="block">
+    <h2 class="h2">⚠️ Common mistakes — and the fix</h2>
+    <p class="lead">Four traps cover almost every binding bug. Same shape each time: the tempting version on the left, the correct one on the right.</p>
+    @for (m of mistakes; track m.title) {
+      <div class="miss">
+        <p class="miss__title">{{ m.title }}</p>
+        <div class="split">
+          <div class="split__col split__col--bad">
+            <p class="split__cap">❌ Don’t</p>
+            <pre class="code code--sm"><code>{{ m.bad }}</code></pre>
+          </div>
+          <div class="split__col split__col--good">
+            <p class="split__cap">✅ Do</p>
+            <pre class="code code--sm"><code>{{ m.good }}</code></pre>
+          </div>
+        </div>
+        <p class="miss__why">💡 {{ m.why }}</p>
+      </div>
+    }
+  </section>
+
+  <!-- ============ MCQ DRILLS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Quick drills
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISION LOOP ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revision loop <span class="score">{{ mastered() }} / {{ deck.length }} mastered</span></h2>
+    <div class="loop">
+      @if (remaining() > 0) {
+        <div class="flash" (click)="reveal()">
+          <p class="flash__side">{{ revealed() ? 'ANSWER' : 'RECALL' }}</p>
+          <p class="flash__text">{{ revealed() ? current().back : current().front }}</p>
+          @if (!revealed()) { <p class="flash__hint">click to reveal</p> }
+        </div>
+        @if (revealed()) {
+          <div class="loop__actions">
+            <button class="mini ghost" (click)="again()">↻ Review again</button>
+            <button class="mini" (click)="knew()">✓ Knew it</button>
+          </div>
+        }
+      } @else {
+        <div class="flash flash--done">
+          <p class="flash__text">🎉 Deck cleared — all {{ deck.length }} mastered!</p>
+          <button class="mini" (click)="restart()">Restart</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — binding syntax at a glance</summary>
+    <div class="ref__body">
+      <h4>Syntax</h4>
+      <ul class="ref__caveats">
+        <li><code>{{ '{{ expr }}' }}</code> — text interpolation; value coerced to a string.</li>
+        <li><code>[prop]="expr"</code> — property on a DOM element, component, or directive.</li>
+        <li><code>[attr.name]="expr"</code> — HTML attribute via setAttribute; <code>null</code> removes it.</li>
+        <li><code>[class.name]="bool"</code> — toggle one CSS class.</li>
+        <li><code>[class]="string | string[] | Record"</code> — set the whole class list.</li>
+        <li><code>[style.prop]="expr"</code> / <code>[style.prop.unit]="n"</code> — one style, optional unit.</li>
+        <li><code>[style]="string | Record"</code> — set many styles at once.</li>
+      </ul>
+
+      <h4>Property vs attribute</h4>
+      <p class="order">Bind to the <strong>DOM property</strong> by default (<code>[value]</code>, <code>[disabled]</code>). Use <code>[attr.x]</code> only when no property exists — SVG, ARIA, <code>data-*</code>, <code>colspan</code>.</p>
+
+      <h4>Objects &amp; arrays</h4>
+      <p class="order"><code>[class]</code> / <code>[style]</code> objects and arrays are compared by reference (<code>===</code>). Always assign a <strong>new</strong> instance to apply changes — never mutate in place.</p>
+
+      <h4>⚠️ Caveats</h4>
+      <ul class="ref__caveats">
+        <li>Bindings that change over time should read from <a routerLink="/signals">signals</a>.</li>
+        <li><code>disabled="{{ '{{ x }}' }}"</code> sets the attribute to a string — use <code>[disabled]</code> for the boolean property.</li>
+        <li>Class bindings don't support space-separated keys or object mutation — use <code>ngClass</code> for those.</li>
+        <li>Angular doesn't guarantee CSS class order on the rendered element.</li>
+      </ul>
+    </div>
+  </details>
+</section>

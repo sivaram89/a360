@@ -1,0 +1,10 @@
+import { Routes } from '@angular/router';
+
+/**
+ * Child routes for the Templates module.
+ * '' = the landing page (card index); each concept is its own lazy page.
+ */
+export const TEMPLATES_ROUTES: Routes = [
+  { path: '', loadComponent: () => import('./templates').then((m) => m.TemplatesHome) },
+  { path: 'binding', loadComponent: () => import('./01-binding/binding').then((m) => m.Binding) },
+];

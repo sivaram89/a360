@@ -1,0 +1,28 @@
+<section class="home">
+  <header class="home__head">
+    <h1>04 · Templates</h1>
+    <p>How Angular turns a component's data into live HTML. Pick a concept for a small, focused refresher — <strong>syntax · how it works · use cases · good to know</strong>.</p>
+  </header>
+
+  <div class="grid">
+    @for (c of items; track c.path) {
+      @if (c.done) {
+        <a class="card" [routerLink]="c.path">
+          <span class="card__no">{{ c.no }}</span>
+          <span class="card__body">
+            <strong class="card__label">{{ c.label }}</strong>
+            <small class="card__blurb">{{ c.blurb }}</small>
+          </span>
+        </a>
+      } @else {
+        <span class="card card--soon" aria-disabled="true">
+          <span class="card__no">{{ c.no }}</span>
+          <span class="card__body">
+            <strong class="card__label">{{ c.label }} <em class="soon">soon</em></strong>
+            <small class="card__blurb">{{ c.blurb }}</small>
+          </span>
+        </span>
+      }
+    }
+  </div>
+</section>
