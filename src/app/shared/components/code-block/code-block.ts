@@ -52,35 +52,35 @@ function highlight(src: string): string {
   `,
   styles: [
     `
-    :host { display: block; margin: 0.7rem 0; }
+    :host { display: block; margin: 0.55rem 0; }
     .cb {
       margin: 0;
       background: #fafafa;
       border: 1px solid #ececec;
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
     }
     .cb__lang {
-      padding: 0.7rem 1rem 0;
+      padding: 0.5rem 0.85rem 0;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       color: #9a9ea6;
     }
     .cb__pre {
       margin: 0;
-      padding: 0.55rem 1rem 0.9rem;
+      padding: 0.4rem 0.85rem 0.7rem;
       overflow-x: auto;
     }
     .cb__pre code {
       background: none;
       padding: 0;
       font-family: "SF Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
-      font-size: 0.82rem;
-      line-height: 1.7;
+      font-size: 0.76rem;
+      line-height: 1.55;
       color: #383a42;
       white-space: pre;
     }
-    .cb__pre .c { color: #a0a1a7; }                       /* comment   */
+    .cb__pre .c { color: #7a8089; background: #eceef2; border-radius: 3px; padding: 0 0.28rem; } /* comment */
     .cb__pre .s { color: #50a14f; }                       /* string    */
     .cb__pre .k { color: #8250df; }                       /* keyword   */
     .cb__pre .f { color: #4078f2; }                       /* function  */

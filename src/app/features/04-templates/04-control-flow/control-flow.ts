@@ -2,11 +2,6 @@ import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CodeBlock } from '../../../shared/components/code-block/code-block';
 
-interface Row {
-  k: string;
-  a: string;
-  b: string;
-}
 interface Mcq {
   q: string;
   options: string[];
@@ -41,13 +36,13 @@ export class ControlFlow {
 }`;
 
   // ── track options ──
-  readonly trackOptions = `<!-- ✅ best: a stable, unique property -->
+  readonly trackOptions = `// ✅ best: a stable, unique property
 @for (item of items; track item.id) { … }
 
-<!-- ok for STATIC lists that never change -->
+// ok for STATIC lists that never change
 @for (item of items; track $index) { … }
 
-<!-- ⚠️ last resort: the item itself (=== identity) — slow updates -->
+// ⚠️ last resort: the item itself (=== identity) — slow updates
 @for (item of items; track item) { … }`;
 
   // ── contextual variables (all six in one example) ──
@@ -75,7 +70,7 @@ export class ControlFlow {
   @case ('admin') {
     <app-admin-dashboard />
   }
-  @case ('reviewer')     <!-- consecutive @case = shared block -->
+  @case ('reviewer')     // consecutive @case = shared block
   @case ('editor') {
     <app-editor-dashboard />
   }
@@ -99,12 +94,26 @@ export class AppComponent {
 }`;
 
   // ── narrowing workaround ──
-  readonly narrowing = `<!-- ❌ narrowing fails: the switch value is a signal/function call -->
+  readonly narrowing = `// ❌ narrowing fails: the switch value is a signal / function call
 @switch (state()) { … }
 
-<!-- ✅ assign to a @let variable first, then switch on it -->
+// ✅ assign to a @let variable first, then switch on it
 @let s = state();
 @switch (s) { … }`;
+
+  // ── exhaustive over a NESTED union ──
+  readonly nestedNever = `@Component({
+  template: \`
+    @switch (state.mode) {
+      @case ('show') { {{ state.menu }} }
+      @case ('hide') {}
+      @default never(state);   // pass the whole object so every union member is checked
+    }
+  \`,
+})
+export class App {
+  state!: { mode: 'hide' } | { mode: 'show'; menu: number };
+}`;
 
   // ── mutation ──
   readonly mutation = `// same reference, changed contents = a mutation
@@ -134,15 +143,6 @@ item.name = 'Grace';   // 🟢 reference stays identical; only the inside change
 } @else {
   <p>Loading team…</p>
 }`;
-
-  // ── *ngFor vs @for ──
-  readonly cmp: Row[] = [
-    { k: 'Identity key', a: 'trackBy function', b: 'track expression (inline)' },
-    { k: 'On tracked change', a: 'Often destroys & recreates the element', b: 'Reuses the view, updates bindings' },
-    { k: 'Empty state', a: 'Needs a separate *ngIf', b: 'Built-in @empty block' },
-    { k: 'Import needed', a: 'CommonModule / NgFor', b: 'None — built into the template' },
-    { k: 'track', a: 'Optional (perf footgun if omitted)', b: 'Required — enforced by the compiler' },
-  ];
 
   // ── reference cheatsheet ──
   readonly refSyntax = `@if (c) { … } @else if (c2) { … } @else { … }        // conditional render
