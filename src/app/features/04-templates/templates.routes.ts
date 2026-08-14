@@ -8,4 +8,5 @@ export const TEMPLATES_ROUTES: Routes = [
   { path: '', loadComponent: () => import('./templates').then((m) => m.TemplatesHome) },
   { path: 'binding', loadComponent: () => import('./01-binding/binding').then((m) => m.Binding) },
   { path: 'event-listeners', loadComponent: () => import('./02-event-listeners/event-listeners').then((m) => m.EventListeners) },
+  { path: 'two-way', loadComponent: () => import('./03-two-way/two-way').then((m) => m.TwoWay) },
 ];

@@ -4,7 +4,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 const KEYWORDS = [
   'export', 'import', 'from', 'class', 'extends', 'implements', 'interface', 'type', 'enum',
   'const', 'let', 'var', 'function', 'return', 'new', 'override', 'public', 'private',
-  'protected', 'readonly', 'static', 'void', 'string', 'number', 'boolean', 'any', 'unknown',
+  'protected', 'readonly', 'static',
   'this', 'super', 'null', 'undefined', 'true', 'false', 'if', 'else', 'for', 'while', 'do',
   'switch', 'case', 'break', 'continue', 'of', 'in', 'async', 'await', 'throw', 'try', 'catch',
   'instanceof', 'typeof', 'as',
@@ -14,9 +14,12 @@ const RE = new RegExp(
   '(&lt;!--[\\s\\S]*?--&gt;)' +                                  // 1 html comment
     '|(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)' +                   // 2 js comment
     "|('(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\"|`(?:[^`\\\\]|\\\\.)*`)" + // 3 string
-    '|(&lt;\\/?)([A-Za-z][\\w-]*)' +                             // 4 tag-open  5 tag-name
-    '|\\b(' + KEYWORDS.join('|') + ')\\b' +                      // 6 keyword
-    '|\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()',                        // 7 function call
+    '|(@[A-Za-z_]\\w*)' +                                         // 4 decorator
+    '|(&lt;\\/?)([A-Za-z][\\w-]*)' +                             // 5 tag-open  6 tag-name
+    '|\\b(' + KEYWORDS.join('|') + ')\\b' +                      // 7 keyword
+    '|\\b(\\d[\\d_]*(?:\\.\\d+)?)\\b' +                          // 8 number
+    '|\\b([A-Z][A-Za-z0-9_$]*)\\b' +                            // 9 type (PascalCase)
+    '|\\b([A-Za-z_$][\\w$]*)(?=\\s*\\()',                        // 10 function call
   'g',
 );
 
@@ -25,12 +28,15 @@ function esc(s: string): string {
 }
 
 function highlight(src: string): string {
-  return esc(src).replace(RE, (m, htmlC, jsC, str, tagOpen, tagName, kw, fn) => {
+  return esc(src).replace(RE, (m, htmlC, jsC, str, dec, tagOpen, tagName, kw, num, type, fn) => {
     if (htmlC) return `<span class="c">${htmlC}</span>`;
     if (jsC) return `<span class="c">${jsC}</span>`;
     if (str) return `<span class="s">${str}</span>`;
+    if (dec) return `<span class="d">${dec}</span>`;
     if (tagName) return `${tagOpen}<span class="t">${tagName}</span>`;
     if (kw) return `<span class="k">${kw}</span>`;
+    if (num) return `<span class="n">${num}</span>`;
+    if (type) return `<span class="y">${type}</span>`;
     if (fn) return `<span class="f">${fn}</span>`;
     return m;
   });
@@ -46,39 +52,42 @@ function highlight(src: string): string {
   `,
   styles: [
     `
-    :host { display: block; margin: 0.9rem 0; }
+    :host { display: block; margin: 0.7rem 0; }
     .cb {
       margin: 0;
-      background: #fbfbfd;
-      border: 1px solid #e7e5ee;
+      background: #fafafa;
+      border: 1px solid #ececec;
       border-radius: 10px;
       overflow: hidden;
     }
     .cb__lang {
-      padding: 0.5rem 0.95rem 0.15rem;
-      font-family: system-ui, sans-serif;
-      font-size: 0.72rem;
-      color: #9299a6;
+      padding: 0.7rem 1rem 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      color: #9a9ea6;
     }
     .cb__pre {
       margin: 0;
-      padding: 0.4rem 0.95rem 0.95rem;
+      padding: 0.55rem 1rem 0.9rem;
       overflow-x: auto;
     }
     .cb__pre code {
       background: none;
       padding: 0;
-      font-family: "Cascadia Code", "Consolas", "SF Mono", ui-monospace, monospace;
+      font-family: "SF Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
       font-size: 0.82rem;
-      line-height: 1.65;
-      color: #24292f;
+      line-height: 1.7;
+      color: #383a42;
       white-space: pre;
     }
-    .cb__pre .c { color: #9aa1ad; font-style: italic; }  /* comment */
-    .cb__pre .s { color: #16803c; }                       /* string */
-    .cb__pre .k { color: #7c3aed; }                       /* keyword */
-    .cb__pre .f { color: #2563eb; }                       /* function */
-    .cb__pre .t { color: #d1242f; }                       /* html tag */
+    .cb__pre .c { color: #a0a1a7; }                       /* comment   */
+    .cb__pre .s { color: #50a14f; }                       /* string    */
+    .cb__pre .k { color: #8250df; }                       /* keyword   */
+    .cb__pre .f { color: #4078f2; }                       /* function  */
+    .cb__pre .d { color: #4078f2; }                       /* decorator */
+    .cb__pre .y { color: #c18401; }                       /* type/class*/
+    .cb__pre .n { color: #986801; }                       /* number    */
+    .cb__pre .t { color: #e45649; }                       /* html tag  */
     `,
   ],
 })

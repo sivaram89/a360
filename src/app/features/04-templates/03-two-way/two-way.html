@@ -1,0 +1,87 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/templates">04 · Templates</a> › 03</p>
+    <h1>Two-way binding</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> bind a value <em>into</em> an element while also letting that element propagate changes back through the same binding — data flows both ways at once.</p>
+  </header>
+
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li><code>[(x)]</code> — two-way data binding = <code>[x]</code> (property in) + <code>(xChange)</code> (event out).</li>
+      <li>With form controls: <code>[(ngModel)]="prop"</code> (needs <code>FormsModule</code>).</li>
+      <li>Between components: child exposes <code>count = model(0)</code>; parent binds <code>[(count)]</code> → both sync automatically.</li>
+      <li>Angular 17+ → <code>model()</code>; older → <code>&#64;Input</code> + <code>&#64;Output() xChange</code>.</li>
+    </ul>
+  </aside>
+
+  <!-- ============ SYNTAX ============ -->
+  <section class="block">
+    <h2 class="h2">🍌 Syntax — banana in a box <code>[()]</code></h2>
+    <p class="lead">Combine <strong>property binding</strong> <code>[x]</code> and <strong>event binding</strong> <code>(x)</code> into one target: <code>[(x)]</code>. Angular expands it into the two halves for you.</p>
+    <code-block lang="html" [code]="syntax" />
+  </section>
+
+  <!-- ============ FORMS ============ -->
+  <section class="block">
+    <h2 class="h2">📝 Using 2-way binding in forms — <code>[(ngModel)]</code></h2>
+    <p class="lead">Import <code>FormsModule</code>, then use the <code>NgModel</code> directive to keep a form field and a component property in sync.</p>
+    <code-block lang="ts" [code]="forms" />
+  </section>
+
+  <!-- ============ BETWEEN COMPONENTS ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Two-way binding between components</h2>
+    <p class="lead">The <strong>parent</strong> owns the state and binds it with <code>[(count)]</code>; the <strong>child</strong> owns the update logic. Both stay in sync automatically.</p>
+    <code-block lang="ts" [code]="betweenCode" />
+  </section>
+
+  <!-- ============ ENABLING ============ -->
+  <section class="block">
+    <h2 class="h2">🔧 Enabling it — what each side needs</h2>
+    <p class="lead">Two things wire it up:</p>
+    <ul class="reqs">
+      <li><strong>Child:</strong> expose a <code>model()</code> property (here, <code>count</code>) — one property is both input &amp; output.</li>
+      <li><strong>Parent:</strong> wrap that name in <code>[()]</code> and assign a property or signal.</li>
+    </ul>
+    <code-block lang="ts" [code]="enableCode" />
+    <p class="hint"><strong>Which to use?</strong> ✅ <code>model()</code> on Angular 17+ · <code>&#64;Input</code> + <code>&#64;Output</code> for Angular &lt; 17 or legacy projects.</p>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="block">
+    <h2 class="h2">⚖️ <code>&#64;Input</code> + <code>&#64;Output</code> vs <code>model()</code></h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>Feature</th><th><code>&#64;Input</code> + <code>&#64;Output</code></th><th><code>model()</code></th></tr>
+        </thead>
+        <tbody>
+          @for (r of cmp; track r.feature) {
+            <tr>
+              <td class="cmp__k">{{ r.feature }}</td>
+              <td>{{ r.io }}</td>
+              <td class="cmp__good">{{ r.model }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — key syntax</summary>
+    <div class="ref__body">
+      <ul class="ref__caveats">
+        <li><code>[(x)]="expr"</code> — two-way binding; expands to <code>[x]="expr"</code> + <code>(xChange)="expr = $event"</code>.</li>
+        <li><code>[(ngModel)]="prop"</code> — sync a form field with a property; requires <code>FormsModule</code>.</li>
+        <li><code>value = model('')</code> — a writable model input; two-way bindable from a parent.</li>
+        <li><code>value = model.required&lt;T&gt;()</code> — required variant, no initial value.</li>
+        <li><code>this.value.set(v)</code> — update the model; the change propagates back to the parent automatically.</li>
+        <li><code>&#64;Input</code> + <code>&#64;Output() xChange</code> — the pre-Angular-17 way to enable <code>[(x)]</code>.</li>
+      </ul>
+    </div>
+  </details>
+</section>
