@@ -5,6 +5,17 @@
     <p class="page__sub"><strong>Summary in one line:</strong> advanced configuration lets you fine-tune <strong>change detection</strong> (performance), <strong>whitespace handling</strong> (template rendering), and <strong>custom element support</strong> (integration with Web Components).</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li><code>changeDetection: ChangeDetectionStrategy.OnPush</code> — check only on input change, local event, or <code>markForCheck()</code>; faster than <code>Default</code>.</li>
+      <li><code>preserveWhitespaces: true</code> — keep template whitespace; Angular strips it by default.</li>
+      <li><code>schemas: [CUSTOM_ELEMENTS_SCHEMA]</code> — allow unknown/custom HTML elements (web components) in the template.</li>
+      <li>Bottom line: use <code>OnPush</code> for performance, keep whitespace defaults, add schemas only for web components.</li>
+    </ul>
+  </aside>
+
   <!-- ============ 1 · CHANGE DETECTION ============ -->
   <section class="block">
     <h2 class="h2">1 · <code>ChangeDetectionStrategy</code></h2>

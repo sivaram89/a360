@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> a component's lifecycle is the sequence of steps that happen between the component's creation and its destruction.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>Lifecycle hooks run at each step from creation to destruction: setup → react → DOM → cleanup.</li>
+      <li>Setup: <code>constructor</code> then <code>ngOnInit</code> (once, after first inputs).</li>
+      <li>React to input changes with <code>ngOnChanges</code>; use it only for extra work (e.g. reload on new id).</li>
+      <li>DOM ready: <code>ngAfterContentInit</code> (projected content) fires before <code>ngAfterViewInit</code> (own template).</li>
+      <li>Cleanup in <code>ngOnDestroy</code>; the <code>*Checked</code> / <code>ngDoCheck</code> hooks run every change detection — use sparingly.</li>
+    </ul>
+  </aside>
+
   <!-- ============ AT A GLANCE ============ -->
   <section class="glance">
     <p class="glance__def">A component is <strong>born, updated many times, then destroyed</strong>. Hooks are the moments Angular offers you to plug in — set things up, react to changes, touch the DOM once it exists, and clean up on the way out.</p>

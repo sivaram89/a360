@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> a query lets a parent reach into its view to — <strong>access child components to call their methods</strong>, and <strong>get DOM elements to control them</strong> (focus, scroll, measure). You reach for it only when plain <code>&#64;Input</code> / <code>&#64;Output</code> aren’t enough — when the parent must grab the <em>actual child object</em>, not just pass data to it.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>A <strong>query</strong> lets a parent grab a child as a real object — use it only when <code>&#64;Input</code>/<code>&#64;Output</code> can't (DOM ops or calling a child's methods).</li>
+      <li>View queries — something in your own template: <code>box = viewChild&lt;ElementRef&gt;('search')</code> · <code>viewChildren(...)</code> (signal queries).</li>
+      <li>Content queries — what a parent projected into <code>&lt;ng-content&gt;</code>: <code>contentChild(...)</code> · <code>contentChildren(...)</code>.</li>
+      <li>Point queries at a template ref <code>#ref</code> (component-scoped), not an <code>id</code> (global, raw DOM only) — you get the typed Angular object, e.g. <code>NgForm.valid</code>.</li>
+      <li>Timing: view queries resolve at <code>ngAfterViewInit</code>, content at <code>ngAfterContentInit</code> — empty in the constructor.</li>
+    </ul>
+  </aside>
+
   <!-- ============ AT A GLANCE ============ -->
   <section class="glance">
     <p class="glance__def">Bindings (<code>[value]</code>, <code>(click)</code>) cover most parent→child talk. But sometimes a parent must reach <strong>into</strong> its view — focus an input, call a child’s method, count what was projected in. A <strong>query</strong> hands you that child as a real object you can use in code.</p>

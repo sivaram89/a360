@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> Usually you declare components in a template. When the component isn't known until runtime — dialogs, overlays, plugins, lazy-loaded views — you render it <strong>dynamically</strong> instead, either declaratively with <code>NgComponentOutlet</code> or imperatively with <code>ViewContainerRef.createComponent()</code>.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>Render a component at runtime when its type isn't known at compile time — dialogs, overlays, plugins, lazy views.</li>
+      <li>Declarative: <code>&lt;ng-container *ngComponentOutlet="Cmp"&gt;</code> from <code>&#64;angular/common</code> — swap which component shows.</li>
+      <li>Imperative: <code>viewContainerRef.createComponent(Cmp)</code> — full control over when/where to create.</li>
+      <li>Configure and clean up: <code>ref.setInput('x', v)</code> passes data, <code>ref.destroy()</code> removes it.</li>
+      <li>Prefer template control flow (<code>&#64;if</code> / <code>&#64;for</code>) when the components are already known.</li>
+    </ul>
+  </aside>
+
   <!-- ============ 1 · WHY ============ -->
   <section class="block">
     <h2 class="h2">🤔 Why programmatic rendering?</h2>

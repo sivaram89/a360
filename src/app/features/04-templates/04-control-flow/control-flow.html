@@ -1,0 +1,222 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/templates">04 · Templates</a> › 04</p>
+    <h1>Control flow</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> built-in template blocks — <code>&#64;if</code>, <code>&#64;for</code>, <code>&#64;switch</code> — that <strong>conditionally show, hide, and repeat elements</strong>. No imports, no directives; the compiler understands them natively.</p>
+  </header>
+
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li><code>&#64;if / &#64;else if / &#64;else</code> — conditionally render a block; save the result with <code>; as x</code>.</li>
+      <li><code>&#64;for (item of items; track item.id)</code> — repeat a block. <code>track</code> is <strong>required</strong> and maps data ⇄ DOM nodes.</li>
+      <li><code>track</code>: prefer a unique <code>id</code> · <code>$index</code> for static lists · the item itself only as a last resort.</li>
+      <li>Contextual vars: <code>$index $count $first $last $even $odd</code> — alias with <code>let idx = $index</code>.</li>
+      <li><code>&#64;empty</code> — fallback block when the collection is empty.</li>
+      <li><code>&#64;switch</code> — picks one <code>&#64;case</code> branch that matches by <code>===</code>. Each case is isolated, so no <code>break</code> is needed.</li>
+    </ul>
+  </aside>
+
+  <!-- ============ WHAT ============ -->
+  <section class="block">
+    <h2 class="h2">🧭 The three blocks</h2>
+    <p class="lead">These blocks replaced the older structural directives (<code>*ngIf</code>, <code>*ngFor</code>, <code>*ngSwitch</code>). They're built into the compiler — nothing to import.</p>
+    <div class="pills">
+      <span class="pill"><code>&#64;if</code> — show / hide</span>
+      <span class="pill"><code>&#64;for</code> — repeat</span>
+      <span class="pill"><code>&#64;switch</code> — pick one branch</span>
+    </div>
+  </section>
+
+  <!-- ============ IF ============ -->
+  <section class="block">
+    <h2 class="h2">🔀 <code>&#64;if</code> / <code>&#64;else if</code> / <code>&#64;else</code></h2>
+    <p class="lead">Renders its content when the condition is <strong>truthy</strong>. Add any number of <code>&#64;else if</code> blocks and a single <code>&#64;else</code>.</p>
+    <code-block lang="html" [code]="ifCode" />
+
+    <div class="callout">
+      <p class="callout__title">⭐ Referencing the condition's result</p>
+      <p class="callout__p"><code>&#64;if</code> can save the result of the conditional expression into a variable using <code>; as</code>. You then reuse that variable inside the block — ideal for long expressions like <code>user.profile.settings.startDate</code> that you'd rather not repeat.</p>
+      <code-block lang="html" [code]="ifAs" />
+    </div>
+  </section>
+
+  <!-- ============ FOR ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 <code>&#64;for</code> — repeat content</h2>
+    <p class="lead">Loops through a collection and renders the block once per item.</p>
+    <ul class="blist">
+      <li>Works with any JavaScript iterable — arrays get extra performance optimizations.</li>
+      <li>Use <code>track</code> to avoid unnecessary re-renders when items change.</li>
+      <li>No <code>break</code> or <code>continue</code> — unlike a JavaScript loop.</li>
+    </ul>
+    <code-block lang="html" [code]="forCode" />
+  </section>
+
+  <!-- ============ track ============ -->
+  <section class="block">
+    <h2 class="h2">🎯 Why <code>track</code> matters</h2>
+    <p class="lead"><code>track</code> tells Angular how to <strong>uniquely identify each item</strong>, keeping a stable relationship between your data and the DOM nodes on screen. When the data changes, Angular runs the <em>minimum</em> DOM operations instead of tearing everything down.</p>
+
+    <p class="lead2">Three options for <code>track</code>, in order of preference:</p>
+    <div class="opts">
+      <div class="opt-card opt-card--good">
+        <span class="opt-card__num">1</span>
+        <p class="opt-card__cap">Unique property — ✅ best practice</p>
+        <p class="opt-card__p">Track a uniquely identifying property such as <code>id</code> / <code>uuid</code>. If your model has no such field, strongly consider adding one.</p>
+      </div>
+      <div class="opt-card opt-card--ok">
+        <span class="opt-card__num">2</span>
+        <p class="opt-card__cap"><code>$index</code> — 🟡 static lists</p>
+        <p class="opt-card__p">Use the item's index for collections that never reorder or change.</p>
+      </div>
+      <div class="opt-card opt-card--bad">
+        <span class="opt-card__num">3</span>
+        <p class="opt-card__cap">The item itself — ⚠️ last resort</p>
+        <p class="opt-card__p">Tracks by <code>===</code> reference. Avoid — slow updates, because Angular can't map data to DOM nodes.</p>
+      </div>
+    </div>
+    <code-block lang="html" [code]="trackOptions" />
+
+    <div class="note">
+      <p class="note__lead">🧠 Why it's important — a mental picture</p>
+      <p class="note__p">Imagine a list of editable <code>&lt;input&gt;</code> rows. <strong>Without</strong> a stable key, reordering makes Angular throw away every input and rebuild it — losing focus and state. <strong>With</strong> <code>track item.id</code>, Angular knows which input belongs to which item, so it just moves the existing nodes. Reordering keeps the DOM nodes intact.</p>
+    </div>
+  </section>
+
+  <!-- ============ NGFOR VS FOR ============ -->
+  <section class="block">
+    <h2 class="h2">⚖️ <code>*ngFor</code> vs <code>&#64;for</code></h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>Aspect</th><th><code>*ngFor</code></th><th><code>&#64;for</code></th></tr>
+        </thead>
+        <tbody>
+          @for (r of cmp; track r.k) {
+            <tr>
+              <td class="cmp__k">{{ r.k }}</td>
+              <td>{{ r.a }}</td>
+              <td class="cmp__good">{{ r.b }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint"><strong>Key idea:</strong> <code>*ngFor</code> often destroys/recreates elements when a tracked property changes. <code>&#64;for</code> prioritizes <strong>view reuse</strong> — if the object reference is the same, it updates the bindings (including component inputs) instead of recreating the element.</p>
+  </section>
+
+  <!-- ============ contextual variables ============ -->
+  <section class="block">
+    <h2 class="h2">🔢 Contextual variables in <code>&#64;for</code></h2>
+    <p class="lead">Six implicit variables are always available inside the loop. Alias them with a <code>let</code> segment — essential when nesting loops.</p>
+    <div class="vars">
+      <span class="var"><code>$count</code> total items</span>
+      <span class="var"><code>$index</code> current row index</span>
+      <span class="var"><code>$first</code> is first row</span>
+      <span class="var"><code>$last</code> is last row</span>
+      <span class="var"><code>$even</code> index is even</span>
+      <span class="var"><code>$odd</code> index is odd</span>
+    </div>
+    <code-block lang="html" [code]="ctxVars" />
+  </section>
+
+  <!-- ============ EMPTY ============ -->
+  <section class="block">
+    <h2 class="h2">🕳️ <code>&#64;for</code> with <code>&#64;empty</code></h2>
+    <p class="lead">An optional <code>&#64;empty</code> block placed immediately after the loop renders when there are no items — no separate <code>&#64;if</code> needed.</p>
+    <code-block lang="html" [code]="emptyCode" />
+  </section>
+
+  <!-- ============ SWITCH ============ -->
+  <section class="block">
+    <h2 class="h2">🎚️ <code>&#64;switch</code> / <code>&#64;case</code> / <code>&#64;default</code></h2>
+    <p class="lead">An alternative to a long <code>&#64;if</code> chain. Values are compared with <strong><code>===</code></strong>. Consecutive <code>&#64;case</code>s share a block, and there's <strong>no fallthrough</strong> — no <code>break</code> or <code>return</code> needed.</p>
+    <code-block lang="html" [code]="switchCode" />
+    <p class="hint">If no <code>&#64;case</code> matches and there's no <code>&#64;default</code>, nothing is shown.</p>
+  </section>
+
+  <!-- ============ exhaustive ============ -->
+  <section class="block">
+    <h2 class="h2">🛡️ Exhaustive type checking</h2>
+    <p class="lead">Add <code>&#64;default never;</code> to declare that no remaining cases should exist. If the union type grows and a new member isn't handled, the template type-checker <strong>fails the build</strong> — you catch missing branches early instead of at runtime.</p>
+    <code-block lang="ts" [code]="exhaustive" />
+
+    <div class="note note--warn">
+      <p class="note__lead">⚠️ Narrowing only works on variables</p>
+      <p class="note__p">Exhaustiveness relies on TypeScript's type narrowing, which only works on <strong>variables</strong> — not on a function call or a signal like <code>&#64;switch (state())</code>. Assign it to a <code>&#64;let</code> variable first:</p>
+    </div>
+    <code-block lang="html" [code]="narrowing" />
+  </section>
+
+  <!-- ============ mutation concept ============ -->
+  <section class="block">
+    <h2 class="h2">🧬 Bonus concept — mutation &amp; DOM node reuse</h2>
+    <p class="lead">A <strong>mutation</strong> changes an object's <em>contents</em> while keeping the same reference (same memory address). This is exactly why <code>track</code> works the way it does.</p>
+    <code-block lang="ts" [code]="mutation" />
+    <div class="note">
+      <p class="note__lead">💡 Reuse ≠ frozen</p>
+      <p class="note__p">Reusing a DOM node <strong>doesn't</strong> mean its content is stuck. After every mutation, change detection re-evaluates the template bindings (interpolations and property bindings like <code>[value]="item.name"</code>) and updates the node's properties. Reusing the node avoids the expensive destroy/recreate; updating a binding is lightweight.</p>
+      <p class="note__answer"><strong>In one line:</strong> when you mutate an object, Angular reuses the same DOM node (reference + tracked id are stable), but change detection updates the bindings — so the reused node reflects the new content without being recreated.</p>
+    </div>
+  </section>
+
+  <!-- ============ ALL-IN-ONE EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 One example that covers it all</h2>
+    <p class="lead"><code>&#64;if … as</code>, <code>&#64;for</code> with <code>track</code> + contextual vars, <code>&#64;empty</code>, and a nested <code>&#64;switch</code> — together:</p>
+    <code-block lang="html" [code]="allInOne" />
+  </section>
+
+  <!-- ============ QUESTIONS (ARCHITECT) ============ -->
+  <section class="block">
+    <h2 class="h2">🏛️ Questions — architect level
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISIONS ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revisions — 60-second recall</h2>
+    <ol class="rev">
+      <li>Three blocks: <code>&#64;if</code> (show/hide), <code>&#64;for</code> (repeat), <code>&#64;switch</code> (pick a branch) — all built in, no imports.</li>
+      <li><code>&#64;if (cond; as x)</code> stashes the truthy result into <code>x</code> for reuse in the block.</li>
+      <li><code>&#64;for</code> <strong>requires</strong> <code>track</code>; it maps data ⇄ DOM nodes for minimal DOM ops.</li>
+      <li>track priority: unique <code>id</code> → <code>$index</code> (static only) → item reference (avoid, <code>===</code>, slow).</li>
+      <li>No <code>break</code>/<code>continue</code> in <code>&#64;for</code> — it's declarative, not an imperative loop.</li>
+      <li>Contextual vars: <code>$count $index $first $last $even $odd</code>; alias via <code>let</code>.</li>
+      <li><code>&#64;empty</code> renders when the collection is empty.</li>
+      <li><code>&#64;switch</code> uses <code>===</code>, no fallthrough; consecutive <code>&#64;case</code>s share a block.</li>
+      <li><code>&#64;default never;</code> makes the build fail if a <code>&#64;case</code> is missing. It needs a plain variable to check — so for a signal, first do <code>&#64;let s = state()</code> and switch on <code>s</code>.</li>
+      <li>Mutation keeps the reference → node is reused, bindings update (not destroyed/recreated).</li>
+    </ol>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — key syntax</summary>
+    <div class="ref__body">
+      <code-block lang="html" [code]="refSyntax" />
+    </div>
+  </details>
+</section>

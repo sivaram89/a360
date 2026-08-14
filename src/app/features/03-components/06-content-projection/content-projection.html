@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> a placeholder in a child template where the parent passes markup in — one component, many uses (Card, Modal, Dialog…).</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>Content projection: parent passes markup into a child's <code>&lt;ng-content&gt;</code> placeholder.</li>
+      <li>Named slots via <code>select</code>: <code>&lt;ng-content select="[header]"&gt;</code>.</li>
+      <li>Fallback content: markup inside <code>&lt;ng-content&gt;</code> shows when nothing is projected.</li>
+      <li>Alias a native element to a slot with <code>ngProjectAs="[footer]"</code>.</li>
+      <li>Projected content is parent-owned: bindings resolve in the parent's scope; it's static, not runtime-toggled.</li>
+    </ul>
+  </aside>
+
   <!-- ============ FULL MINI EXAMPLE ============ -->
   <section class="block">
     <h2 class="h2">📦 The complete example — all syntax in one place</h2>

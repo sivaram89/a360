@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> the DOM element that matches a component’s selector is its <em>host</em> — and Angular lets the component take charge of that outer element itself.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>The host element is the DOM element matching the component's selector; the template renders inside it.</li>
+      <li>Bind to it with the <code>host</code> property: static attrs, <code>[class.x]</code>, <code>[style.x]</code>, <code>[attr.x]</code>, and <code>(event)</code>.</li>
+      <li>Prefer <code>host</code> over legacy <code>&#64;HostBinding</code> / <code>&#64;HostListener</code>.</li>
+      <li>Read a static host attribute for config with <code>inject(new HostAttributeToken('variation'))</code> — no <code>&#64;Input</code>.</li>
+      <li>Collisions: both static → instance wins; static vs dynamic → dynamic wins; both dynamic → host binding wins.</li>
+    </ul>
+  </aside>
+
   <!-- ============ AT A GLANCE ============ -->
   <section class="glance">
     <p class="glance__def">Every component shows up in the page as its own tag. That outer tag is the <strong>host element</strong>. Instead of only filling the inside, the component can own its whole outer shell — so it stays self-contained rather than making its parent wrap or configure it.</p>

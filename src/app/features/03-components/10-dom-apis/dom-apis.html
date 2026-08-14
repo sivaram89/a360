@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> Angular manages the DOM for you, so touching it by hand is a last resort. Prefer <strong>template bindings</strong>, then <strong>queries</strong>; drop to <strong>DOM APIs</strong> (<code>ElementRef</code>, <code>Renderer2</code>, <code>afterNextRender</code>) only for rare jobs like focus or measuring — and <strong>never</strong> reach for <code>document.getElementById</code> or <code>innerHTML</code>.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>Angular manages the DOM — touch it by hand only as a last resort (focus, measure, observers, integrating a library).</li>
+      <li>Preference ladder: <strong>template bindings</strong> → <strong>queries</strong> → <strong>DOM APIs</strong> → never <code>document.getElementById</code> / <code>innerHTML</code>.</li>
+      <li><code>ElementRef</code> — a safe, scoped reference to a DOM node: <code>inject(ElementRef).nativeElement</code> to focus/measure.</li>
+      <li><code>Renderer2</code> — Angular's secure, cross-platform way to set styles/classes/listeners: <code>addClass</code>, <code>setStyle</code>, <code>listen</code>.</li>
+      <li>Read the DOM only in <code>afterNextRender</code> (once) / <code>afterEveryRender</code> — the only place it's guaranteed ready, never in the constructor or lifecycle hooks.</li>
+    </ul>
+  </aside>
+
   <!-- ============ AT A GLANCE ============ -->
   <section class="glance">
     <p class="glance__def">Angular creates, updates, and removes elements as state changes — it keeps the DOM in sync. You normally don’t touch the DOM directly. But sometimes you need special control (focus, measure, integrate a library) — that’s where DOM APIs come in.</p>

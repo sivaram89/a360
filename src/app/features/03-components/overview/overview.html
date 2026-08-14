@@ -4,6 +4,19 @@
     <p>One small task — a reusable <code>&lt;app-rating-card&gt;</code> — that exercises all <strong>14 component concepts</strong>. Interact below, watch the lifecycle log on the right, then skim the syntax map.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>A component = <code>&#64;Component</code> decorator + class + template + scoped styles, matched by a <code>selector</code>.</li>
+      <li>Data in via <code>input()</code> (required / default / alias / transform); events out via <code>output()</code>.</li>
+      <li>Content projection with <code>&lt;ng-content&gt;</code> (default, named <code>select</code>, fallback); host bindings/listeners via the <code>host</code> config.</li>
+      <li>Lifecycle hooks run <code>ngOnChanges → ngOnInit → … → ngOnDestroy</code>; use <code>afterNextRender</code> to touch the DOM.</li>
+      <li>Queries — <code>viewChild(ren)</code> / <code>contentChild(ren)</code>; render at runtime via <code>ViewContainerRef.createComponent</code>.</li>
+      <li>Advanced config — <code>OnPush</code>, <code>exportAs</code>, inheritance, and shipping as an Angular custom element.</li>
+    </ul>
+  </aside>
+
   <div class="layout">
     <div class="main">
 

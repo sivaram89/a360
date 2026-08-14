@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> bind to any DOM event with <code>(event)="statement"</code>. Angular registers the listener and tears it down when the component is destroyed — no manual <code>removeEventListener</code>.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>Event binding — <code>(event)="statement"</code> wires a handler to any DOM event; Angular auto-removes the listener on destroy.</li>
+      <li><code>$event</code> — the special template variable holding the native event object, passed into the handler.</li>
+      <li>Key modifiers — filter keyboard events declaratively, e.g. <code>(keyup.shift.enter)</code>.</li>
+      <li>Prefer an explicit <code>$event.preventDefault()</code> to cancel default behavior — intent is obvious.</li>
+      <li>Custom events — an <code>EventManagerPlugin</code> registered via <code>EVENT_MANAGER_PLUGINS</code> adds reusable events like <code>(input.debounce.500)</code>.</li>
+    </ul>
+  </aside>
+
   <!-- ============ KEY SYNTAX ============ -->
   <section class="block">
     <h2 class="h2">🔑 Key syntax</h2>

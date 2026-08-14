@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> A child component <code>extends</code> a base component and automatically gets its inputs, outputs, event handlers, and methods — no duplication. Everything is inherited <strong>except</strong> the <code>selector</code> and <code>template</code>.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li><strong>Inheritance</strong>: a child <code>extends</code> a base component and gets its inputs, outputs, event handlers, and methods — no duplication.</li>
+      <li>Inherited automatically <strong>except</strong> the <code>selector</code> and <code>template</code> — each component declares its own.</li>
+      <li>Dependencies: <code>protected x = inject(Dep)</code> is inherited as-is; with constructor params the child must call <code>super(dep)</code>.</li>
+      <li>Overriding a lifecycle method replaces the base — use <code>override</code> and call <code>super.ngOnInit()</code> so base setup still runs.</li>
+      <li>Event handlers (e.g. <code>&#64;HostListener</code>) <strong>combine</strong> — base and child handlers both fire.</li>
+    </ul>
+  </aside>
+
   <!-- ============ 1 · WHAT'S THIS ============ -->
   <section class="block">
     <h2 class="h2">🧩 What is Inheritance?</h2>

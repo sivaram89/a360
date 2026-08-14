@@ -19,6 +19,16 @@
   a { color: var(--accent); } }
 
 code { background: var(--accent-soft); padding: 0.05rem 0.3rem; border-radius: 4px; font-size: 0.85em; }
+
+/* ---- tl;dr quick-recall box ---- */
+.tldr { margin: 0 0 1.75rem; padding: 0.7rem 1rem 0.8rem; border: 1px solid var(--line);
+  border-left: 3px solid var(--accent); border-radius: 8px; background: var(--accent-soft); }
+.tldr__title { margin: 0 0 0.4rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--accent); }
+.tldr__list { margin: 0; padding-left: 1.05rem;
+  li { margin: 0.2rem 0; font-size: 0.85rem; line-height: 1.45; color: var(--ink); }
+  code { background: #fff; } }
+
 mark { background: #fde68a; color: #7c2d12; padding: 0 0.2rem; border-radius: 3px; font-weight: 600; }
 
 .block { margin-bottom: 1.75rem; }

@@ -5,6 +5,18 @@
     <p class="page__sub"><strong>In a nutshell:</strong> a <strong>binding</strong> is a live wire between your component's data and the template. Change the data (ideally a <a routerLink="/signals">signal</a>) and Angular updates the rendered DOM for you. There are four shapes: <code>{{ '{{ }}' }}</code> text, <code>[prop]</code> properties, <code>[attr.x]</code> attributes, and <code>[class]</code>/<code>[style]</code>.</p>
   </header>
 
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li>Binding keeps the DOM in sync with your data — change the data (ideally a signal) and the view updates.</li>
+      <li>Text interpolation — <code>{{ '{{ expr }}' }}</code> renders a value as text.</li>
+      <li>Property binding — <code>[prop]="expr"</code> sets a DOM / component / directive property (the default).</li>
+      <li>Attribute binding — <code>[attr.name]="expr"</code> only when no DOM property exists (SVG, ARIA, <code>data-*</code>); <code>null</code> removes it.</li>
+      <li>Class &amp; style binding — <code>[class.name]</code>/<code>[class]</code>, <code>[style.prop.unit]</code>/<code>[style]</code>; objects/arrays compared by reference, so assign a new instance.</li>
+    </ul>
+  </aside>
+
   <!-- ============ AT A GLANCE ============ -->
   <section class="glance">
     <p class="glance__def">A binding creates a dynamic connection between a component's template and its data, so changes to the data automatically update the rendered template. You describe <em>what</em> the DOM should show; Angular does the updating.</p>
