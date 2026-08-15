@@ -55,39 +55,43 @@ function highlight(src: string): string {
     :host { display: block; margin: 0.55rem 0; }
     .cb {
       margin: 0;
-      background: #fafafa;
-      border: 1px solid #ececec;
+      background: #282c34;
+      border: 1px solid #21252b;
       border-radius: 8px;
       overflow: hidden;
     }
     .cb__lang {
-      padding: 0.5rem 0.85rem 0;
+      padding: 0.5rem 0.9rem 0;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       font-size: 0.72rem;
-      color: #9a9ea6;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #7f8593;
     }
     .cb__pre {
       margin: 0;
-      padding: 0.4rem 0.85rem 0.7rem;
+      padding: 0.45rem 0.9rem 0.75rem;
       overflow-x: auto;
     }
     .cb__pre code {
       background: none;
       padding: 0;
-      font-family: "SF Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
-      font-size: 0.76rem;
-      line-height: 1.55;
-      color: #383a42;
+      font-family: "Cascadia Mono", "Consolas", ui-monospace, "SF Mono", Menlo, "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #d7dae0;
       white-space: pre;
+      -webkit-font-smoothing: antialiased;
     }
-    .cb__pre .c { color: #7a8089; background: #eceef2; border-radius: 3px; padding: 0 0.28rem; } /* comment */
-    .cb__pre .s { color: #50a14f; }                       /* string    */
-    .cb__pre .k { color: #8250df; }                       /* keyword   */
-    .cb__pre .f { color: #4078f2; }                       /* function  */
-    .cb__pre .d { color: #4078f2; }                       /* decorator */
-    .cb__pre .y { color: #c18401; }                       /* type/class*/
-    .cb__pre .n { color: #986801; }                       /* number    */
-    .cb__pre .t { color: #e45649; }                       /* html tag  */
+    .cb__pre .c { color: #7f8593; font-style: italic; }   /* comment   */
+    .cb__pre .s { color: #98c379; }                       /* string    */
+    .cb__pre .k { color: #c678dd; }                       /* keyword   */
+    .cb__pre .f { color: #61afef; }                       /* function  */
+    .cb__pre .d { color: #56b6c2; }                       /* decorator */
+    .cb__pre .y { color: #e5c07b; }                       /* type/class*/
+    .cb__pre .n { color: #d19a66; }                       /* number    */
+    .cb__pre .t { color: #e06c75; }                       /* html tag  */
     `,
   ],
 })

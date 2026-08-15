@@ -1,0 +1,91 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb"><a routerLink="/templates">04 · Templates</a> › 06</p>
+    <h1>Slotting content with <code>ng-content</code></h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> <code>&lt;ng-content&gt;</code> is a <strong>projection slot</strong> — the child component decides <em>where</em> the parent's markup appears, and the parent decides <em>what</em> that markup is. The slot renders no tag of its own.</p>
+  </header>
+
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li><code>&lt;ng-content /&gt;</code> = a slot in the child where the parent's nested markup gets projected. No wrapper tag.</li>
+      <li>Projected content runs in the <strong>parent's</strong> context, not the child's.</li>
+      <li><code>select="selector"</code> = named slots · content inside the slot = fallback when nothing is projected.</li>
+    </ul>
+  </aside>
+
+  <!-- ============ EXAMPLE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 Example — a <code>BaseButton</code> wrapper</h2>
+    <p class="lead">The child exposes a single slot. Whatever the parent nests inside the button is projected into it.</p>
+
+    <div class="steps">
+      <div class="step">
+        <span class="step__tag step__tag--child">1 · Child — defines the slot</span>
+        <code-block lang="ts" [code]="childCode" />
+      </div>
+      <div class="step">
+        <span class="step__tag step__tag--parent">2 · Parent — supplies the content</span>
+        <code-block lang="ts" [code]="parentCode" />
+      </div>
+      <div class="step">
+        <span class="step__tag step__tag--dom">3 · Rendered DOM — content dropped in, no wrapper</span>
+        <code-block lang="html" [code]="renderedCode" />
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ GOOD TO KNOW ============ -->
+  <section class="block">
+    <h2 class="h2">💡 Good to know</h2>
+    <ul class="blist">
+      <li><strong>Parent's context:</strong> bindings, events, and change detection inside projected content run in the <strong>parent</strong> — the child only positions it.</li>
+      <li><strong>No extra DOM:</strong> the slot leaves no tag, so wrappers stay lightweight.</li>
+      <li><strong>Named slots:</strong> use <code>select="css-selector"</code> to route specific nodes; a plain <code>&lt;ng-content&gt;</code> catches the rest.</li>
+      <li><strong>Fallback content:</strong> anything placed <em>inside</em> the slot shows when the parent projects nothing.</li>
+    </ul>
+
+    <p class="lead2">Named slots with <code>select</code></p>
+    <code-block lang="html" [code]="selectCode" />
+
+    <p class="lead2">Fallback (default) content</p>
+    <code-block lang="html" [code]="fallbackCode" />
+
+    <a class="seealso" routerLink="/components/content-projection">
+      <span class="seealso__icon">📖</span>
+      <span class="seealso__body">
+        <strong class="seealso__title">Go deeper — Content projection guide</strong>
+        <small class="seealso__sub">Multi-slot layouts, <code>ngProjectAs</code>, and conditional projection.</small>
+      </span>
+      <span class="seealso__arrow">→</span>
+    </a>
+  </section>
+
+  <!-- ============ QUESTIONS (ARCHITECT) ============ -->
+  <section class="block">
+    <h2 class="h2">🏛️ Questions — architect level
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+</section>
