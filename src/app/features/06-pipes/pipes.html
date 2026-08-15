@@ -1,0 +1,188 @@
+<section class="page">
+  <header class="page__head">
+    <p class="page__crumb">06 · Angular Core</p>
+    <h1>Pipes</h1>
+    <p class="page__sub"><strong>In a nutshell:</strong> a pipe is a <strong>function you call inside a template</strong> to transform a value for display — using the Unix-style <code>|</code> operator. It changes what the user <em>sees</em>, never the underlying data.</p>
+  </header>
+
+  <!-- ============ TL;DR ============ -->
+  <aside class="tldr">
+    <p class="tldr__title">⚡ TL;DR</p>
+    <ul class="tldr__list">
+      <li><strong>Syntax:</strong> <code>value | pipeName</code> — pipe the value on the left through the pipe on the right.</li>
+      <li><strong>Parameters:</strong> <code>value | date: 'hh:mm'</code> — pass args after a colon; chain more with extra colons.</li>
+      <li><strong>Chaining:</strong> <code>value | uppercase | slice:0:5</code> — runs left → right, each output feeds the next.</li>
+      <li><strong>Built-in:</strong> <code>async · date · currency · number · percent · json · slice · uppercase …</code></li>
+      <li><strong>Custom:</strong> a class with <code>&#64;Pipe</code> that <code>implements PipeTransform</code> (a <code>transform()</code> method).</li>
+      <li><strong>Pure (default):</strong> re-runs only when the input <em>reference</em> changes — fast.</li>
+      <li><strong>Impure</strong> (<code>pure: false</code>)<strong>:</strong> re-runs every change-detection cycle — slow, rare.</li>
+    </ul>
+  </aside>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="block">
+    <h2 class="h2">🔧 How it works</h2>
+    <p class="lead">A pipe takes an <strong>input value</strong>, runs a <strong>transform function</strong>, and returns the <strong>output</strong> to render. The <code>|</code> is borrowed from Unix pipes — feed a value in, get a transformed value out.</p>
+    <div class="flow">
+      <span class="flow__box">Input value</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__box flow__box--accent">Pipe function</span>
+      <span class="flow__arrow">→</span>
+      <span class="flow__box">Transformed output</span>
+    </div>
+    <code-block lang="html" [code]="howCode" />
+  </section>
+
+  <!-- ============ BUILT-IN ============ -->
+  <section class="block">
+    <h2 class="h2">📦 Built-in pipes</h2>
+    <p class="lead">Angular ships a set of common transforms (from <code>&#64;angular/common</code>). Formatting pipes like <code>date</code>, <code>currency</code>, and <code>number</code> are <strong>locale-aware</strong>.</p>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th>Pipe</th><th>What it does</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          @for (b of builtins; track b.name) {
+            <tr>
+              <td><code class="cmp__k">{{ b.name }}</code></td>
+              <td>{{ b.purpose }}</td>
+              <td><code>{{ b.example }}</code></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">💡 <code>async</code> is special — it unwraps a Promise/Observable <strong>and</strong> manages the subscription for you (auto-unsubscribes on destroy, so no memory leaks).</p>
+  </section>
+
+  <!-- ============ PARAMETERS ============ -->
+  <section class="block">
+    <h2 class="h2">🎛️ Passing parameters &amp; chaining</h2>
+    <p class="lead">Customise a pipe with arguments after a colon. Add more args with more colons. Chain pipes to combine transforms.</p>
+
+    <p class="lead2">One parameter</p>
+    <code-block lang="html" [code]="oneParam" />
+
+    <p class="lead2">Multiple parameters (colon-separated, in order)</p>
+    <code-block lang="html" [code]="multiParam" />
+
+    <p class="lead2">Chaining — left to right</p>
+    <code-block lang="html" [code]="chaining" />
+  </section>
+
+  <!-- ============ PRECEDENCE ============ -->
+  <section class="block">
+    <h2 class="h2">⚖️ Operator precedence — the classic trap</h2>
+    <p class="lead">The pipe operator sits <strong>below</strong> arithmetic/logical operators (<code>+ - * / % &amp;&amp; || ??</code>) but <strong>above</strong> the ternary <code>? :</code>. That second rule bites people.</p>
+
+    <p class="lead2">Lower than <code>+</code> → concatenation happens first ✅</p>
+    <code-block lang="html" [code]="precLow" />
+
+    <p class="lead2">Higher than <code>? :</code> → only the false branch is piped ❌</p>
+    <code-block lang="html" [code]="precTernary" />
+
+    <div class="note note--warn">
+      <p class="note__lead">⚠️ Rule of thumb</p>
+      <p class="note__p">When precedence is at all ambiguous, <strong>wrap the expression in parentheses</strong>. It costs nothing and removes the guesswork.</p>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOM ============ -->
+  <section class="block">
+    <h2 class="h2">🛠️ Creating a custom pipe</h2>
+    <p class="lead">Write your own transform: a class decorated with <code>&#64;Pipe</code> that <code>implements PipeTransform</code>. The <code>transform()</code> method takes the value plus any parameters and returns the result.</p>
+    <code-block lang="ts" [code]="customPipe" />
+
+    <p class="lead2">Use it in a template</p>
+    <code-block lang="html" [code]="customUse" />
+
+    <p class="lead2">Multiple parameters</p>
+    <code-block lang="ts" [code]="customMulti" />
+
+    <div class="note">
+      <p class="note__lead">✅ Keep pipes simple &amp; reusable</p>
+      <p class="note__p">Pipes are template operators, <strong>not services</strong> — don't inject them. If the same logic is needed in TypeScript too, extract it into a plain function and call that from both the pipe and your service. One source of truth.</p>
+    </div>
+  </section>
+
+  <!-- ============ PURE vs IMPURE ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Pure vs impure — change detection</h2>
+    <p class="lead">Every pipe is <strong>pure by default</strong>. A pure pipe re-runs only when its input <strong>reference</strong> changes (a new primitive, or a brand-new object/array). This is what keeps pipes cheap.</p>
+
+    <div class="opts opts--2">
+      <div class="opt-card opt-card--good">
+        <p class="opt-card__cap">🟢 Re-runs — new reference</p>
+        <code-block lang="ts" [code]="pureRuns" />
+      </div>
+      <div class="opt-card opt-card--bad">
+        <p class="opt-card__cap">🔴 Skips — same reference mutated</p>
+        <code-block lang="ts" [code]="pureSkips" />
+      </div>
+    </div>
+
+    <p class="lead2" style="margin-top: 0.9rem;">Impure pipes (rare)</p>
+    <code-block lang="ts" [code]="impure" />
+    <div class="note note--warn">
+      <p class="note__lead">⚠️ Avoid unless you must</p>
+      <p class="note__p">An impure pipe runs on <strong>every</strong> change-detection cycle, so it catches in-place mutations — at a real performance cost. Prefer <strong>immutable updates</strong> (<code>items = [...items, x]</code>) and keep pipes pure.</p>
+    </div>
+  </section>
+
+  <!-- ============ ALL-IN-ONE ============ -->
+  <section class="block">
+    <h2 class="h2">🧩 One example that covers it all</h2>
+    <p class="lead"><code>async</code> to unwrap the stream, then formatting pipes with parameters inside a <code>&#64;for</code>:</p>
+    <code-block lang="html" [code]="allInOne" />
+  </section>
+
+  <!-- ============ QUESTIONS (ARCHITECT) ============ -->
+  <section class="block">
+    <h2 class="h2">🏛️ Questions — architect level
+      <span class="score">{{ score() }} / {{ mcqs.length }}
+        @if (answered() > 0) { <button class="link" (click)="resetQuiz()">reset</button> }
+      </span>
+    </h2>
+    <div class="mcqs">
+      @for (m of mcqs; track m.q; let qi = $index) {
+        <article class="mcq">
+          <p class="mcq__q">{{ qi + 1 }}. {{ m.q }}</p>
+          <div class="mcq__opts">
+            @for (opt of m.options; track opt; let oi = $index) {
+              <button class="opt" [class]="optState(qi, oi)" (click)="pick(qi, oi)">
+                {{ opt }}
+                @if (optState(qi, oi) === 'correct') { <span class="tick">✓</span> }
+                @if (optState(qi, oi) === 'wrong') { <span class="cross">✗</span> }
+              </button>
+            }
+          </div>
+          @if (picks()[qi] !== undefined) { <p class="mcq__why">💡 {{ m.why }}</p> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ============ REVISIONS ============ -->
+  <section class="block">
+    <h2 class="h2">🔁 Revisions — 60-second recall</h2>
+    <ol class="rev">
+      <li>A pipe transforms a value <strong>for display</strong>: <code>value | pipeName</code>. It never mutates the source data.</li>
+      <li>Parameters follow a colon: <code>date | date: 'hh:mm' : 'UTC'</code>. Chain with <code>|</code>, evaluated left → right.</li>
+      <li>Built-ins: <code>async currency date number percent json keyvalue slice uppercase lowercase titlecase</code>.</li>
+      <li><code>async</code> unwraps a Promise/Observable and auto-unsubscribes — no leaks.</li>
+      <li>Custom pipe = <code>&#64;Pipe</code> class that <code>implements PipeTransform</code> with a <code>transform()</code> method; remember to import it.</li>
+      <li>Precedence: pipe is <strong>lower</strong> than <code>+ - * /</code> but <strong>higher</strong> than <code>? :</code> — wrap ternaries in parentheses.</li>
+      <li>Pure (default) re-runs only on <strong>reference change</strong>; <code>arr.push()</code> won't trigger it — create a new array instead.</li>
+      <li>Impure (<code>pure: false</code>) re-runs every change-detection cycle — slow, use only when you truly must detect mutations.</li>
+    </ol>
+  </section>
+
+  <!-- ============ REFERENCE ============ -->
+  <details class="ref">
+    <summary>📖 Reference — key syntax</summary>
+    <div class="ref__body">
+      <code-block lang="ts" [code]="refSyntax" />
+    </div>
+  </details>
+</section>

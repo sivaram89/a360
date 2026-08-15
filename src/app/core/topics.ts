@@ -31,7 +31,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
       { no: '03', path: 'components', label: 'Components', icon: '🧩', blurb: 'Standalone components, lifecycle, signal I/O, queries, content projection.', done: true },
       { no: '04', path: 'templates', label: 'Templates', icon: '📄', blurb: 'Bindings, control flow, @defer, @let, template refs.', done: true },
       { no: '05', path: 'directives', label: 'Directives', icon: '🎛️', blurb: 'Attribute, structural, custom, and host directives.' },
-      { no: '06', path: 'pipes', label: 'Pipes', icon: '🔧', blurb: 'Built-in & custom pipes, pure/impure, the async pipe.' },
+      { no: '06', path: 'pipes', label: 'Pipes', icon: '🔧', blurb: 'Built-in & custom pipes, pure/impure, the async pipe.', done: true },
       { no: '07', path: 'signals', label: 'Signals', icon: '📶', blurb: 'signal, computed, effect, linkedSignal, resource.' },
       { no: '08', path: 'services-di', label: 'Services & DI', icon: '💉', blurb: 'Injectables, providers, tokens, inject(), injector hierarchy.' },
       { no: '09', path: 'rxjs', label: 'RxJS', icon: '🔄', blurb: 'Observables, operators, subjects, subscription management.' },

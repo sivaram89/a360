@@ -18,7 +18,7 @@ export class TemplatesHome {
     { no: '02', path: 'event-listeners', label: 'Adding event listeners', blurb: '(click), $event, key modifiers, preventDefault, custom event plugins.', done: true },
     { no: '03', path: 'two-way', label: 'Two-way binding', blurb: '[(x)] banana-in-a-box with model() and [(ngModel)].', done: true },
     { no: '04', path: 'control-flow', label: 'Control flow', blurb: '@if / @else, @for + track, @switch, @empty.', done: true },
-    { no: '05', path: 'pipes', label: 'Pipes', blurb: 'Transform values in templates: | date, | currency, custom.' },
+    { no: '05', path: '/pipes', label: 'Pipes', blurb: 'Transform values in templates: | date, | currency, custom.', done: true },
     { no: '06', path: 'ng-content', label: 'Slotting child content with ng-content', blurb: 'Content projection, named slots, fallback content.' },
     { no: '07', path: 'ng-template', label: 'Create template fragments with ng-template', blurb: 'Declare reusable fragments; render with outlets.' },
     { no: '08', path: 'ng-container', label: 'Grouping elements with ng-container', blurb: 'A logical wrapper that renders no DOM element.' },

@@ -20,6 +20,10 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/04-templates/templates.routes').then((m) => m.TEMPLATES_ROUTES),
   },
+  {
+    path: 'pipes',
+    loadComponent: () => import('./features/06-pipes/pipes').then((m) => m.Pipes),
+  },
 
   // Every not-yet-built topic → the shared placeholder page.
   // `data.topic` is bound to the component's `topic` input via
