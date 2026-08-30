@@ -54,6 +54,23 @@ export const TOPIC_GROUPS: TopicGroup[] = [
       { no: '16', path: 'build-deploy', label: 'Build & Deploy', icon: '🚀', blurb: 'Environments, build config, nginx, Docker.' },
     ],
   },
+    {
+    title: 'Eng',
+    topics: [
+      { no: '17', path: 'BasicDefinition', label: 'Simple and Basic Definition', icon: '🧪', blurb: 'Very simple and basic definition, explanation .' } ],
+  },
+  {
+    title: 'FE',
+    topics: [
+      { no: '18', path: 'FE', label: 'FE', icon: '🧪', blurb: 'FE and related concepts' } ],
+  },
+  {
+    title: 'Projects',
+    topics: [
+      { no: '19', path: 'planner-app', label: 'Planner app', icon: '🧪', blurb: 'Planner app case study.' },
+      { no: '20', path: 'sz', label: 'sz', icon: '🚀', blurb: 'sz.' },
+    ],
+  }
 ];
 
 /** Flat list of all topics, derived from the groups. */
