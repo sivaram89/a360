@@ -21,8 +21,22 @@ export const routes: Routes = [
       import('./features/04-templates/templates.routes').then((m) => m.TEMPLATES_ROUTES),
   },
   {
+    path: 'directives',
+    loadChildren: () =>
+      import('./features/05-directives/directives.routes').then((m) => m.DIRECTIVES_ROUTES),
+  },
+  {
     path: 'pipes',
     loadComponent: () => import('./features/06-pipes/pipes').then((m) => m.Pipes),
+  },
+  {
+    path: 'services-di',
+    loadChildren: () =>
+      import('./features/08-services-di/services-di.routes').then((m) => m.SERVICES_DI_ROUTES),
+  },
+  {
+    path: 'forms',
+    loadChildren: () => import('./features/10-forms/forms.routes').then((m) => m.FORMS_ROUTES),
   },
 
   // Every not-yet-built topic → the shared placeholder page.

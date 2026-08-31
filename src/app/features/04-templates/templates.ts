@@ -20,11 +20,12 @@ export class TemplatesHome {
     { no: '04', path: 'control-flow', label: 'Control flow', blurb: '@if / @else, @for + track, @switch, @empty.', done: true },
     { no: '05', path: '/pipes', label: 'Pipes', blurb: 'Transform values in templates: | date, | currency, custom.', done: true },
     { no: '06', path: 'ng-content', label: 'Slotting child content with ng-content', blurb: 'Content projection, named slots, fallback content.', done: true },
-    { no: '07', path: 'ng-template', label: 'Create template fragments with ng-template', blurb: 'Declare reusable fragments; render with outlets.' },
-    { no: '08', path: 'ng-container', label: 'Grouping elements with ng-container', blurb: 'A logical wrapper that renders no DOM element.' },
-    { no: '09', path: 'variables', label: 'Variables in templates', blurb: '@let local variables and template reference variables.' },
-    { no: '10', path: 'defer', label: 'Deferred loading with @defer', blurb: 'Lazy-load sections with triggers & placeholders.' },
-    { no: '11', path: 'expression-syntax', label: 'Expression syntax', blurb: 'What expressions may (and may not) do; statements.' },
-    { no: '12', path: 'whitespace', label: 'Whitespace in templates', blurb: 'How Angular collapses whitespace; preserveWhitespaces.' },
+    { no: '07', path: 'ng-template', label: 'Create template fragments with ng-template', blurb: 'Declare reusable fragments; render with outlets.', done: true },
+    { no: '08', path: 'ng-container', label: 'Grouping elements with ng-container', blurb: 'A logical wrapper that renders no DOM element.', done: true },
+    { no: '09', path: 'variables', label: 'Variables in templates', blurb: '@let local variables and template reference variables.', done: true },
+    { no: '10', path: 'defer', label: 'Deferred loading with @defer', blurb: 'Lazy-load sections with triggers & placeholders.', done: true },
+    { no: '11', path: 'expression-syntax', label: 'Expression syntax', blurb: 'What expressions may (and may not) do; statements.', done: true },
+    { no: '12', path: 'whitespace', label: 'Whitespace in templates', blurb: 'How Angular collapses whitespace; preserveWhitespaces.', done: true },
+    { no: '13', path: 'mindmap', label: 'Angular concepts mind-map', blurb: 'Differentiate the patterns and pick the right one.', done: true },
   ];
 }

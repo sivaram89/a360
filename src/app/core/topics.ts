@@ -30,21 +30,27 @@ export const TOPIC_GROUPS: TopicGroup[] = [
     topics: [
       { no: '03', path: 'components', label: 'Components', icon: '🧩', blurb: 'Standalone components, lifecycle, signal I/O, queries, content projection.', done: true },
       { no: '04', path: 'templates', label: 'Templates', icon: '📄', blurb: 'Bindings, control flow, @defer, @let, template refs.', done: true },
-      { no: '05', path: 'directives', label: 'Directives', icon: '🎛️', blurb: 'Attribute, structural, custom, and host directives.' },
+      { no: '05', path: 'directives', label: 'Directives', icon: '🎛️', blurb: 'Attribute, structural, custom, and host directives.', done: true },
       { no: '06', path: 'pipes', label: 'Pipes', icon: '🔧', blurb: 'Built-in & custom pipes, pure/impure, the async pipe.', done: true },
       { no: '07', path: 'signals', label: 'Signals', icon: '📶', blurb: 'signal, computed, effect, linkedSignal, resource.' },
-      { no: '08', path: 'services-di', label: 'Services & DI', icon: '💉', blurb: 'Injectables, providers, tokens, inject(), injector hierarchy.' },
+      { no: '08', path: 'services-di', label: 'Services & DI', icon: '💉', blurb: 'Injectables, providers, tokens, inject(), injector hierarchy.', done: true },
       { no: '09', path: 'rxjs', label: 'RxJS', icon: '🔄', blurb: 'Observables, operators, subjects, subscription management.' },
     ],
   },
   {
     title: 'App Architecture',
     topics: [
-      { no: '10', path: 'forms', label: 'Forms', icon: '📝', blurb: 'Template-driven & reactive forms, validation, typed forms.' },
+      { no: '10', path: 'forms', label: 'Forms', icon: '📝', blurb: 'Template-driven & reactive forms, validation, typed forms.', done: true },
       { no: '11', path: 'routing', label: 'Routing', icon: '🧭', blurb: 'Routes, params, lazy loading, guards, resolvers.' },
       { no: '12', path: 'http-api', label: 'HTTP & API', icon: '🌐', blurb: 'HttpClient, interceptors, error handling, DTOs.' },
       { no: '13', path: 'state', label: 'State', icon: '🗃️', blurb: 'Signal-based store & state-sharing patterns.' },
       { no: '14', path: 'change-detection', label: 'Change Detection', icon: '⚡', blurb: 'Zones vs zoneless, OnPush, signals & CD.' },
+    ],
+  },
+    {
+    title: 'Angular Best practices',
+    topics: [
+      { no: '10', path: 'forms', label: 'Forms', icon: '📝', blurb: 'Template-driven & reactive forms, validation, typed forms.', done: true },
     ],
   },
   {

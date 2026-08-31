@@ -1,0 +1,11 @@
+[
+  {
+    "no": "09",
+    "slug": "variables",
+    "cls": "TplVariables",
+    "dir": "09-variables",
+    "title": "Variables in Templates",
+    "sub": "Master @let, template references, and scope 🎯",
+    "blurb": "Master @let, template references, and scope 🎯"
+  }
+]

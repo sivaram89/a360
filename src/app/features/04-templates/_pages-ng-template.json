@@ -1,0 +1,11 @@
+[
+  {
+    "no": "07",
+    "slug": "ng-template",
+    "cls": "TplNgTemplate",
+    "dir": "07-ng-template",
+    "title": "ng-template",
+    "sub": "Define template fragments and render them dynamically 📋",
+    "blurb": "Define template fragments and render them dynamically 📋"
+  }
+]

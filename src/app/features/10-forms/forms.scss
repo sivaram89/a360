@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #7c3aed;
+  --accent-soft: #f0eefe;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.home {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  &__head {
+    h1 { margin: 0 0 0.25rem; font-size: 1.65rem; }
+    p { margin: 0 0 1.25rem; color: var(--muted); max-width: 72ch; line-height: 1.5; }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.85rem;
+}
+
+.card {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+
+  &:hover { border-color: #c4b5fd; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05); }
+  &:active { transform: translateY(1px); }
+
+  &--soon {
+    cursor: default;
+    background: #fafafb;
+    border-style: dashed;
+    &:hover { border-color: var(--line); box-shadow: none; }
+    &:active { transform: none; }
+    .card__label { color: var(--muted); }
+  }
+
+  &__no {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  &--soon .card__no { background: #efeff2; color: var(--muted); }
+  &__body { display: flex; flex-direction: column; min-width: 0; }
+  &__label { font-size: 0.9rem; }
+  &__blurb { color: var(--muted); font-size: 0.8rem; line-height: 1.4; margin-top: 0.15rem; }
+}
+
+.soon {
+  font-style: normal;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: #efeff2;
+  border-radius: 999px;
+  padding: 0.05rem 0.4rem;
+  vertical-align: middle;
+}
+
+.group {
+  margin: 1.6rem 0 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.home__head + .group { margin-top: 0; }

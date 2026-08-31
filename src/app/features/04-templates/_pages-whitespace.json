@@ -1,0 +1,11 @@
+[
+  {
+    "no": "12",
+    "slug": "whitespace",
+    "cls": "TplWhitespace",
+    "dir": "12-whitespace",
+    "title": "Preserving Whitespaces",
+    "sub": "Control whitespace handling in templates ⎵",
+    "blurb": "Control whitespace handling in templates ⎵"
+  }
+]

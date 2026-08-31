@@ -1,0 +1,11 @@
+[
+  {
+    "no": "02",
+    "slug": "part2-gap-fillers",
+    "cls": "DiPart2",
+    "dir": "02-part2-gap-fillers",
+    "title": "Angular DI: Part 2 — Gap Fillers",
+    "sub": "Minimal companion to Part 1. Fills the 7 identified gaps + 3 items from Angular docs not in Part 1. No repetition.",
+    "blurb": "Minimal companion to Part 1. Fills the 7 identified gaps + 3 items from Angular docs not in Part 1. No repetition."
+  }
+]

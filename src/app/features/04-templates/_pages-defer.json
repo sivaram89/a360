@@ -1,0 +1,11 @@
+[
+  {
+    "no": "10",
+    "slug": "defer",
+    "cls": "TplDefer",
+    "dir": "10-defer",
+    "title": "@defer - Deferred Loading",
+    "sub": "Lazy-load parts of your template for faster initial renders ⚡",
+    "blurb": "Lazy-load parts of your template for faster initial renders ⚡"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "no": "01",
+    "slug": "cookbook-guide",
+    "cls": "DirCookbookGuide",
+    "dir": "01-cookbook-guide",
+    "title": "Angular Directives: Problem-Based Cookbook",
+    "sub": "Practical guide to Attribute Directives, Structural Directives, Composition API, and Image Optimization. Real problems. Real solutions. Decision-making for architects.",
+    "blurb": "Practical guide to Attribute Directives, Structural Directives, Composition API, and Image Optimization. Real problems. Real solutions. Decision-making for architects."
+  }
+]

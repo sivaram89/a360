@@ -1,0 +1,11 @@
+[
+  {
+    "no": "08",
+    "slug": "ng-container",
+    "cls": "TplNgContainer",
+    "dir": "08-ng-container",
+    "title": "ng-container",
+    "sub": "Invisible wrapper for grouping elements ✨",
+    "blurb": "Invisible wrapper for grouping elements ✨"
+  }
+]

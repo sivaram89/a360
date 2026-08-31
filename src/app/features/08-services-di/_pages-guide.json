@@ -1,0 +1,11 @@
+[
+  {
+    "no": "01",
+    "slug": "cookbook-guide",
+    "cls": "DiCookbookGuide",
+    "dir": "01-cookbook-guide",
+    "title": "Angular DI: Problem-Based Cookbook",
+    "sub": "Practical guide to Dependency Injection. Every concept as problem → solution. Mind-mapping shortcuts. Bad vs Good. Real use cases. All your doubts clarified.",
+    "blurb": "Practical guide to Dependency Injection. Every concept as problem → solution. Mind-mapping shortcuts. Bad vs Good. Real use cases. All your doubts clarified."
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "no": "02",
+    "slug": "image-journey",
+    "cls": "DirImageJourney",
+    "dir": "02-image-journey",
+    "title": "Image Loading Journey: From Tag to Screen",
+    "sub": "A comprehensive walkthrough of what happens behind the scenes when a browser encounters an image tag — from parsing to rendering. Understand Core Web Vitals, optimization strategies, and how NgOptimizedImage fits into the entire flow.",
+    "blurb": "A comprehensive walkthrough of what happens behind the scenes when a browser encounters an image tag — from parsing to rendering. Understand Core Web Vitals, optimization strategies, and how NgOptimizedImage fits into the entire flow."
+  }
+]

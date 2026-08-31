@@ -11,4 +11,11 @@ export const TEMPLATES_ROUTES: Routes = [
   { path: 'two-way', loadComponent: () => import('./03-two-way/two-way').then((m) => m.TwoWay) },
   { path: 'control-flow', loadComponent: () => import('./04-control-flow/control-flow').then((m) => m.ControlFlow) },
   { path: 'ng-content', loadComponent: () => import('./06-ng-content/ng-content').then((m) => m.NgContent) },
+  { path: 'ng-template', loadComponent: () => import('./07-ng-template/ng-template').then((m) => m.TplNgTemplate) },
+  { path: 'ng-container', loadComponent: () => import('./08-ng-container/ng-container').then((m) => m.TplNgContainer) },
+  { path: 'variables', loadComponent: () => import('./09-variables/variables').then((m) => m.TplVariables) },
+  { path: 'defer', loadComponent: () => import('./10-defer/defer').then((m) => m.TplDefer) },
+  { path: 'expression-syntax', loadComponent: () => import('./11-expression-syntax/expression-syntax').then((m) => m.TplExpressionSyntax) },
+  { path: 'whitespace', loadComponent: () => import('./12-whitespace/whitespace').then((m) => m.TplWhitespace) },
+  { path: 'mindmap', loadComponent: () => import('./13-mindmap/mindmap').then((m) => m.TplMindmap) },
 ];

@@ -45,3 +45,6 @@ Thumbs.db
 
 # Claude Code local settings (personal, machine-specific)
 .claude/settings.local.json
+
+# Scratch output of tools/port-reference-docs.js
+tools/report.json
