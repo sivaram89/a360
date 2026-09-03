@@ -627,6 +627,80 @@ export class Users {
 </div>
 
 <div class="doubt">
+    <div class="doubt-q">Q4b: Why use markForCheck() at all — what does it actually do?</div>
+
+    <p>It's a method on <code>ChangeDetectorRef</code>. It tells Angular <em>"this component needs to be checked on the next CD cycle"</em> — even if it's OnPush and would normally be skipped.</p>
+
+    <p>OnPush skips a component unless Angular sees a trigger (new input, event, signal). But some data changes happen <strong>outside Angular's awareness</strong> — so you flag the component manually.</p>
+
+    <h4>When to use it — real scenarios</h4>
+    <table>
+        <tbody><tr><th>Scenario</th><th>Why markForCheck() is needed</th></tr>
+        <tr><td>Manual <code>@Input</code> via <code>@ViewChild</code></td><td>Angular doesn't detect TS-level property changes</td></tr>
+        <tr><td>Observable / RxJS subscription</td><td><code>.subscribe()</code> callback is outside Angular's CD awareness</td></tr>
+        <tr><td><code>setTimeout</code> / <code>setInterval</code> callback</td><td>Async callback not tracked by signals or AsyncPipe</td></tr>
+        <tr><td>WebSocket data push</td><td>External data arriving asynchronously</td></tr>
+        <tr><td>Third-party library callback</td><td>Callback happens outside Angular's zone</td></tr>
+    </tbody></table>
+
+    <h4>1. Observable subscription (most common)</h4>
+    <div class="code-block"><code>ngOnInit() {
+  this.userService.getUser().subscribe(user =&gt; {
+    this.user = user;
+    this.cdr.markForCheck(); // ← tell Angular to check this component
+  });
+}</code></div>
+
+    <h4>2. Manual @Input via @ViewChild</h4>
+    <div class="code-block"><code>// parent component
+this.childRef.someInput = 'new value';
+this.childRef.changeDetectorRef.markForCheck(); // ← Angular won't auto-detect this</code></div>
+
+    <h4>3. setTimeout</h4>
+    <div class="code-block"><code>setTimeout(() =&gt; {
+  this.title = 'Updated';
+  this.cdr.markForCheck(); // ← needed if using OnPush
+}, 1000);</code></div>
+</div>
+
+<div class="doubt">
+    <div class="doubt-q">Q4c: But why for an input? Angular detects those, right?</div>
+
+    <p>It does — <strong>as long as the input is set through a template binding</strong>.</p>
+
+    <h4>Normal @Input via template binding — Angular DOES detect it ✅</h4>
+    <div class="code-block"><code>&lt;!-- parent template --&gt;
+&lt;child-component [user]="currentUser"&gt;&lt;/child-component&gt;</code></div>
+    <p>Angular detects this and runs CD on the child — even with OnPush. No <code>markForCheck()</code> needed.</p>
+
+    <h4>The ONE case where markForCheck() IS needed</h4>
+    <p>When you bypass the template and set the <code>@Input</code> directly in TypeScript through <code>@ViewChild</code>:</p>
+    <div class="code-block"><code>// parent component TypeScript
+@ViewChild(ChildComponent) childRef!: ChildComponent;
+
+ngAfterViewInit() {
+  this.childRef.user = newUser; // ← set directly in TS, not via template
+  // Angular has NO idea this changed on an OnPush child
+  this.childRef.cdr.markForCheck(); // ← needed here
+}</code></div>
+
+    <h4>Why the difference?</h4>
+    <table>
+        <tbody><tr><th>Method</th><th>How Angular knows</th><th>CD triggered?</th></tr>
+        <tr><td><code>[user]="currentUser"</code> in template</td><td>Angular controls the binding</td><td>✅ Auto</td></tr>
+        <tr><td><code>this.childRef.user = x</code> in TypeScript</td><td>Angular has no hook here</td><td>❌ Manual needed</td></tr>
+    </tbody></table>
+
+    <div class="mindmap">
+        <strong>🧠 TL;DR:</strong>
+        <ul>
+            <li>Normal <code>@Input</code> via template binding → Angular detects it automatically ✅</li>
+            <li><code>@Input</code> set manually in TypeScript via <code>@ViewChild</code> → Angular is bypassed → need <code>markForCheck()</code> ⚠️</li>
+        </ul>
+    </div>
+</div>
+
+<div class="doubt">
     <div class="doubt-q">Q5: Explain subtrees</div>
 
     <p><strong>A subtree = a component + all its descendants.</strong></p>
