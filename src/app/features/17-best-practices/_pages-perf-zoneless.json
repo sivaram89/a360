@@ -1,0 +1,11 @@
+[
+  {
+    "no": "07",
+    "slug": "zoneless",
+    "cls": "BpZoneless",
+    "dir": "07-zoneless",
+    "title": "5.2.2 · Zoneless",
+    "sub": "Angular v21+ default. Change detection driven by state, not by \"something happened\".",
+    "blurb": "Angular v21+ default. Change detection driven by state, not by \"something happened\"."
+  }
+]

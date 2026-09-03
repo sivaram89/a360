@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
-const SRC = '../../../Claude_Chat/';
+const SRC = '../../../Claude_Chat/Complete/';
 const APP = '../../../Angular360/a360/src/app/features/';
 const DRY = process.argv.includes('--dry');
 
@@ -69,6 +69,24 @@ const DOCS = [
     pages: [{ no: '01', slug: 'cookbook-guide', cls: 'DiCookbookGuide' }] },
   { src: '4. DI/di-cookbook-guide-part2.html', mod: '08-services-di', base: '/services-di', crumb: '08 · Services & DI', pfx: 'di', doc: 'part2', split: false,
     pages: [{ no: '02', slug: 'part2-gap-fillers', cls: 'DiPart2' }] },
+
+  // ---------- 17 Best practices (Claude_Chat/Complete/5 Best Practices) ----------
+  ...[
+    { file: '1 Style guilde/1. angular-style-guide-summary.html', doc: 'style-guide', no: '01', slug: 'style-guide', cls: 'BpStyleGuide', title: '1 · Style guide' },
+    { file: '2 Security/2. angular-security-summary_2.html', doc: 'security', no: '02', slug: 'security', cls: 'BpSecurity', title: '2 · Security' },
+    { file: '3 accessibility/3 angular-accessibility-summary.html', doc: 'accessibility', no: '03', slug: 'accessibility', cls: 'BpAccessibility', title: '3 · Accessibility' },
+    { file: '4 Unhandled errors in Angular/angular-error-handling-summary.html', doc: 'errors', no: '04', slug: 'unhandled-errors', cls: 'BpUnhandledErrors', title: '4 · Unhandled errors' },
+    { file: '5 Performance/1a angular-loading-performance.html', doc: 'perf-loading', no: '05', slug: 'loading-performance', cls: 'BpLoadingPerformance', title: '5.1 · Overview & loading performance' },
+    { file: '5 Performance/2 Running Performance/1 runtime-perf-common.html', doc: 'perf-runtime', no: '06', slug: 'runtime-overview', cls: 'BpRuntimeOverview', title: '5.2.1 · Runtime performance — overview' },
+    { file: '5 Performance/2 Running Performance/2 runtime-perf-zoneless.html', doc: 'perf-zoneless', no: '07', slug: 'zoneless', cls: 'BpZoneless', title: '5.2.2 · Zoneless' },
+    { file: '5 Performance/2 Running Performance/3 runtime-perf-slow-computation.html', doc: 'perf-slow', no: '08', slug: 'slow-computation', cls: 'BpSlowComputation', title: '5.2.3 · Slow computation' },
+    { file: '5 Performance/2 Running Performance/4 runtime-perf-onpush-signals.html', doc: 'perf-onpush', no: '09', slug: 'on-push', cls: 'BpOnPush', title: '5.2.4 · OnPush' },
+  ].map((p) => ({
+    src: `5 Best Practices/${p.file}`,
+    mod: '17-best-practices', base: '/best-practices', crumb: 'Best practices', pfx: 'bp',
+    doc: p.doc, split: false,
+    pages: [{ no: p.no, slug: p.slug, cls: p.cls, title: p.title }],
+  })),
 ];
 
 const esc = (s) => s.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
@@ -113,7 +131,16 @@ function convert(cfg) {
 
   const out = [];
   if (!cfg.split) {
-    out.push({ ...cfg.pages[0], title: docTitle, sub: docSub, blurb: docSub || docTitle, body: container.outerHTML });
+    //- `title` on the page entry wins, so a module can show the outline's own wording
+    //- instead of the doc's <h1>; the doc's title then becomes the card blurb.
+    const p = cfg.pages[0];
+    out.push({
+      ...p,
+      title: p.title || docTitle,
+      sub: docSub,
+      blurb: p.title ? docSub || docTitle : docSub || docTitle,
+      body: container.outerHTML,
+    });
     return { css, pages: out };
   }
 

@@ -1,0 +1,11 @@
+[
+  {
+    "no": "06",
+    "slug": "runtime-overview",
+    "cls": "BpRuntimeOverview",
+    "dir": "06-runtime-overview",
+    "title": "5.2.1 · Runtime performance — overview",
+    "sub": "Overview + Zone Pollution + Chrome DevTools Profiling. Common summary + architect questions across ALL 5 runtime topics.",
+    "blurb": "Overview + Zone Pollution + Chrome DevTools Profiling. Common summary + architect questions across ALL 5 runtime topics."
+  }
+]

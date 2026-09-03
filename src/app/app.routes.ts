@@ -38,6 +38,13 @@ export const routes: Routes = [
     path: 'forms',
     loadChildren: () => import('./features/10-forms/forms.routes').then((m) => m.FORMS_ROUTES),
   },
+  {
+    path: 'best-practices',
+    loadChildren: () =>
+      import('./features/17-best-practices/best-practices.routes').then(
+        (m) => m.BEST_PRACTICES_ROUTES,
+      ),
+  },
 
   // Every not-yet-built topic → the shared placeholder page.
   // `data.topic` is bound to the component's `topic` input via

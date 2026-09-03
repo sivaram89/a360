@@ -1,0 +1,21 @@
+<section class="home">
+  <header class="home__head">
+    <h1>Best Practices</h1>
+    <p>The practices Angular itself recommends — style, security, accessibility, error handling and performance. One page per reference doc.</p>
+  </header>
+
+  @for (g of groups; track g.title) {
+    <h2 class="group">{{ g.title }}</h2>
+    <div class="grid">
+      @for (c of g.items; track c.path) {
+        <a class="card" [routerLink]="c.path">
+          <span class="card__no">{{ c.no }}</span>
+          <span class="card__body">
+            <strong class="card__label">{{ c.label }}</strong>
+            @if (c.blurb) { <small class="card__blurb">{{ c.blurb }}</small> }
+          </span>
+        </a>
+      }
+    </div>
+  }
+</section>

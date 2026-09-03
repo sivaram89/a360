@@ -1,0 +1,11 @@
+[
+  {
+    "no": "04",
+    "slug": "unhandled-errors",
+    "cls": "BpUnhandledErrors",
+    "dir": "04-unhandled-errors",
+    "title": "4 · Unhandled errors",
+    "sub": "Simple, practical error handling. When Angular handles, when you do. ErrorHandler setup, try/catch rules.",
+    "blurb": "Simple, practical error handling. When Angular handles, when you do. ErrorHandler setup, try/catch rules."
+  }
+]

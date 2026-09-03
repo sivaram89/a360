@@ -50,7 +50,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
     {
     title: 'Angular Best practices',
     topics: [
-      { no: '10', path: 'forms', label: 'Forms', icon: '📝', blurb: 'Template-driven & reactive forms, validation, typed forms.', done: true },
+      { no: 'BP', path: 'best-practices', label: 'Best Practices', icon: '✅', blurb: 'Style guide, security, a11y, error handling, loading & runtime performance.', done: true },
     ],
   },
   {

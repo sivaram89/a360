@@ -1,0 +1,11 @@
+[
+  {
+    "no": "02",
+    "slug": "security",
+    "cls": "BpSecurity",
+    "dir": "02-security",
+    "title": "2 · Security",
+    "sub": "Simple, problem-based summary. XSS attacks, sanitization, CSP, Trusted Types, CSRF, SSRF. Your doubts clarified.",
+    "blurb": "Simple, problem-based summary. XSS attacks, sanitization, CSP, Trusted Types, CSRF, SSRF. Your doubts clarified."
+  }
+]

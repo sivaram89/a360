@@ -34,6 +34,17 @@ const MODULES = [
       { doc: 'part2', title: 'Section 2 · Gap fillers (self / skipSelf / host)' },
     ],
   },
+  {
+    mod: '17-best-practices', base: 'best-practices', cls: 'BestPracticesHome', selector: 'app-best-practices-home',
+    head: 'Best Practices',
+    intro: 'The practices Angular itself recommends — style, security, accessibility, error handling and performance. One page per reference doc.',
+    //- `docs` on a group lets several source docs share one heading (5.2 Runtime performance)
+    docs: [
+      { title: 'Practices', docs: ['style-guide', 'security', 'accessibility', 'errors'] },
+      { title: '5 · Performance', docs: ['perf-loading'] },
+      { title: '5.2 · Runtime performance', docs: ['perf-runtime', 'perf-zoneless', 'perf-slow', 'perf-onpush'] },
+    ],
+  },
 ];
 
 const q = (s) => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
@@ -63,9 +74,11 @@ const HTML = (m) => `<section class="home">
 
 for (const m of MODULES) {
   const dir = path.join(APP, m.mod);
+  const manifest = (doc) => JSON.parse(fs.readFileSync(path.join(dir, `_pages-${doc}.json`), 'utf8'));
   const groups = m.docs.map((d) => ({
     title: d.title,
-    pages: JSON.parse(fs.readFileSync(path.join(dir, `_pages-${d.doc}.json`), 'utf8')),
+    //- a group is either one doc (`doc`) or several docs sharing a heading (`docs`)
+    pages: (d.docs ?? [d.doc]).flatMap(manifest),
   }));
 
   // ---- landing component ----

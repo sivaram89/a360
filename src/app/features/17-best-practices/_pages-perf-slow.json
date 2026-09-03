@@ -1,0 +1,11 @@
+[
+  {
+    "no": "08",
+    "slug": "slow-computation",
+    "cls": "BpSlowComputation",
+    "dir": "08-slow-computation",
+    "title": "5.2.3 · Slow computation",
+    "sub": "Sometimes Angular is not the problem. Your code is.",
+    "blurb": "Sometimes Angular is not the problem. Your code is."
+  }
+]

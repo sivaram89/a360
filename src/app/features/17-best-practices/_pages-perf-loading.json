@@ -1,0 +1,11 @@
+[
+  {
+    "no": "05",
+    "slug": "loading-performance",
+    "cls": "BpLoadingPerformance",
+    "dir": "05-loading-performance",
+    "title": "5.1 · Overview & loading performance",
+    "sub": "Part 1: How quickly your app becomes visible & interactive. LCP, TTFB, bundle size optimization.",
+    "blurb": "Part 1: How quickly your app becomes visible & interactive. LCP, TTFB, bundle size optimization."
+  }
+]
