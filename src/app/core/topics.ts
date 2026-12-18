@@ -3,6 +3,8 @@
  * Both the sidebar navigation and the route table are built from this,
  * so adding/enabling a topic is a one-line change here.
  */
+import { LOCAL_TOPICS } from '../local/local';
+
 export interface Topic {
   no: string; // '01'
   path: string; // route path, e.g. 'javascript'
@@ -21,7 +23,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
   {
     title: 'Foundations',
     topics: [
-      { no: '01', path: 'typescript', label: 'TypeScript', icon: '🟦', blurb: 'Types, generics, interfaces, utility types, guards, decorators.' },
+      { no: '01', path: 'typescript', label: 'TypeScript', icon: '🟦', blurb: 'Types, generics, interfaces, utility types, guards, decorators.', done: true },
       { no: '02', path: 'javascript', label: 'JavaScript', icon: '🟨', blurb: 'Core JS for architects: event loop, closures, async, prototypes, events.', done: true },
     ],
   },
@@ -73,7 +75,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
   {
     title: 'Projects',
     topics: [
-      { no: '19', path: 'planner-app', label: 'Planner app', icon: '🧪', blurb: 'Planner app case study.' },
+      ...LOCAL_TOPICS,
       { no: '20', path: 'sz', label: 'sz', icon: '🚀', blurb: 'sz.' },
     ],
   }

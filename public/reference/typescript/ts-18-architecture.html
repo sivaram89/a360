@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS-18 · Architecture Principles, Patterns & Trade-offs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var s=localStorage.getItem('ts18-theme'),d=document.documentElement;
+  if(s)d.setAttribute('data-theme',s);
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)d.setAttribute('data-theme','dark');
+})();
+</script>
+<style>
+:root{
+  --bg:#f8f9fb;--surface:#ffffff;--surface2:#f1f3f7;
+  --border:#e2e6ee;--text:#1a1d27;--muted:#6b7280;
+  --accent:#6366f1;--accent2:#8b5cf6;--accent-bg:#eef2ff;
+  --green:#16a34a;--green-bg:#f0fdf4;
+  --amber:#d97706;--amber-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --blue:#2563eb;--blue-bg:#eff6ff;
+  --teal:#0d9488;--teal-bg:#f0fdfa;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --code-bg:#f3f4f6;--code-text:#111827;
+  --nav-w:252px;--radius:10px;--mono:'JetBrains Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#1e1e2e;--surface:#181825;--surface2:#313244;
+  --border:#45475a;--text:#cdd6f4;--muted:#a6adc8;
+  --accent:#89b4fa;--accent2:#cba6f7;--accent-bg:#1e2a4a;
+  --green:#a6e3a1;--green-bg:#1a2e1c;
+  --amber:#f9e2af;--amber-bg:#2e2516;
+  --red:#f38ba8;--red-bg:#2e1620;
+  --blue:#89dceb;--blue-bg:#162630;
+  --teal:#94e2d5;--teal-bg:#16302e;
+  --purple:#cba6f7;--purple-bg:#241b3a;
+  --code-bg:#313244;--code-text:#cdd6f4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:20px;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;display:flex;}
+
+/* Sidebar */
+#sidebar{width:var(--nav-w);min-height:100vh;background:var(--surface);border-right:1px solid var(--border);padding:18px 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0;}
+#sbh{padding:0 16px 12px;border-bottom:1px solid var(--border);margin-bottom:6px;}
+#sbh h2{font-family:'Syne',sans-serif;font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;}
+#sbh p{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.nav-h{display:block;padding:6px 16px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+.nav-s{display:block;padding:4px 16px 4px 26px;font-size:12.5px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;transition:all .15s;}
+.nav-s:hover,.nav-s.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg);}
+.theme-btn{margin:12px 16px 0;padding:6px 12px;width:calc(100% - 32px);border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:var(--radius);cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;}
+.theme-btn:hover{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
+
+/* Main */
+#main{flex:1;min-width:0;padding:36px 48px;max-width:940px;}
+h1{font-family:'Syne',sans-serif;font-size:28px;color:var(--accent);margin-bottom:5px;}
+.subtitle{color:var(--muted);font-size:13.5px;margin-bottom:34px;}
+section{margin-bottom:52px;}
+h2{font-family:'Syne',sans-serif;font-size:19px;color:var(--text);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+h3{font-size:14.5px;font-weight:600;color:var(--accent2);margin:20px 0 9px;}
+p{margin-bottom:11px;}
+
+/* Code */
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;overflow-x:auto;margin:11px 0;tab-size:2;}
+code{font-family:var(--mono);font-size:12.5px;color:var(--code-text);}
+:not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:12px;}
+
+/* Callouts */
+.box{border-radius:var(--radius);padding:12px 16px;margin:13px 0;border-left:4px solid;}
+.box.green{background:var(--green-bg);border-color:var(--green);}
+.box.amber{background:var(--amber-bg);border-color:var(--amber);}
+.box.red{background:var(--red-bg);border-color:var(--red);}
+.box.blue{background:var(--blue-bg);border-color:var(--blue);}
+.box.teal{background:var(--teal-bg);border-color:var(--teal);}
+.box.purple{background:var(--purple-bg);border-color:var(--purple);}
+.box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;}
+.box.green strong{color:var(--green);}
+.box.amber strong{color:var(--amber);}
+.box.red strong{color:var(--red);}
+.box.blue strong{color:var(--blue);}
+.box.teal strong{color:var(--teal);}
+.box.purple strong{color:var(--purple);}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:13px 0;font-size:13px;}
+th{background:var(--surface2);padding:9px 12px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--surface2);}
+
+/* Two-col layout */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0;}
+.col-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px;}
+.col-card h4{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;color:var(--accent);}
+.col-card.green h4{color:var(--green);}
+.col-card.red h4{color:var(--red);}
+.col-card ul{list-style:none;padding:0;}
+.col-card ul li{font-size:13px;color:var(--muted);padding:3px 0 3px 14px;position:relative;}
+.col-card ul li::before{content:'·';position:absolute;left:0;color:var(--accent);}
+
+/* Flow diagram */
+.flow{display:flex;align-items:center;gap:0;margin:14px 0;flex-wrap:wrap;}
+.flow-box{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:500;}
+.flow-box.accent{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);}
+.flow-box.green{border-color:var(--green);background:var(--green-bg);color:var(--green);}
+.flow-box.amber{border-color:var(--amber);background:var(--amber-bg);color:var(--amber);}
+.flow-box.red{border-color:var(--red);background:var(--red-bg);color:var(--red);}
+.flow-arrow{font-size:18px;color:var(--muted);padding:0 8px;}
+
+/* Provider map visual */
+.provider-map{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:13px 0;font-family:var(--mono);font-size:12.5px;}
+.provider-map .key{color:var(--accent);}
+.provider-map .val{color:var(--green);}
+.provider-map .arrow{color:var(--muted);margin:0 8px;}
+
+/* Checklist */
+.checklist{list-style:none;padding:0;margin:12px 0;}
+.checklist li{padding:5px 0 5px 26px;position:relative;font-size:13.5px;border-bottom:1px solid var(--border);}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{content:'☐';position:absolute;left:0;color:var(--accent);font-size:14px;}
+.checklist li.done::before{content:'☑';}
+
+/* Recall */
+.recall-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px;}
+.rc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;overflow:hidden;}
+.rc-q{padding:12px 14px;font-size:13px;font-weight:500;}
+.rc-a{display:none;padding:10px 14px;background:var(--surface2);border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);}
+.rc.open .rc-a{display:block;}
+.rc-q::after{content:' ›';color:var(--accent);float:right;}
+
+/* QR grid */
+.qr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:14px;}
+.qr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px;}
+.qr-card h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:7px;}
+.qr-card ul{list-style:none;padding:0;}
+.qr-card ul li{font-size:12px;color:var(--muted);padding:2px 0 2px 12px;position:relative;}
+.qr-card ul li::before{content:'·';position:absolute;left:0;color:var(--accent);}
+
+/* Hamburger */
+#ham{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--accent);color:#fff;border:none;border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:18px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;}
+@media(max-width:768px){
+  #sidebar{position:fixed;left:-265px;z-index:100;transition:left .25s;}
+  #sidebar.open{left:0;}
+  #ham{display:flex;align-items:center;justify-content:center;}
+  .overlay.show{display:block;}
+  #main{padding:22px 16px;padding-top:56px;}
+  .two-col,.recall-grid,.qr-grid{grid-template-columns:1fr;}
+  .flow{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+<button id="ham" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<nav id="sidebar">
+  <div id="sbh">
+    <h2>TS-18</h2>
+    <p>Architecture Principles, Patterns &amp; Trade-offs</p>
+  </div>
+  <a href="#pure" class="nav-h">Pure Functions</a>
+  <a href="#di-dip" class="nav-h">DI vs DIP</a>
+  <a href="#dip" class="nav-s">DIP — the Principle</a>
+  <a href="#di-mech" class="nav-s">DI — the Mechanism</a>
+  <a href="#di-resolve" class="nav-s">How Angular Resolves</a>
+  <a href="#di-why" class="nav-s">Why not new?</a>
+  <a href="#solid" class="nav-h">SOLID</a>
+  <a href="#srp" class="nav-s">S — Single Responsibility</a>
+  <a href="#ocp" class="nav-s">O — Open/Closed</a>
+  <a href="#lsp" class="nav-s">L — Liskov</a>
+  <a href="#isp" class="nav-s">I — Interface Segregation</a>
+  <a href="#components" class="nav-h">Component Patterns</a>
+  <a href="#smart-dumb" class="nav-s">Smart / Dumb</a>
+  <a href="#facade" class="nav-s">Facade</a>
+  <a href="#state" class="nav-h">State Architecture</a>
+  <a href="#local-global" class="nav-s">Local vs Global</a>
+  <a href="#state-compare" class="nav-s">NgRx · Services · Signals</a>
+  <a href="#repo" class="nav-h">Repository Pattern</a>
+  <a href="#more-patterns" class="nav-h">More Patterns</a>
+  <a href="#singleton" class="nav-s">Singleton</a>
+  <a href="#observer" class="nav-s">Observer (RxJS)</a>
+  <a href="#decorator-p" class="nav-s">Decorator</a>
+  <a href="#builder-p" class="nav-s">Builder</a>
+  <a href="#command-p" class="nav-s">Command</a>
+  <a href="#monorepo" class="nav-h">Monorepo vs Polyrepo</a>
+  <a href="#structure" class="nav-h">Folder Structure</a>
+  <a href="#qr" class="nav-h">Quick Reference</a>
+  <a href="#recall" class="nav-h">Recall</a>
+  <button class="theme-btn" onclick="toggleTheme()">Toggle Theme</button>
+</nav>
+
+<main id="main">
+  <h1>TS-18 · Architecture</h1>
+  <p class="subtitle">Pure Functions · DI vs DIP · SOLID · Patterns · State · Monorepo · Trade-offs</p>
+
+  <!-- PURE FUNCTIONS -->
+  <section id="pure">
+    <h2>Pure Functions — Why This Term is So Widely Discussed</h2>
+    <p>A pure function looks deceptively simple. But the reason it gets talked about constantly is that it is the <strong>foundation of every architecture optimization</strong> — caching, testing, change detection, state management.</p>
+    <div class="box blue">
+      <strong>Definition</strong>
+      Same input → always same output. No side effects (no HTTP calls, no console.log, no modifying external variables).
+    </div>
+    <pre><code>// ✅ Pure — same inputs, same output, no external changes
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+// ✅ Pure — creates new object, doesn't mutate input
+function updateUser(user: User, name: string): User {
+  return { ...user, name };
+}
+
+// ❌ Impure — reads external state (can return different result)
+function getDiscount(user: User): number {
+  return isBlackFriday() ? 0.5 : 0.1;  // reads global state
+}
+
+// ❌ Impure — side effect (modifies array outside the function)
+function addToCart(cart: Product[], item: Product): void {
+  cart.push(item);  // mutates the input — dangerous!
+}</code></pre>
+
+    <h3>Why Pure Functions Matter — 4 Real Reasons</h3>
+    <table>
+      <tr><th>Where</th><th>Why Pure Matters</th></tr>
+      <tr>
+        <td><strong>NgRx Reducers</strong></td>
+        <td>Reducer MUST be pure. Given current state + action → new state. Never modify <code>state</code> directly. If impure, time-travel debugging breaks, DevTools can't replay actions.</td>
+      </tr>
+      <tr>
+        <td><strong>Angular OnPush</strong></td>
+        <td>OnPush components skip re-render if inputs haven't changed. This only works correctly if your data transformations are pure — pure functions on pure data = predictable renders.</td>
+      </tr>
+      <tr>
+        <td><strong>computed() Signals</strong></td>
+        <td>Angular's <code>computed()</code> caches the result and only recomputes when signals it reads change. If you put side effects inside computed(), Angular may or may not run them — undefined behavior.</td>
+      </tr>
+      <tr>
+        <td><strong>Unit Testing</strong></td>
+        <td>Pure functions need zero setup: call with args, assert output. No mocking, no async, no TestBed. That's why services that are mostly pure functions are trivially testable.</td>
+      </tr>
+    </table>
+    <pre><code>// NgRx reducer — MUST be pure
+const userReducer = createReducer(
+  initialState,
+  on(loadUsersSuccess, (state, { users }) => ({
+    ...state,           // ← spread — never mutate state directly
+    users,
+    loading: false
+  }))
+  // If you wrote: state.users = users ← IMPURE, DevTools breaks
+);
+
+// computed() — must be pure, Angular may cache this aggressively
+const fullName = computed(() =>
+  `${firstName()} ${lastName()}`   // ✅ pure — reads signals only
+);
+
+// ❌ Side effect in computed — DON'T do this
+const badComputed = computed(() => {
+  console.log('computing...');     // side effect in computed = bad
+  return firstName() + lastName();
+});</code></pre>
+    <div class="box amber">
+      <strong>Why the term comes up everywhere</strong>
+      FP (functional programming), React, Angular, NgRx, testing libraries — they all rely on pure functions for their key optimizations. That's why you keep seeing it: it's not a language feature, it's a discipline that unlocks everything else.
+    </div>
+  </section>
+
+  <!-- DI vs DIP -->
+  <section id="di-dip">
+    <h2>DI vs DIP — The Most Confused Pair</h2>
+    <p>These are completely different things that happen to sound similar and work together. Mixing them up is one of the most common Angular interview mistakes.</p>
+    <table>
+      <tr><th></th><th>DIP — Dependency Inversion <em>Principle</em></th><th>DI — Dependency <em>Injection</em></th></tr>
+      <tr><td><strong>What is it?</strong></td><td>A design rule: depend on abstractions, not concretions</td><td>A mechanism: a container that creates and provides objects for you</td></tr>
+      <tr><td><strong>Who cares?</strong></td><td>The architect designing class relationships</td><td>The framework (Angular) at runtime</td></tr>
+      <tr><td><strong>Without it</strong></td><td>Classes are tightly coupled — change one, change many</td><td>You'd write <code>new SomeService()</code> everywhere — untestable, hard to swap</td></tr>
+      <tr><td><strong>Analogy</strong></td><td>Architect's blueprint: "plug into the wall socket, not the power plant directly"</td><td>The electrician who actually wires it up at build time</td></tr>
+    </table>
+    <div class="box blue">
+      <strong>One Sentence Each</strong>
+      DIP says <em>what</em> to design. DI is <em>how</em> Angular does it at runtime. You apply DIP in your code design; Angular's injector does DI for you.
+    </div>
+
+    <h3 id="dip">DIP — The Design Principle</h3>
+    <p>High-level classes should not depend on low-level classes. Both should depend on abstractions (interfaces/abstract classes).</p>
+    <pre><code>// ❌ Violates DIP — high-level OrderService depends on low-level HttpUserService
+class OrderService {
+  private userService = new HttpUserService();  // tightly coupled!
+  // If HttpUserService changes constructor or gets renamed → OrderService breaks
+}
+
+// ✅ Follows DIP — depends on an abstraction
+abstract class UserService {      // ← abstraction
+  abstract getUser(id: string): Observable&lt;User&gt;;
+}
+
+class OrderService {
+  constructor(private userService: UserService) {}  // depends on abstraction
+  // Doesn't care if it's Http, Mock, or anything else
+}</code></pre>
+    <div class="box green">
+      <strong>Why "Inversion"?</strong>
+      Normally: OrderService → creates/depends on → HttpUserService (depends on detail).
+      Inverted: OrderService → depends on → UserService interface ← HttpUserService implements it.
+      The dependency arrow is inverted — OrderService no longer "owns" its dependency.
+    </div>
+
+    <h3 id="di-mech">DI — The Mechanism (How Angular Wires It)</h3>
+    <p>Angular's DI container (the Injector) is basically a <strong>map of tokens → instances</strong>. You register mappings with <code>providers</code>. Angular reads your constructor, looks up each token, and hands you the instance.</p>
+    <div class="provider-map">
+      <div style="margin-bottom:8px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;">Angular Injector — internal map</div>
+      <div><span class="key">UserService</span><span class="arrow">→</span><span class="val">HttpUserService (instance)</span></div>
+      <div><span class="key">AuthService</span><span class="arrow">→</span><span class="val">AuthService (instance)</span></div>
+      <div><span class="key">HTTP_INTERCEPTORS</span><span class="arrow">→</span><span class="val">[AuthInterceptor, LogInterceptor]</span></div>
+    </div>
+    <pre><code>// You tell Angular: "When someone asks for UserService, give them HttpUserService"
+providers: [
+  { provide: UserService, useClass: HttpUserService }
+]
+
+// In tests: "When someone asks for UserService, give them MockUserService"
+providers: [
+  { provide: UserService, useClass: MockUserService }
+]</code></pre>
+
+    <h3 id="di-resolve">How Does Angular Know Which Class to Call? (Your Exact Question)</h3>
+    <p>Your confusion: "we use only the interface/abstract class in the constructor — so how does Angular know which actual class to use?"</p>
+    <p>The answer: <strong>The abstract class itself is the token (the key).</strong> Angular uses it to look up the provider map. The map says "for this token → use this class". Here's the exact flow:</p>
+
+    <div class="flow">
+      <div class="flow-box red">Component constructor<br><code>private repo: UserService</code></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box amber">Angular reads:<br>"needs token <code>UserService</code>"</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box accent">Looks up provider map:<br><code>UserService → HttpUserService</code></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">Creates / returns<br><code>HttpUserService</code> instance</div>
+    </div>
+
+    <pre><code>// Step 1 — define the abstraction (this is BOTH the type AND the token)
+abstract class UserRepository {
+  abstract getAll(): Observable&lt;User[]&gt;;
+}
+
+// Step 2 — concrete implementation
+@Injectable()
+class HttpUserRepository extends UserRepository {
+  constructor(private http: HttpClient) { super(); }
+  getAll() { return this.http.get&lt;User[]&gt;('/api/users'); }
+}
+
+// Step 3 — register the mapping (in app.config.ts or component providers)
+// "When someone injects UserRepository, give them HttpUserRepository"
+providers: [
+  { provide: UserRepository, useClass: HttpUserRepository }
+]
+
+// Step 4 — Angular sees the token UserRepository → looks it up → finds HttpUserRepository
+@Component({ ... })
+class UserComponent {
+  constructor(private repo: UserRepository) {
+    // Angular injects HttpUserRepository here
+    // UserComponent doesn't know or care which concrete class it is
+  }
+}
+
+// Step 5 — in tests, override the mapping
+TestBed.configureTestingModule({
+  providers: [
+    { provide: UserRepository, useClass: MockUserRepository }  // ← swap!
+  ]
+});</code></pre>
+
+    <div class="box purple">
+      <strong>Key Insight</strong>
+      <code>UserRepository</code> is two things at once: (1) a TypeScript type for compile-time checking, and (2) an Angular injection token (a lookup key) for runtime. The <code>providers</code> array maps that token to a concrete class. You swap behavior by changing the provider map — zero changes to the component.
+    </div>
+
+    <h3>Where to Change the Provider</h3>
+    <table>
+      <tr><th>Where you set it</th><th>Scope</th><th>When</th></tr>
+      <tr><td><code>app.config.ts</code> → <code>providers: []</code></td><td>Entire app</td><td>Global default — use <code>HttpUserRepository</code> everywhere</td></tr>
+      <tr><td><code>@Component({ providers: [] })</code></td><td>That component + its children</td><td>Component-specific override — rare</td></tr>
+      <tr><td><code>TestBed.configureTestingModule</code></td><td>Test only</td><td>Swap real for mock in tests</td></tr>
+      <tr><td><code>@Injectable({ providedIn: 'root' })</code></td><td>Entire app, auto-registered</td><td>Simple services with no swap needed</td></tr>
+    </table>
+    <pre><code>// If UserService adds a new method tomorrow:
+// - HttpUserRepository must implement it ✅
+// - MockUserRepository must implement it ✅
+// - UserComponent? ZERO changes needed ✅ — it only knows UserRepository
+// This is exactly what DIP buys you.</code></pre>
+
+    <h3 id="di-why">Why DI Instead of Creating in the Class?</h3>
+    <pre><code>// ❌ Without DI — you create dependencies yourself
+class OrderComponent {
+  private userService = new HttpUserService(new HttpClient());
+  // Problems:
+  // 1. Tightly coupled — can't swap for mock in tests
+  // 2. You manage the lifecycle (create/destroy)
+  // 3. HttpClient itself has its own deps — you must chain new new new...
+  // 4. Singleton? Multiple instances? You decide manually everywhere
+}
+
+// ✅ With DI — Angular creates and provides
+class OrderComponent {
+  constructor(private userService: UserService) {}
+  // Angular manages:
+  // 1. Creating the instance (once, or per component — you configure)
+  // 2. Injecting ITS dependencies (HttpClient, etc.) automatically
+  // 3. Lifecycle (same instance reused = singleton, or new per component)
+  // 4. Swap in tests = just change the provider
+}</code></pre>
+    <div class="box teal">
+      <strong>Analogy</strong>
+      DI is like a hotel room service. You don't go to the kitchen (create objects yourself). You call room service (declare what you need in constructor). The hotel (Angular injector) figures out how to get it, prepares it, and delivers it. You don't care how.
+    </div>
+  </section>
+
+  <!-- SOLID -->
+  <section id="solid">
+    <h2>SOLID — Simple, Practical, Angular-Focused</h2>
+
+    <h3 id="srp">S — Single Responsibility</h3>
+    <p>Each class has <strong>one reason to change</strong>. If changing the UI breaks a calculation, the calculation is in the wrong place.</p>
+    <pre><code>// ❌ UserComponent does too many things
+@Component(...)
+class UserComponent {
+  users: User[] = [];
+  ngOnInit() {
+    this.http.get&lt;User[]&gt;('/api/users').subscribe(u => {     // ← fetching
+      this.users = u.filter(x => x.active);                 // ← business rule
+      console.log('Users loaded:', u.length);               // ← logging
+      localStorage.setItem('lastFetch', Date.now().toString()); // ← storage
+    });
+  }
+}
+
+// ✅ Responsibilities split
+// UserApiService — fetching
+// UserFilterService — business rules
+// LoggerService — logging
+// StorageService — localStorage
+// Component only: show data, handle user events</code></pre>
+    <div class="box amber"><strong>Test for SRP violation</strong> Describe the class with one sentence. If you use "and" — it has multiple responsibilities.</div>
+
+    <h3 id="ocp">O — Open/Closed</h3>
+    <p>Open for <em>extension</em> (add new behavior), closed for <em>modification</em> (don't edit existing code). Add by implementing an interface, not by editing.</p>
+    <pre><code>// ❌ Adding PDF export means editing ExportService every time
+class ExportService {
+  export(data: any, format: string) {
+    if (format === 'csv') { /* ... */ }
+    if (format === 'pdf') { /* ... */ }  // edit here for each new format
+    if (format === 'xlsx') { /* ... */ } // keeps growing
+  }
+}
+
+// ✅ Add new format without touching ExportService
+interface ExportStrategy { export(data: any): Blob; }
+
+class CsvStrategy  implements ExportStrategy { export(data) { ... } }
+class PdfStrategy  implements ExportStrategy { export(data) { ... } }
+class XlsxStrategy implements ExportStrategy { export(data) { ... } }
+// New format: add a new class — ExportService never changes</code></pre>
+
+    <h3 id="lsp">L — Liskov Substitution</h3>
+    <p>A subclass should be usable wherever the base class is expected, without breaking the program.</p>
+    <pre><code>// ❌ MockUserRepository breaks Liskov — returns wrong shape
+class MockUserRepository extends UserRepository {
+  getAll(): Observable&lt;User[]&gt; {
+    return of([]);   // valid, but what if it threw an error for some methods?
+  }
+  getById(id: string): Observable&lt;User&gt; {
+    throw new Error('not implemented'); // ← breaks LSP!
+    // Anywhere UserRepository is expected, this mock might throw
+  }
+}
+
+// ✅ All methods behave consistently — swap is safe
+class MockUserRepository extends UserRepository {
+  private data = [{ id: '1', name: 'Alice', active: true }];
+  getAll() { return of(this.data); }
+  getById(id: string) { return of(this.data.find(u => u.id === id)!); }
+  // Every method works — substituting MockUserRepository for HttpUserRepository is safe
+}</code></pre>
+
+    <h3 id="isp">I — Interface Segregation</h3>
+    <p>Don't force a class to implement methods it doesn't need. Split large interfaces into smaller ones.</p>
+    <pre><code>// ❌ Fat interface — ReadOnlyReportService forced to implement delete/export
+interface DataService&lt;T&gt; {
+  get(): Observable&lt;T[]&gt;;
+  create(item: T): Observable&lt;T&gt;;
+  delete(id: string): Observable&lt;void&gt;;
+  export(): Blob;   // not all services need this
+}
+
+// ✅ Segregated — implement only what you need
+interface Readable&lt;T&gt;  { get(): Observable&lt;T[]&gt;; }
+interface Writable&lt;T&gt;  { create(item: T): Observable&lt;T&gt;; }
+interface Deletable     { delete(id: string): Observable&lt;void&gt;; }
+interface Exportable    { export(): Blob; }
+
+class ReportService implements Readable&lt;Report&gt;, Exportable { ... }
+class UserService   implements Readable&lt;User&gt;, Writable&lt;User&gt;, Deletable { ... }</code></pre>
+  </section>
+
+  <!-- COMPONENT PATTERNS -->
+  <section id="components">
+    <h2>Component Architecture Patterns</h2>
+
+    <h3 id="smart-dumb">Smart / Dumb Components (Container / Presenter)</h3>
+    <div class="box red">
+      <strong>Clearing a Common Confusion</strong>
+      "Dumb" does NOT mean the HTML template file or the CSS file. Both Smart and Dumb components are TypeScript classes with their own .ts + .html + .css. "Dumb" refers to what the class KNOWS — a Dumb component knows nothing about services, stores, or app state. It only knows what its @Input gives it.
+    </div>
+
+    <table>
+      <tr><th></th><th>Smart (Container)</th><th>Dumb (Presentational)</th></tr>
+      <tr><td><strong>What it knows</strong></td><td>Store, services, routing, business logic</td><td>Only what @Input passes to it</td></tr>
+      <tr><td><strong>Communicates</strong></td><td>Injects services, dispatches NgRx actions</td><td>@Input in, @Output out — nothing else</td></tr>
+      <tr><td><strong>Reusable?</strong></td><td>No — tied to this app's state shape</td><td>Yes — works in any app that passes the right @Input</td></tr>
+      <tr><td><strong>Testing</strong></td><td>Needs store/services mocked</td><td>Pass @Input → assert template output. That's it.</td></tr>
+      <tr><td><strong>ChangeDetection</strong></td><td>Default usually fine</td><td>Always OnPush — only re-renders when new reference passed</td></tr>
+      <tr><td><strong>Who orchestrates?</strong></td><td>Smart orchestrates — calls services, decides what data to show</td><td>Dumb renders — displays data, emits user events up</td></tr>
+    </table>
+
+    <pre><code>// Smart — orchestrates, does NOT do rendering logic
+@Component({
+  selector: 'app-users-page',
+  template: `
+    &lt;app-user-list
+      [users]="(users$ | async) ?? []"
+      [loading]="(loading$ | async) ?? false"
+      (deleteUser)="onDelete($event)"
+    /&gt;`
+})
+export class UsersPageComponent {
+  users$   = this.store.select(selectUsers);
+  loading$ = this.store.select(selectLoading);
+  constructor(private store: Store) { this.store.dispatch(loadUsers()); }
+  onDelete(id: string) { this.store.dispatch(deleteUser({ id })); }
+}
+
+// Dumb — renders, knows NOTHING about NgRx, services, or app state
+@Component({
+  selector: 'app-user-list',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    &lt;p *ngIf="loading"&gt;Loading...&lt;/p&gt;
+    &lt;div *ngFor="let u of users" class="user-row"&gt;
+      {{ u.name }}
+      &lt;button (click)="deleteUser.emit(u.id)"&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;`
+})
+export class UserListComponent {
+  @Input() users:   User[]   = [];
+  @Input() loading: boolean  = false;
+  @Output() deleteUser = new EventEmitter&lt;string&gt;();
+  // No constructor injections. No services. Just @Input and @Output.
+}</code></pre>
+
+    <h3>Smart/Dumb Action Checklist</h3>
+    <ul class="checklist">
+      <li>Dumb components have NO constructor injections (except maybe TranslateService or similar utilities)</li>
+      <li>Dumb components communicate exclusively via @Input and @Output</li>
+      <li>Dumb components always use <code>ChangeDetectionStrategy.OnPush</code></li>
+      <li>When a dumb component needs data, add it as a new @Input — never inject a service</li>
+      <li>Smart components are 1-per-route, dumb components are reusable across routes</li>
+      <li>Smart components are thin: fetch state, pass to dumb, handle output events. No rendering logic.</li>
+      <li>Run Dumb component tests without TestBed: just create the class, set inputs, assert</li>
+    </ul>
+
+    <h3 id="facade">Facade Pattern</h3>
+    <p>A service that sits between components and the store/complex services. Components never touch NgRx directly — they talk to the Facade. The Facade talks to the store.</p>
+    <pre><code>// Without Facade — component coupled to NgRx internals
+@Component(...)
+class DashboardComponent {
+  users$ = this.store.select(selectActiveUsers);          // knows selector
+  isLoading$ = this.store.select(selectUsersLoading);     // knows selector
+  loadUsers() { this.store.dispatch(loadUsers()); }       // knows action creator
+  deleteUser(id: string) { this.store.dispatch(deleteUser({ id })); } // knows action
+  // 50 such components across the app = 50 files to change if you restructure NgRx
+}
+
+// ─────────────────────────────────────────────────────
+
+// Facade — a simple service API over the store
+@Injectable({ providedIn: 'root' })
+export class UserFacade {
+  users$     = this.store.select(selectActiveUsers);
+  isLoading$ = this.store.select(selectUsersLoading);
+  constructor(private store: Store) {}
+  load()              { this.store.dispatch(loadUsers()); }
+  delete(id: string)  { this.store.dispatch(deleteUser({ id })); }
+}
+
+// Component — knows nothing about NgRx
+@Component(...)
+class DashboardComponent {
+  users$     = this.facade.users$;
+  isLoading$ = this.facade.isLoading$;
+  constructor(public facade: UserFacade) { this.facade.load(); }
+}
+// Switching NgRx → Signals? Only UserFacade changes. Not 50 components.</code></pre>
+    <div class="box teal"><strong>Rule</strong> One Facade per feature domain (UserFacade, OrderFacade, AuthFacade). Never one god-Facade for everything.</div>
+  </section>
+
+  <!-- STATE -->
+  <section id="state">
+    <h2>State Architecture</h2>
+
+    <h3 id="local-global">Local vs Global — The Most Overengineered Decision</h3>
+    <table>
+      <tr><th>State Type</th><th>Where it lives</th><th>Examples</th></tr>
+      <tr><td><strong>UI / Ephemeral</strong></td><td>Component property</td><td>Modal open, dropdown expanded, tab active, loading spinner</td></tr>
+      <tr><td><strong>Form State</strong></td><td>ReactiveFormsModule</td><td>Field values, validation, dirty/touched</td></tr>
+      <tr><td><strong>Shared Business State</strong></td><td>NgRx / SignalStore / Service</td><td>Logged-in user, cart, notifications, fetched lists</td></tr>
+      <tr><td><strong>URL State</strong></td><td>Angular Router</td><td>Active item ID, filters, pagination → bookmark-friendly</td></tr>
+    </table>
+    <div class="box red"><strong>Most Common Mistake</strong> Putting modal open/closed state in NgRx. Writing 40 lines of actions + reducer + effects for a boolean is pure waste. Keep UI state in the component.</div>
+
+    <h3 id="state-compare">NgRx vs Services vs Signals</h3>
+    <table>
+      <tr><th></th><th>BehaviorSubject Service</th><th>NgRx (Redux)</th><th>Angular Signals</th></tr>
+      <tr><td><strong>Best for</strong></td><td>Simple shared state, 1–4 devs</td><td>Complex async, large team, audit trail</td><td>Reactive state, any team size, Angular 17+</td></tr>
+      <tr><td><strong>Boilerplate</strong></td><td>Low</td><td>High (action/reducer/effect/selector)</td><td>Very low</td></tr>
+      <tr><td><strong>DevTools</strong></td><td>None</td><td>Redux DevTools, time-travel</td><td>Angular DevTools signal graph</td></tr>
+      <tr><td><strong>Avoid when</strong></td><td>Complex async flows, 10+ features</td><td>Simple app, fast prototype</td><td>Need full time-travel audit</td></tr>
+    </table>
+  </section>
+
+  <!-- REPOSITORY -->
+  <section id="repo">
+    <h2>Repository Pattern</h2>
+    <p>Abstract data access behind an interface. The caller doesn't know if data comes from HTTP, local storage, IndexedDB, or a mock.</p>
+    <pre><code>// 1. Interface = the contract
+interface UserRepository {
+  getAll(): Observable&lt;User[]&gt;;
+  getById(id: string): Observable&lt;User&gt;;
+  save(user: User): Observable&lt;User&gt;;
+}
+
+// 2. Real implementation — HTTP
+@Injectable()
+class HttpUserRepository implements UserRepository {
+  constructor(private http: HttpClient) {}
+  getAll()             { return this.http.get&lt;User[]&gt;('/api/users'); }
+  getById(id: string)  { return this.http.get&lt;User&gt;(`/api/users/${id}`); }
+  save(user: User)     { return this.http.put&lt;User&gt;(`/api/users/${user.id}`, user); }
+}
+
+// 3. Test mock — no HTTP
+@Injectable()
+class MockUserRepository implements UserRepository {
+  private data: User[] = [{ id: '1', name: 'Alice', active: true }];
+  getAll()             { return of(this.data); }
+  getById(id: string)  { return of(this.data.find(u => u.id === id)!); }
+  save(user: User)     { return of(user); }
+}
+
+// 4. Swap via providers
+// app.config.ts → { provide: UserRepository, useClass: HttpUserRepository }
+// test file     → { provide: UserRepository, useClass: MockUserRepository }
+
+// 5. Service depends on abstraction only — never HttpUserRepository directly
+@Injectable({ providedIn: 'root' })
+class UserService {
+  constructor(private repo: UserRepository) {}  // not HttpUserRepository
+  getActiveUsers() {
+    return this.repo.getAll().pipe(map(u => u.filter(x => x.active)));
+  }
+}</code></pre>
+  </section>
+
+  <!-- MORE PATTERNS -->
+  <section id="more-patterns">
+    <h2>More Widely Used Patterns</h2>
+
+    <h3 id="singleton">Singleton Pattern</h3>
+    <p>One instance shared across the whole app. In Angular, <code>providedIn: 'root'</code> creates a singleton automatically.</p>
+    <pre><code>// ✅ Angular singleton — one instance for the entire app
+@Injectable({ providedIn: 'root' })  // ← this IS the singleton pattern
+export class AuthService {
+  private currentUser = signal&lt;User | null&gt;(null);
+  // Every component that injects AuthService gets the SAME instance
+}
+
+// ❌ Component-level providers = NOT singleton — new instance per component
+@Component({
+  providers: [UserService]  // ← new instance per component, state NOT shared
+})
+
+// When would you want non-singleton?
+// Form services that hold local form state — each form gets its own instance</code></pre>
+
+    <h3 id="observer">Observer Pattern (RxJS is this Pattern)</h3>
+    <p>Subject holds state. Observers subscribe to be notified of changes. This is exactly what RxJS implements — and Angular EventEmitter, BehaviorSubject, Subject are all Observer pattern.</p>
+    <pre><code>// BehaviorSubject = Observable (notifies) + Subject (you can push to it)
+@Injectable({ providedIn: 'root' })
+class NotificationService {
+  // Subject = the "broadcaster"
+  private notifications$ = new BehaviorSubject&lt;Notification[]&gt;([]);
+
+  // Observable = what consumers subscribe to (Observer pattern)
+  readonly notifications = this.notifications$.asObservable();
+
+  add(n: Notification) {
+    this.notifications$.next([...this.notifications$.getValue(), n]);
+    // All subscribers (components) are notified automatically
+  }
+}
+
+// Component = Observer — subscribes to be notified
+@Component({
+  template: `&lt;div *ngFor="let n of notifications$ | async"&gt;{{ n.message }}&lt;/div&gt;`
+})
+class NotificationComponent {
+  notifications$ = this.notifService.notifications;
+  constructor(private notifService: NotificationService) {}
+  // Component is an "observer" — gets updates automatically
+}</code></pre>
+    <div class="box blue"><strong>Angular Connection</strong> @Output + EventEmitter is Observer. Store selectors (NgRx) are Observer. Signals with effect() are Observer. The pattern is everywhere — RxJS is just its most explicit form.</div>
+
+    <h3 id="decorator-p">Decorator Pattern</h3>
+    <p>Add behavior to an object without changing its class. TypeScript decorators (<code>@Component</code>, <code>@Injectable</code>, <code>@Input</code>) ARE the decorator pattern applied by the framework.</p>
+    <pre><code>// Angular decorators add metadata and behavior without changing the class itself
+@Component({                    // ← Decorator: adds template, selector, styles metadata
+  selector: 'app-user',
+  template: `{{ user.name }}`
+})
+@Injectable({ providedIn: 'root' })  // ← Decorator: makes class injectable
+class UserComponent {
+  @Input() user!: User;         // ← Decorator: marks property as input binding
+  @HostListener('click')        // ← Decorator: adds DOM event listener behavior
+  onClick() { ... }
+}
+
+// DIY example of the decorator pattern:
+function Log(target: any, key: string, descriptor: PropertyDescriptor) {
+  const original = descriptor.value;
+  descriptor.value = function(...args: any[]) {
+    console.log(`Calling ${key} with`, args);
+    return original.apply(this, args);
+  };
+  return descriptor;
+}
+
+class UserService {
+  @Log   // ← decorating the method — adds logging without changing the method
+  getUser(id: string) { ... }
+}</code></pre>
+
+    <h3 id="builder-p">Builder Pattern</h3>
+    <p>Construct complex objects step-by-step with a fluent API. Angular's <code>FormBuilder</code>, <code>HttpParams</code>, and <code>RouterTestingModule</code> all use this.</p>
+    <pre><code>// FormBuilder is Builder pattern
+const form = this.fb.group({
+  name:  ['', [Validators.required, Validators.minLength(2)]],
+  email: ['', [Validators.required, Validators.email]],
+  age:   [null, Validators.min(18)]
+});
+
+// HttpParams builder — immutable fluent API
+const params = new HttpParams()
+  .set('page', '1')
+  .set('limit', '20')
+  .set('sort', 'name')
+  .set('filter', 'active');
+// Each .set() returns a NEW HttpParams — immutable builder
+
+// DIY Builder — building complex query objects
+class UserQueryBuilder {
+  private filters: Partial&lt;UserFilter&gt; = {};
+  withStatus(s: string)   { this.filters.status = s; return this; }
+  withRole(r: string)     { this.filters.role = r; return this; }
+  withDateRange(d: DateRange) { this.filters.date = d; return this; }
+  build(): UserFilter     { return { ...this.filters }; }
+}
+
+const query = new UserQueryBuilder()
+  .withStatus('active')
+  .withRole('admin')
+  .build();</code></pre>
+
+    <h3 id="command-p">Command Pattern</h3>
+    <p>Encapsulate a request as an object. NgRx actions ARE the Command pattern — each action is an object with a type and optional payload, dispatched to be handled.</p>
+    <pre><code>// NgRx actions ARE commands — each is an object with type + payload
+const loadUsers = createAction('[Users] Load Users');
+const loadUsersSuccess = createAction(
+  '[Users] Load Users Success',
+  props&lt;{ users: User[] }&gt;()
+);
+const deleteUser = createAction(
+  '[Users] Delete User',
+  props&lt;{ id: string }&gt;()
+);
+
+// Dispatch = send the command — the store processes it
+this.store.dispatch(loadUsers());
+this.store.dispatch(deleteUser({ id: '42' }));
+
+// Benefits of Command pattern:
+// 1. Undo/redo — store the commands, replay/reverse them (time-travel)
+// 2. Logging — every command is an object, easy to log
+// 3. Decoupled — dispatcher doesn't know who handles it
+// 4. Testable — assert which commands were dispatched</code></pre>
+  </section>
+
+  <!-- MONOREPO vs POLYREPO -->
+  <section id="monorepo">
+    <h2>Monorepo vs Polyrepo</h2>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Monorepo (one repo, many apps)</h4>
+        <ul>
+          <li>All apps + libs in one Git repo</li>
+          <li>Shared code in <code>libs/</code> — no npm publish</li>
+          <li>One set of tools, one CI pipeline</li>
+          <li>Change in shared lib = see impact on all apps immediately</li>
+          <li>Tooling: <strong>Nx</strong>, Turborepo</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Polyrepo (one repo per app/lib)</h4>
+        <ul>
+          <li>Each app is its own Git repo</li>
+          <li>Shared code published to npm (private registry)</li>
+          <li>Teams fully independent, own release cycles</li>
+          <li>Change in shared lib = version bump + update all dependents</li>
+          <li>Tooling: standard npm/yarn workspaces</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Nx Monorepo — What It Looks Like</h3>
+    <pre><code>// Nx workspace structure
+my-org/
+├── apps/
+│   ├── admin-portal/          ← main Angular app
+│   ├── admin-portal/        ← another Angular app
+│   └── mobile-app/          ← React Native app (same repo!)
+├── libs/
+│   ├── shared/
+│   │   ├── ui/              ← shared button, modal, table components
+│   │   ├── data-access/     ← shared API services, models
+│   │   └── util/            ← shared utilities, helpers
+│   ├── feature-users/       ← user feature library (shared across apps)
+│   └── feature-auth/        ← auth library (shared across apps)
+└── nx.json, tsconfig.base.json
+
+// Import from library — works like path alias
+import { ButtonComponent } from '@my-org/shared/ui';
+import { UserService }     from '@my-org/feature-users';
+
+// Nx enforces rules — lib A can't import from app
+// "tags" and "rules" in nx.json prevent unwanted dependencies</code></pre>
+
+    <table>
+      <tr><th></th><th>Monorepo (Nx)</th><th>Polyrepo</th></tr>
+      <tr><td><strong>Choose when</strong></td><td>Multiple apps share code, need atomic commits across libs</td><td>Teams fully independent, different stacks, different release cycles</td></tr>
+      <tr><td><strong>Refactoring</strong></td><td>Rename across all apps in one PR</td><td>Requires multiple PRs + version bumps + coordination</td></tr>
+      <tr><td><strong>CI</strong></td><td>Nx affected — only builds/tests what changed</td><td>Each repo has its own CI — full rebuild per repo</td></tr>
+      <tr><td><strong>Overhead</strong></td><td>Nx learning curve; large repo history</td><td>Managing private npm versions; publish friction</td></tr>
+      <tr><td><strong>Common in</strong></td><td>Google, Meta, large enterprise</td><td>Microservices, small independent teams</td></tr>
+    </table>
+  </section>
+
+  <!-- FOLDER STRUCTURE -->
+  <section id="structure">
+    <h2>Feature-Based Folder Structure</h2>
+    <p>Rule: delete a feature folder → all traces of that feature disappear. If you still need to clean up global <code>services/</code> or <code>components/</code> folders, your structure is type-based — it doesn't scale.</p>
+    <pre><code>src/app/
+├── core/                    ← singletons: auth, logger, guards, interceptors
+│   ├── services/auth.service.ts
+│   ├── guards/auth.guard.ts
+│   ├── interceptors/auth.interceptor.ts
+│   └── index.ts             ← barrel
+│
+├── shared/                  ← reusable, stateless UI components
+│   ├── components/button/, modal/, table/
+│   ├── pipes/date-format.pipe.ts
+│   └── index.ts
+│
+└── features/
+    └── user/                ← self-contained: delete this = user feature gone
+        ├── components/
+        │   ├── user-list/   ← dumb component
+        │   └── user-page/   ← smart component
+        ├── store/           ← actions, reducer, effects, selectors
+        ├── services/user-api.service.ts
+        ├── models/user.model.ts
+        ├── user.routes.ts
+        └── index.ts</code></pre>
+    <table>
+      <tr><th></th><th>core/</th><th>shared/</th></tr>
+      <tr><td>Contains</td><td>Singletons: auth, HTTP interceptors, guards</td><td>Reusable UI: button, modal, datepicker</td></tr>
+      <tr><td>Knows about app state?</td><td>Yes (AuthService knows current user)</td><td>No — purely presentational</td></tr>
+      <tr><td>Imported by</td><td>app.config.ts only (registered once)</td><td>Any feature that uses the component</td></tr>
+      <tr><td>Can it import from features?</td><td>❌ Never</td><td>❌ Never</td></tr>
+    </table>
+  </section>
+
+  <!-- QUICK REFERENCE -->
+  <section id="qr">
+    <h2>Quick Reference</h2>
+    <div class="qr-grid">
+      <div class="qr-card">
+        <h4>Pure Function Rules</h4>
+        <ul>
+          <li>Same inputs → same output</li>
+          <li>No side effects</li>
+          <li>NgRx reducers MUST be pure</li>
+          <li>computed() must be pure</li>
+          <li>Pure = trivially testable</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>DI vs DIP</h4>
+        <ul>
+          <li>DIP = design principle (depend on abstraction)</li>
+          <li>DI = Angular mechanism (injector)</li>
+          <li>Token = abstract class = lookup key</li>
+          <li>providers: [{provide: X, useClass: Y}]</li>
+          <li>Change behavior → change provider, not constructor</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>Smart / Dumb</h4>
+        <ul>
+          <li>Dumb ≠ template/HTML file — it's a TS class</li>
+          <li>Dumb: @Input/@Output ONLY</li>
+          <li>Dumb: always OnPush</li>
+          <li>Smart: 1 per route</li>
+          <li>Smart: no rendering logic</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>Patterns Quick Map</h4>
+        <ul>
+          <li>Singleton → providedIn: 'root'</li>
+          <li>Observer → RxJS, EventEmitter</li>
+          <li>Decorator → @Component, @Input</li>
+          <li>Builder → FormBuilder, HttpParams</li>
+          <li>Command → NgRx actions</li>
+          <li>Strategy → ValidatorFn, ExportStrategy</li>
+          <li>Repository → abstract data access</li>
+          <li>Facade → service over NgRx store</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>SOLID Violations</h4>
+        <ul>
+          <li>S: class does "X and Y and Z"</li>
+          <li>O: adding feature = editing class</li>
+          <li>L: mock throws where real returns value</li>
+          <li>I: class has methods it never uses</li>
+          <li>D: constructor does new SomeService()</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>Folder Dependencies</h4>
+        <ul>
+          <li>feature → core ✅</li>
+          <li>feature → shared ✅</li>
+          <li>core → feature ❌</li>
+          <li>shared → feature ❌</li>
+          <li>feature → feature → use Facade ⚠️</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECALL -->
+  <section id="recall">
+    <h2>Active Recall</h2>
+    <p style="color:var(--muted);font-size:13px;">Click to reveal answers.</p>
+    <div class="recall-grid">
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">DI vs DIP — one sentence each</div>
+        <div class="rc-a">DIP is a design principle: depend on abstractions, not concretions. DI is Angular's mechanism: the injector creates and provides instances for you. DIP says what to design; DI does the wiring at runtime.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">You use <code>UserRepository</code> in a constructor — how does Angular know which concrete class to give you?</div>
+        <div class="rc-a">The abstract class <code>UserRepository</code> is the injection token (the lookup key). Angular's injector has a provider map. You register: <code>{ provide: UserRepository, useClass: HttpUserRepository }</code>. Angular looks up UserRepository → finds HttpUserRepository → injects it.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">Why not just use <code>new HttpUserService()</code> inside the component?</div>
+        <div class="rc-a">1. Can't swap in tests — tightly coupled. 2. You manage lifecycle manually. 3. Its own dependencies (HttpClient etc.) must also be newed — chains grow. 4. Singleton impossible — each component gets its own instance. DI solves all four.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">A junior says "I'll make the modal open/closed state an NgRx action". What do you say?</div>
+        <div class="rc-a">That's UI state — it belongs in a component property (or signal). NgRx is for shared business state that multiple components need, async operations, and audit-worthy changes. A boolean in NgRx = 40 lines of boilerplate for zero benefit.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">Why must NgRx reducers be pure functions?</div>
+        <div class="rc-a">Redux DevTools replays actions to reconstruct state history. If a reducer has side effects (random values, HTTP calls, mutating existing state), replaying produces different results — time-travel debugging breaks. Pure = deterministic = replayable.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">"Dumb component" — does it have a TypeScript file or is it just the HTML template?</div>
+        <div class="rc-a">It has all three files: .ts, .html, .css — same as any Angular component. "Dumb" means the TypeScript class has no service injections, no store access — only @Input and @Output. The "dumb" refers to what the class knows, not its file type.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">Which Angular pattern is the Observer design pattern?</div>
+        <div class="rc-a">RxJS Observable/Subject/BehaviorSubject. Subscribers are observers; the Subject is the subject. Also: @Output + EventEmitter, NgRx store selectors, Angular Signals with effect(). The Observer pattern is the foundation of all reactive Angular.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">Monorepo: when Nx, when Polyrepo?</div>
+        <div class="rc-a">Nx monorepo when: multiple apps share code libraries, atomic commits across apps matter, single team owns all apps. Polyrepo when: fully independent teams, different tech stacks, different release cadences, or microservice ownership boundaries matter more than shared code.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleTheme(){
+  var d=document.documentElement;
+  var t=d.getAttribute('data-theme')==='dark'?'light':'dark';
+  d.setAttribute('data-theme',t);
+  try{localStorage.setItem('ts18-theme',t);}catch(e){}
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      document.querySelectorAll('.nav-s').forEach(function(l){
+        l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id);
+      });
+    }
+  });
+},{threshold:.2});
+document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+</script>
+</body>
+</html>

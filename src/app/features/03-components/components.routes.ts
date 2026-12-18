@@ -1,5 +1,12 @@
 import { Routes } from '@angular/router';
 
+//- pages 15–16 are reference docs shown through the shared DocFrame (see shared/components/doc-frame)
+const doc = (path: string, title: string) => ({
+  path,
+  loadComponent: () => import('../../shared/components/doc-frame/doc-frame').then((m) => m.DocFrame),
+  data: { src: `reference/components/${path}.html`, base: '/components', crumb: '03 · Components', title },
+});
+
 /**
  * Child routes for the Components module.
  * '' = the landing page (card index); each concept is its own lazy page.
@@ -21,4 +28,6 @@ export const COMPONENTS_ROUTES: Routes = [
   { path: 'programmatic-rendering', loadComponent: () => import('./12-programmatic-rendering/programmatic-rendering').then((m) => m.ProgrammaticRendering) },
   { path: 'advanced-config', loadComponent: () => import('./13-advanced-config/advanced-config').then((m) => m.AdvancedConfig) },
   { path: 'angular-elements', loadComponent: () => import('./14-angular-elements/angular-elements').then((m) => m.AngularElements) },
+  doc('abstract-class-pattern', 'Abstract class pattern'),
+  doc('implements-vs-extends', 'Implements vs extends'),
 ];

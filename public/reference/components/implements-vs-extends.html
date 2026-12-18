@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implements vs Extends: Practical Guide</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-code: #f8f8f8;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --accent-primary: #7c3aed;
+            --success: #10a937;
+            --warning: #d97706;
+            --error: #dc2626;
+            --info: #0284c7;
+            --code-bg: #f8f8f8;
+            --code-text: #1a1a1a;
+            --highlight-bg: #ede9fe;
+            --highlight-text: #5b21b6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg-primary: #1a1a1a;
+                --bg-secondary: #2d2d2d;
+                --bg-code: #252525;
+                --text-primary: #e8e8e8;
+                --text-secondary: #b0b0b0;
+                --border-color: #404040;
+                --accent-primary: #a78bfa;
+                --success: #34d399;
+                --warning: #fbbf24;
+                --error: #f87171;
+                --info: #38bdf8;
+                --code-bg: #252525;
+                --code-text: #e8e8e8;
+                --highlight-bg: #4c1d95;
+                --highlight-text: #ddd6fe;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-code: #252525;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --accent-primary: #a78bfa;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --error: #f87171;
+            --info: #38bdf8;
+            --code-bg: #252525;
+            --code-text: #e8e8e8;
+            --highlight-bg: #4c1d95;
+            --highlight-text: #ddd6fe;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Geist', -apple-system, sans-serif;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        h1 { font-size: 1.9em; font-weight: 700; margin-bottom: 5px; }
+        .subtitle { color: var(--text-secondary); font-size: 0.95em; }
+
+        h2 {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 12px;
+        }
+
+        h3 { font-size: 1.15em; font-weight: 600; margin-top: 22px; margin-bottom: 10px; color: var(--accent-primary); }
+        h4 { font-size: 1em; font-weight: 600; margin-top: 15px; margin-bottom: 8px; }
+
+        p { margin-bottom: 10px; }
+        ul, ol { margin-left: 20px; margin-bottom: 10px; }
+        li { margin-bottom: 5px; }
+
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            color: var(--accent-primary);
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: var(--code-text);
+            background: transparent;
+            padding: 0;
+            display: block;
+            white-space: pre;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.92em;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background: var(--bg-primary); }
+
+        .concept {
+            margin: 12px 0;
+            padding: 12px 15px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .bad, .good, .without, .with-impl, .with-ext {
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .bad { background: var(--bg-primary); border: 1px solid var(--error); }
+        .bad::before { content: "❌ WITHOUT ABSTRACT"; display: block; color: var(--error); font-weight: 600; font-size: 0.75em; margin-bottom: 6px; }
+
+        .good { background: var(--bg-primary); border: 1px solid var(--success); }
+
+        .without { background: var(--bg-primary); border: 1px dashed var(--text-secondary); }
+        .without::before { content: "NO ABSTRACT"; display: block; color: var(--text-secondary); font-weight: 600; font-size: 0.75em; margin-bottom: 6px; }
+
+        .with-impl { background: var(--bg-primary); border: 1px solid var(--info); }
+        .with-impl::before { content: "WITH IMPLEMENTS"; display: block; color: var(--info); font-weight: 600; font-size: 0.75em; margin-bottom: 6px; }
+
+        .with-ext { background: var(--bg-primary); border: 1px solid var(--success); }
+        .with-ext::before { content: "WITH EXTENDS"; display: block; color: var(--success); font-weight: 600; font-size: 0.75em; margin-bottom: 6px; }
+
+        .summary {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid var(--accent-primary);
+        }
+
+        .summary h3 {
+            color: var(--highlight-text);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .mindmap {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 10px 14px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .mindmap strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        .analogy {
+            background: var(--bg-secondary);
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 4px solid var(--warning);
+        }
+
+        .analogy strong { color: var(--warning); }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>Implements vs Extends</h1>
+    <p class="subtitle">Practical guide using real Angular services. From basics to when-to-use-what.</p>
+</header>
+
+<!-- ==================== BASIC FOUNDATIONAL CONCEPTS (TOP - visually indicated) ==================== -->
+<div style="background: linear-gradient(135deg, var(--highlight-bg) 0%, var(--bg-secondary) 100%); border: 3px solid var(--accent-primary); border-radius: 10px; padding: 20px; margin-bottom: 25px;">
+    <h2 style="margin-top: 0; border-left: none; padding-left: 0; color: var(--accent-primary); font-size: 1.5em;">📘 START HERE: Basic Foundational Concepts</h2>
+    <p style="font-size: 0.95em; color: var(--text-secondary); margin-bottom: 15px;">Before diving into the main content, understand these fundamentals with real Angular examples.</p>
+
+    <!-- Interface -->
+    <h3 style="color: var(--accent-primary);">🔹 Interface (Rules Only)</h3>
+    <p><strong>What:</strong> A blueprint that defines rules (methods/properties) but NO actual code.</p>
+    <p><strong>Purpose:</strong> Enforce structure — "you MUST have these".</p>
+    <p><strong>Key point:</strong> Cannot contain implementation logic. Disappears at runtime (TypeScript compile-time only).</p>
+
+    <div class="code-block"><code>interface StorageService {
+  save(key: string, value: any): void;    // method rule
+  load(key: string): any;                 // method rule
+  readonly type: string;                  // property rule
+}
+
+class BrowserStorageService implements StorageService {
+  readonly type = 'browser';
+  save(key: string, value: any) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+  load(key: string) {
+    return JSON.parse(localStorage.getItem(key) || '{}');
+  }
+}</code></div>
+
+    <!-- Abstract Class -->
+    <h3 style="color: var(--accent-primary);">🔹 Abstract Class (Rules + Shared Code)</h3>
+    <p><strong>What:</strong> A hybrid between interface and class.</p>
+    <p><strong>Purpose:</strong> Define rules (abstract methods) + provide shared logic (concrete methods/properties).</p>
+    <p><strong>Key point:</strong> Cannot be instantiated directly. Exists at runtime (works as DI token in Angular).</p>
+
+    <div class="code-block"><code>abstract class StorageService {
+  abstract save(key: string, value: any): void;   // rule (must implement)
+  abstract load(key: string): any;                // rule (must implement)
+
+  // Shared method - all children get this free
+  protected serialize(value: any): string {
+    return JSON.stringify(value);
+  }
+
+  protected deserialize(value: string | null): any {
+    return value ? JSON.parse(value) : {};
+  }
+
+  // Shared property
+  readonly type: string = 'generic';
+}</code></div>
+
+    <!-- Extend -->
+    <h3 style="color: var(--accent-primary);">🔹 Extend (Specialized Version)</h3>
+    <p><strong>What:</strong> A class saying "I am a specialized version of that class."</p>
+    <p><strong>Purpose:</strong> Inherit rules + reuse shared logic.</p>
+    <p><strong>Key point:</strong> Can override existing behavior or add new methods.</p>
+
+    <div class="code-block"><code>class BrowserStorageService extends StorageService {
+  save(key: string, value: any) {
+    localStorage.setItem(key, this.serialize(value)); // ← reuse parent helper
+  }
+  load(key: string) {
+    return this.deserialize(localStorage.getItem(key)); // ← reuse parent helper
+  }
+}
+// Gets both contract enforcement AND shared helpers ✅</code></div>
+
+    <!-- 3-way comparison -->
+    <h3 style="color: var(--accent-primary);">🔹 Methods & Properties: Interface vs Abstract</h3>
+
+    <table>
+        <tr>
+            <th></th>
+            <th>Interface</th>
+            <th>Abstract Class</th>
+        </tr>
+        <tr>
+            <td><strong>Method with body</strong></td>
+            <td>❌ No — rule only</td>
+            <td>✅ Yes — shared code</td>
+        </tr>
+        <tr>
+            <td><strong>Abstract method (no body)</strong></td>
+            <td>✅ Yes — every method is like this</td>
+            <td>✅ Yes — mark with <code>abstract</code></td>
+        </tr>
+        <tr>
+            <td><strong>Property with value</strong></td>
+            <td>❌ Declaration only</td>
+            <td>✅ Yes — <code>type = 'browser'</code></td>
+        </tr>
+        <tr>
+            <td><strong>Constructor</strong></td>
+            <td>❌ No</td>
+            <td>✅ Yes</td>
+        </tr>
+        <tr>
+            <td><strong>Exists at runtime</strong></td>
+            <td>❌ No (erased)</td>
+            <td>✅ Yes</td>
+        </tr>
+        <tr>
+            <td><strong>Angular DI token</strong></td>
+            <td>❌ Need InjectionToken wrapper</td>
+            <td>✅ Use directly</td>
+        </tr>
+        <tr>
+            <td><strong>Used via</strong></td>
+            <td><code>implements</code></td>
+            <td><code>extends</code> (or <code>implements</code>)</td>
+        </tr>
+    </table>
+
+    <!-- override -->
+    <h3 style="color: var(--accent-primary);">🔹 Override vs Just Calling</h3>
+
+    <p><strong>Just calling (reuse parent method as-is):</strong></p>
+    <div class="code-block"><code>class BrowserStorage extends StorageService {
+  save(key: string, value: any) {
+    // Just call parent's helper - use it as-is
+    const serialized = this.serialize(value);
+    localStorage.setItem(key, serialized);
+  }
+}</code></div>
+
+    <p><strong>Override (replace parent's method with your own version):</strong></p>
+    <div class="code-block"><code>abstract class StorageService {
+  protected serialize(value: any): string {
+    return JSON.stringify(value); // default
+  }
+}
+
+class EncryptedStorage extends StorageService {
+  // Override the serialize method with a custom one
+  protected override serialize(value: any): string {
+    const json = JSON.stringify(value);
+    return encrypt(json); // ← custom behavior
+  }
+}</code></div>
+
+    <p><strong>Override + call super (customize but also use parent's):</strong></p>
+    <div class="code-block"><code>class LoggingStorage extends StorageService {
+  protected override serialize(value: any): string {
+    console.log('Serializing:', value);
+    return super.serialize(value); // ← call parent's version too
+  }
+}</code></div>
+
+    <!-- Can we use implement on abstract class? -->
+    <h3 style="color: var(--accent-primary);">🔹 Can We Use <code>implements</code> on Abstract Class?</h3>
+
+    <p><strong>Yes! ✅</strong> Abstract classes can also be used with <code>implements</code>.</p>
+
+    <div class="code-block"><code>abstract class StorageService {
+  abstract save(key: string, value: any): void;
+  abstract load(key: string): any;
+  protected serialize(v: any) { return JSON.stringify(v); } // shared code
+}
+
+// Use implements — you must write ALL methods, ignore shared code
+class BrowserStorage implements StorageService {
+  // ⚠️ Cannot use this.serialize() — implements doesn't inherit code
+  save(key: string, value: any) {
+    localStorage.setItem(key, JSON.stringify(value)); // write yourself
+  }
+  load(key: string) {
+    return JSON.parse(localStorage.getItem(key) || '{}');
+  }
+  // Must also declare 'serialize' if we want to have it
+}
+
+// Use extends — get shared code for free
+class BrowserStorage2 extends StorageService {
+  save(key: string, value: any) {
+    localStorage.setItem(key, this.serialize(value)); // ✅ reuse parent
+  }
+  load(key: string) {
+    return JSON.parse(localStorage.getItem(key) || '{}');
+  }
+}</code></div>
+
+    <div class="mindmap">
+        <strong>🧠 Key Rule:</strong>
+        <ul>
+            <li>Abstract + <code>implements</code> = treat abstract like an interface (rules only, no inherited code)</li>
+            <li>Abstract + <code>extends</code> = get both rules AND shared code</li>
+            <li>⚠️ You RARELY want <code>implements</code> on abstract — that defeats the purpose (why not just use an interface?)</li>
+        </ul>
+    </div>
+
+    <!-- SSR + Browser storage complete -->
+    <h3 style="color: var(--accent-primary);">🔹 Complete Real Example: SSR + BrowserStorage</h3>
+
+    <p><strong>Scenario:</strong> Angular SSR app. Server has no <code>localStorage</code>. Need same StorageService that works in both.</p>
+
+    <div class="code-block"><code>// STEP 1: Abstract with shared helpers
+export abstract class StorageService {
+  protected prefix = 'myapp_';
+
+  // Shared code — both browser + server can use
+  protected buildKey(key: string): string {
+    return this.prefix + key;
+  }
+
+  protected serialize(value: any): string {
+    return JSON.stringify(value);
+  }
+
+  protected deserialize&lt;T&gt;(raw: string | null): T | null {
+    return raw ? JSON.parse(raw) : null;
+  }
+
+  // Contract — must implement
+  abstract save(key: string, value: any): void;
+  abstract load&lt;T&gt;(key: string): T | null;
+}
+
+// STEP 2: Browser version — reuses shared code
+@Injectable()
+export class BrowserStorage extends StorageService {
+  save(key: string, value: any): void {
+    localStorage.setItem(this.buildKey(key), this.serialize(value));
+  }
+  load&lt;T&gt;(key: string): T | null {
+    return this.deserialize&lt;T&gt;(localStorage.getItem(this.buildKey(key)));
+  }
+}
+
+// STEP 3: Server version — reuses shared code (though most methods no-op)
+@Injectable()
+export class ServerStorage extends StorageService {
+  save(): void {
+    // Server has no storage — no-op
+  }
+  load&lt;T&gt;(): T | null {
+    return null;
+  }
+}
+
+// STEP 4: Register per platform
+// app.config.ts (browser):
+providers: [{ provide: StorageService, useClass: BrowserStorage }]
+
+// app.config.server.ts (server):
+providers: [{ provide: StorageService, useClass: ServerStorage }]
+
+// STEP 5: Component uses abstract - doesn't know platform
+export class ThemeComponent {
+  private storage = inject(StorageService);
+
+  saveTheme(theme: string) {
+    this.storage.save('theme', theme); // Works on both platforms
+  }
+
+  loadTheme(): string | null {
+    return this.storage.load&lt;string&gt;('theme');
+  }
+}</code></div>
+
+    <div class="mindmap">
+        <strong>🧠 Why This Works Beautifully:</strong>
+        <ul>
+            <li><strong>Component</strong> doesn't care about platform</li>
+            <li><strong>Shared code</strong> (prefix, serialize) written ONCE in parent</li>
+            <li><strong>Platform-specific</strong> code (localStorage vs no-op) written where needed</li>
+            <li><strong>Angular DI</strong> picks the right one at runtime</li>
+        </ul>
+    </div>
+
+    <p style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--accent-primary); text-align: center; font-style: italic; color: var(--text-secondary);">
+        ⬇️ Now that basics are clear, continue below for the deep-dive comparison ⬇️
+    </p>
+</div>
+
+<!-- ==================== BASICS ==================== -->
+<h2>1. The Basics (Very Simple)</h2>
+
+<div class="concept">
+    <h3>What is <code>implements</code>?</h3>
+    <p><strong>Promise to have these methods.</strong> You get NOTHING for free — you must write everything yourself.</p>
+    <div class="code-block"><code>abstract class StorageService {
+  abstract get(key: string): string | null;
+  abstract set(key: string, value: string): void;
+}
+
+class MyStorage implements StorageService {
+  get(key: string) { /* YOU write this */ }
+  set(key: string, value: string) { /* YOU write this */ }
+}</code></div>
+</div>
+
+<div class="concept">
+    <h3>What is <code>extends</code>?</h3>
+    <p><strong>Inherit code from parent.</strong> You get parent's methods for free. Override only what's different.</p>
+    <div class="code-block"><code>abstract class StorageService {
+  // Shared code — child gets this FREE
+  protected withPrefix(key: string) {
+    return `myapp_${key}`;
+  }
+
+  abstract get(key: string): string | null;
+  abstract set(key: string, value: string): void;
+}
+
+class MyStorage extends StorageService {
+  get(key: string) {
+    // Reuse parent's withPrefix() — no rewrite!
+    return localStorage.getItem(this.withPrefix(key));
+  }
+  set(key: string, value: string) {
+    localStorage.setItem(this.withPrefix(key), value);
+  }
+}</code></div>
+</div>
+
+<div class="analogy">
+    <strong>🎯 Analogy:</strong>
+    <ul>
+        <li><strong>implements</strong> = a <em>job description</em> — "you must do X, Y, Z" but you figure out how</li>
+        <li><strong>extends</strong> = a <em>senior engineer training you</em> — you inherit their toolkit + tweak what you need</li>
+    </ul>
+</div>
+
+<!-- ==================== STORAGE SERVICE THREE WAYS ==================== -->
+<h2>2. StorageService: 3 Approaches Compared</h2>
+
+<p>Same requirement: store user preferences on browser AND handle SSR (server has no localStorage).</p>
+
+<!-- APPROACH 1: WITHOUT ABSTRACT -->
+<h3>Approach 1: Without Abstract Class</h3>
+
+<div class="without">
+    <div class="code-block"><code>// Just a regular service — the "if/else in every component" trap
+@Injectable({ providedIn: 'root' })
+export class StorageService {
+  get(key: string): string | null {
+    if (typeof window === 'undefined') return null; // server check
+    return localStorage.getItem(`myapp_${key}`);
+  }
+
+  set(key: string, value: string): void {
+    if (typeof window === 'undefined') return; // server check
+    localStorage.setItem(`myapp_${key}`, value);
+  }
+}
+
+// Component uses it
+export class Theme {
+  private storage = inject(StorageService);
+  save() { this.storage.set('theme', 'dark'); }
+}</code></div>
+</div>
+
+<p><strong>Problems:</strong></p>
+<ul>
+    <li>❌ Runtime checks in every method (<code>typeof window === 'undefined'</code>)</li>
+    <li>❌ Can't easily swap for tests (mocking gets messy)</li>
+    <li>❌ Adding more platforms (Electron, mobile) means MORE ifs</li>
+    <li>❌ Mixed concerns: storage logic + platform detection in same class</li>
+</ul>
+
+<!-- APPROACH 2: WITH ABSTRACT + IMPLEMENTS -->
+<h3>Approach 2: Abstract + <code>implements</code></h3>
+
+<div class="with-impl">
+    <div class="code-block"><code>// Contract only — no shared code
+export abstract class StorageService {
+  abstract get(key: string): string | null;
+  abstract set(key: string, value: string): void;
+}
+
+// Browser version — writes EVERYTHING from scratch
+@Injectable()
+export class BrowserStorage implements StorageService {
+  private prefix = 'myapp_';
+
+  get(key: string): string | null {
+    return localStorage.getItem(this.prefix + key);
+  }
+
+  set(key: string, value: string): void {
+    localStorage.setItem(this.prefix + key, value);
+  }
+}
+
+// Server version — writes EVERYTHING from scratch too
+@Injectable()
+export class ServerStorage implements StorageService {
+  private prefix = 'myapp_'; // ← DUPLICATED
+
+  get(key: string): string | null {
+    return null; // server has no storage
+  }
+
+  set(key: string, value: string): void {
+    // no-op
+  }
+}
+
+// Register per platform
+// app.config.ts:        { provide: StorageService, useClass: BrowserStorage }
+// app.config.server.ts: { provide: StorageService, useClass: ServerStorage }</code></div>
+</div>
+
+<p><strong>Notice:</strong> <code>prefix = 'myapp_'</code> is duplicated. No shared code = duplication when versions have common logic.</p>
+
+<!-- APPROACH 3: WITH ABSTRACT + EXTENDS -->
+<h3>Approach 3: Abstract + <code>extends</code> (with shared logic)</h3>
+
+<div class="with-ext">
+    <div class="code-block"><code>// Abstract has SHARED code + contract for what's different
+export abstract class StorageService {
+  protected prefix = 'myapp_'; // ← Shared
+
+  // Shared helper — child gets free
+  protected buildKey(key: string): string {
+    return this.prefix + key;
+  }
+
+  // Shared safe JSON parse
+  protected safeParse&lt;T&gt;(raw: string | null): T | null {
+    if (!raw) return null;
+    try { return JSON.parse(raw); }
+    catch { return null; }
+  }
+
+  // Contract — children MUST implement
+  abstract get(key: string): string | null;
+  abstract set(key: string, value: string): void;
+}
+
+// Browser — reuses shared code
+@Injectable()
+export class BrowserStorage extends StorageService {
+  get(key: string): string | null {
+    return localStorage.getItem(this.buildKey(key)); // reuses parent
+  }
+
+  set(key: string, value: string): void {
+    localStorage.setItem(this.buildKey(key), value); // reuses parent
+  }
+}
+
+// Server — reuses shared code
+@Injectable()
+export class ServerStorage extends StorageService {
+  get(): string | null { return null; }
+  set(): void {}
+}
+
+// Bonus: can add a helper method that uses shared logic
+export class BrowserStorageJson extends BrowserStorage {
+  getJson&lt;T&gt;(key: string): T | null {
+    return this.safeParse&lt;T&gt;(this.get(key)); // parent's safeParse
+  }
+}</code></div>
+</div>
+
+<p><strong>Benefits:</strong></p>
+<ul>
+    <li>✅ Prefix logic in ONE place (parent)</li>
+    <li>✅ JSON parsing shared across all storages</li>
+    <li>✅ Adding new storage (SessionStorage, IndexedDB) reuses helpers</li>
+    <li>✅ Change prefix → change once, all inherit</li>
+</ul>
+
+<!-- ==================== COMPARISON TABLE ==================== -->
+<h2>3. Comparison Table: implements vs extends</h2>
+
+<table>
+    <tr>
+        <th></th>
+        <th><code>implements</code></th>
+        <th><code>extends</code></th>
+    </tr>
+    <tr>
+        <td><strong>Inherit code?</strong></td>
+        <td>❌ No — write everything</td>
+        <td>✅ Yes — reuse parent's code</td>
+    </tr>
+    <tr>
+        <td><strong>Can override?</strong></td>
+        <td>N/A (nothing to override)</td>
+        <td>✅ Yes — use <code>override</code></td>
+    </tr>
+    <tr>
+        <td><strong>Multiple parents?</strong></td>
+        <td>✅ Can implement multiple contracts</td>
+        <td>❌ Only ONE class extends</td>
+    </tr>
+    <tr>
+        <td><strong>Constructor</strong></td>
+        <td>Your own from scratch</td>
+        <td>Must call <code>super()</code></td>
+    </tr>
+    <tr>
+        <td><strong>Access parent's protected members?</strong></td>
+        <td>❌ No</td>
+        <td>✅ Yes</td>
+    </tr>
+    <tr>
+        <td><strong>Best when</strong></td>
+        <td>Implementations are TOTALLY different</td>
+        <td>Implementations share common logic</td>
+    </tr>
+    <tr>
+        <td><strong>Code duplication risk</strong></td>
+        <td>⚠️ Higher</td>
+        <td>✅ Lower</td>
+    </tr>
+</table>
+
+<!-- ==================== WHEN TO USE WHAT ==================== -->
+<h2>4. When to Use What (Real Scenarios)</h2>
+
+<div class="concept">
+    <h3>✅ Use <code>implements</code> when:</h3>
+    <ul>
+        <li>Implementations share <strong>NOTHING</strong> in common</li>
+        <li>Each version uses a completely different SDK/API</li>
+        <li>You want strict contract enforcement without inheritance overhead</li>
+    </ul>
+
+    <h4>Real Example: Payment Providers</h4>
+    <div class="code-block"><code>abstract class PaymentService {
+  abstract charge(amount: number): Observable&lt;Receipt&gt;;
+  abstract refund(id: string): Observable&lt;boolean&gt;;
+}
+
+// Stripe SDK — completely different from PayPal
+class StripePayment implements PaymentService {
+  charge(amount: number) { return stripe.charges.create(...); }
+  refund(id: string)     { return stripe.refunds.create(...); }
+}
+
+// PayPal SDK — completely different from Stripe
+class PayPalPayment implements PaymentService {
+  charge(amount: number) { return paypal.orders.create(...); }
+  refund(id: string)     { return paypal.captures.refund(...); }
+}
+// No shared code — implements is right choice ✅</code></div>
+</div>
+
+<div class="concept">
+    <h3>✅ Use <code>extends</code> when:</h3>
+    <ul>
+        <li>Implementations share common logic (formatting, validation, retries)</li>
+        <li>You want to add helper methods used by all children</li>
+        <li>Base behavior can be customized via overrides</li>
+    </ul>
+
+    <h4>Real Example: Logger with Shared Timestamp/Format</h4>
+    <div class="code-block"><code>abstract class Logger {
+  // Shared — all loggers format the same way
+  protected format(level: string, msg: string): string {
+    const time = new Date().toISOString();
+    return `[${time}] ${level.toUpperCase()}: ${msg}`;
+  }
+
+  abstract log(msg: string): void;
+  abstract error(msg: string): void;
+}
+
+// Console logger — reuses format()
+class ConsoleLogger extends Logger {
+  log(msg: string)   { console.log(this.format('info', msg)); }
+  error(msg: string) { console.error(this.format('error', msg)); }
+}
+
+// File logger — reuses SAME format()
+class FileLogger extends Logger {
+  log(msg: string)   { fs.appendFile('app.log', this.format('info', msg)); }
+  error(msg: string) { fs.appendFile('app.log', this.format('error', msg)); }
+}
+// Format code lives ONCE in parent ✅
+// Change format style → update 1 place, all inherit</code></div>
+</div>
+
+<div class="concept">
+    <h3>✅ Use <code>extends</code> — API Retry Logic Shared</h3>
+    <h4>Real Example: HTTP with retry</h4>
+    <div class="code-block"><code>abstract class ApiClient {
+  protected retryCount = 3;
+
+  // Shared retry logic — every child uses it
+  protected withRetry&lt;T&gt;(request: Observable&lt;T&gt;): Observable&lt;T&gt; {
+    return request.pipe(retry(this.retryCount));
+  }
+
+  abstract get&lt;T&gt;(url: string): Observable&lt;T&gt;;
+  abstract post&lt;T&gt;(url: string, body: any): Observable&lt;T&gt;;
+}
+
+// REST version — reuses retry
+class RestApiClient extends ApiClient {
+  private http = inject(HttpClient);
+  get&lt;T&gt;(url: string) { return this.withRetry(this.http.get&lt;T&gt;(url)); }
+  post&lt;T&gt;(url: string, body: any) { return this.withRetry(this.http.post&lt;T&gt;(url, body)); }
+}
+
+// GraphQL version — reuses SAME retry
+class GraphqlApiClient extends ApiClient {
+  private apollo = inject(Apollo);
+  get&lt;T&gt;(url: string) { return this.withRetry(this.apollo.query({...})); }
+  post&lt;T&gt;(url: string, body: any) { return this.withRetry(this.apollo.mutate({...})); }
+}</code></div>
+</div>
+
+<!-- ==================== MIXING BOTH ==================== -->
+<h2>5. Can You Mix Both? Yes!</h2>
+
+<div class="concept">
+    <p>A class can <strong>extend one parent</strong> AND <strong>implement multiple contracts</strong>:</p>
+
+    <div class="code-block"><code>// Multiple contracts
+interface Cacheable  { clear(): void; }
+interface Loggable   { log(msg: string): void; }
+
+// Base class with shared code
+abstract class BaseStorage {
+  protected prefix = 'app_';
+  protected buildKey(k: string): string { return this.prefix + k; }
+}
+
+// Extend one class + implement multiple contracts
+export class BrowserStorage
+  extends BaseStorage
+  implements StorageService, Cacheable, Loggable {
+
+  get(key: string) { return localStorage.getItem(this.buildKey(key)); }
+  set(key: string, value: string) { localStorage.setItem(this.buildKey(key), value); }
+  clear() { localStorage.clear(); }
+  log(msg: string) { console.log(msg); }
+}</code></div>
+
+    <div class="mindmap">
+        <strong>🧠 Mental Model:</strong>
+        <ul>
+            <li><code>extends BaseStorage</code> = "I inherit the prefix logic"</li>
+            <li><code>implements StorageService, Cacheable, Loggable</code> = "I promise to have these methods"</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ==================== OVERRIDE KEYWORD ==================== -->
+<h2>6. The <code>override</code> Keyword (Only for extends)</h2>
+
+<div class="concept">
+    <p>When you extend a class and want to <strong>override</strong> a method, TypeScript wants you to mark it explicitly:</p>
+
+    <div class="code-block"><code>abstract class Logger {
+  format(msg: string): string {
+    return `[LOG] ${msg}`;
+  }
+}
+
+// Overriding parent's format method
+class TimestampLogger extends Logger {
+  override format(msg: string): string {
+    const time = new Date().toISOString();
+    return `[${time}] ${msg}`;
+  }
+}</code></div>
+
+    <p><strong>Why?</strong> If parent's method name changes, TypeScript catches your <code>override</code> as broken → prevents silent bugs.</p>
+</div>
+
+<!-- ==================== COMMON MISTAKES ==================== -->
+<h2>7. Common Mistakes</h2>
+
+<div class="concept">
+    <h3>Mistake 1: Using <code>implements</code> when you need shared code</h3>
+    <p>You end up copying the same helper method in 5 classes. Refactor to <code>extends</code>.</p>
+</div>
+
+<div class="concept">
+    <h3>Mistake 2: Using <code>extends</code> when implementations have nothing in common</h3>
+    <p>Parent class becomes empty (just abstract methods) → same as using <code>implements</code>. Choose implements for clarity.</p>
+</div>
+
+<div class="concept">
+    <h3>Mistake 3: Forgetting <code>super()</code> in constructor</h3>
+    <div class="code-block"><code>class Child extends Parent {
+  constructor() {
+    super(); // ← REQUIRED for extends, forget = runtime error
+    // your init
+  }
+}</code></div>
+</div>
+
+<div class="concept">
+    <h3>Mistake 4: Making everything <code>abstract</code> unnecessarily</h3>
+    <p>If parent CAN have a default implementation → don't make it abstract. Provide the default; child overrides if needed.</p>
+</div>
+
+<!-- ==================== FINAL DECISION GUIDE ==================== -->
+<h2>8. Final Decision Guide</h2>
+
+<div class="summary">
+    <h3>🎯 3-Question Decision Flow</h3>
+    <ol>
+        <li><strong>Do implementations share ANY logic?</strong>
+            <ul>
+                <li>No → Use <code>implements</code></li>
+                <li>Yes → Continue</li>
+            </ul>
+        </li>
+        <li><strong>Is there a natural "parent → child" relationship?</strong>
+            <ul>
+                <li>Yes → Use <code>extends</code></li>
+                <li>No, just shared helpers → Consider a separate helper service</li>
+            </ul>
+        </li>
+        <li><strong>Need to enforce multiple contracts?</strong>
+            <ul>
+                <li>Yes → <code>extends</code> one, <code>implements</code> others</li>
+            </ul>
+        </li>
+    </ol>
+</div>
+
+<div class="mindmap">
+    <strong>🧠 One-Liner Summary:</strong>
+    <ul>
+        <li><code>implements</code> = "Here's the shape, build it yourself" (contract only)</li>
+        <li><code>extends</code> = "Here's the shape + starter code, tweak what you need" (inheritance)</li>
+        <li>Both work with Angular DI — pick based on code reuse needs</li>
+    </ul>
+</div>
+
+<!-- ==================== CHEAT SHEET ==================== -->
+<h2>Cheat Sheet</h2>
+
+<table>
+    <tr>
+        <th>Scenario</th>
+        <th>Use</th>
+    </tr>
+    <tr>
+        <td>Browser vs Server storage (small class, no shared logic)</td>
+        <td><code>implements</code></td>
+    </tr>
+    <tr>
+        <td>Browser vs Server storage (shared prefix/JSON handling)</td>
+        <td><code>extends</code></td>
+    </tr>
+    <tr>
+        <td>Payment providers (Stripe/PayPal — different SDKs)</td>
+        <td><code>implements</code></td>
+    </tr>
+    <tr>
+        <td>Loggers (all format timestamps same way)</td>
+        <td><code>extends</code></td>
+    </tr>
+    <tr>
+        <td>HTTP clients with shared retry logic</td>
+        <td><code>extends</code></td>
+    </tr>
+    <tr>
+        <td>Analytics (Google/Mixpanel — different APIs)</td>
+        <td><code>implements</code></td>
+    </tr>
+    <tr>
+        <td>Auth providers (Local/OAuth/SSO — shared token refresh)</td>
+        <td><code>extends</code></td>
+    </tr>
+    <tr>
+        <td>Multiple contracts + shared code</td>
+        <td><code>extends A implements B, C</code></td>
+    </tr>
+</table>
+
+</div>
+</body>
+</html>

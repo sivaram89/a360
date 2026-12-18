@@ -48,3 +48,8 @@ Thumbs.db
 
 # Scratch output of tools/port-reference-docs.js
 tools/report.json
+
+# Local-only pages (never pushed) — see src/app/local/_notes.md
+/src/app/local/local.private.ts
+/src/app/features/19-projects/
+/public/reference/projects/

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS-20 · Performance & Maintainability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var s=localStorage.getItem('ts20-theme'),d=document.documentElement;
+  if(s)d.setAttribute('data-theme',s);
+  else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)d.setAttribute('data-theme','dark');
+})();
+</script>
+<style>
+:root{
+  --bg:#f8f9fb;--surface:#ffffff;--surface2:#f1f3f7;
+  --border:#e2e6ee;--text:#1a1d27;--muted:#6b7280;
+  --accent:#6366f1;--accent2:#8b5cf6;--accent-bg:#eef2ff;
+  --green:#16a34a;--green-bg:#f0fdf4;
+  --amber:#d97706;--amber-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --blue:#2563eb;--blue-bg:#eff6ff;
+  --teal:#0d9488;--teal-bg:#f0fdfa;
+  --code-bg:#f3f4f6;--code-text:#111827;
+  --nav-w:240px;--radius:10px;--mono:'JetBrains Mono',monospace;
+}
+[data-theme="dark"]{
+  --bg:#1e1e2e;--surface:#181825;--surface2:#313244;
+  --border:#45475a;--text:#cdd6f4;--muted:#a6adc8;
+  --accent:#89b4fa;--accent2:#cba6f7;--accent-bg:#1e2a4a;
+  --green:#a6e3a1;--green-bg:#1a2e1c;
+  --amber:#f9e2af;--amber-bg:#2e2516;
+  --red:#f38ba8;--red-bg:#2e1620;
+  --blue:#89dceb;--blue-bg:#162630;
+  --teal:#94e2d5;--teal-bg:#16302e;
+  --code-bg:#313244;--code-text:#cdd6f4;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:20px;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;display:flex;}
+
+#sidebar{width:var(--nav-w);min-height:100vh;background:var(--surface);border-right:1px solid var(--border);padding:18px 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0;}
+#sbh{padding:0 16px 12px;border-bottom:1px solid var(--border);margin-bottom:6px;}
+#sbh h2{font-family:'Syne',sans-serif;font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;}
+#sbh p{font-size:11px;color:var(--muted);margin-top:2px;}
+.nav-h{display:block;padding:6px 16px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+.nav-s{display:block;padding:4px 16px 4px 26px;font-size:12.5px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;transition:all .15s;}
+.nav-s:hover,.nav-s.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg);}
+.theme-btn{margin:12px 16px 0;padding:6px 12px;width:calc(100% - 32px);border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:var(--radius);cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;}
+.theme-btn:hover{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
+
+#main{flex:1;min-width:0;padding:36px 48px;max-width:920px;}
+h1{font-family:'Syne',sans-serif;font-size:28px;color:var(--accent);margin-bottom:5px;}
+.subtitle{color:var(--muted);font-size:13.5px;margin-bottom:32px;}
+section{margin-bottom:50px;}
+h2{font-family:'Syne',sans-serif;font-size:19px;color:var(--text);margin-bottom:14px;padding-bottom:7px;border-bottom:2px solid var(--border);}
+h3{font-size:14.5px;font-weight:600;color:var(--accent2);margin:18px 0 9px;}
+p{margin-bottom:10px;}
+
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;overflow-x:auto;margin:11px 0;tab-size:2;}
+code{font-family:var(--mono);font-size:12.5px;color:var(--code-text);}
+:not(pre)>code{background:var(--code-bg);padding:2px 5px;border-radius:4px;font-size:12px;}
+
+.box{border-radius:var(--radius);padding:12px 16px;margin:12px 0;border-left:4px solid;}
+.box.green{background:var(--green-bg);border-color:var(--green);}
+.box.amber{background:var(--amber-bg);border-color:var(--amber);}
+.box.red{background:var(--red-bg);border-color:var(--red);}
+.box.blue{background:var(--blue-bg);border-color:var(--blue);}
+.box.teal{background:var(--teal-bg);border-color:var(--teal);}
+.box strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;}
+.box.green strong{color:var(--green);}
+.box.amber strong{color:var(--amber);}
+.box.red strong{color:var(--red);}
+.box.blue strong{color:var(--blue);}
+.box.teal strong{color:var(--teal);}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+th{background:var(--surface2);padding:8px 12px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+td{padding:8px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--surface2);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0;}
+.col-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+.col-card h4{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px;}
+.col-card.green h4{color:var(--green);}
+.col-card.red h4{color:var(--red);}
+.col-card ul{list-style:none;padding:0;}
+.col-card ul li{font-size:13px;color:var(--muted);padding:3px 0 3px 14px;position:relative;}
+.col-card ul li::before{content:'·';position:absolute;left:0;color:var(--accent);}
+
+/* Impact badge */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;}
+.badge.high{background:var(--red-bg);color:var(--red);}
+.badge.med{background:var(--amber-bg);color:var(--amber);}
+.badge.low{background:var(--green-bg);color:var(--green);}
+
+.recall-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px;}
+.rc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;overflow:hidden;}
+.rc-q{padding:12px 14px;font-size:13px;font-weight:500;}
+.rc-a{display:none;padding:10px 14px;background:var(--surface2);border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);}
+.rc.open .rc-a{display:block;}
+.rc-q::after{content:' ›';color:var(--accent);float:right;}
+
+.qr-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:13px;}
+.qr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px;}
+.qr-card h4{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:7px;}
+.qr-card ul{list-style:none;padding:0;}
+.qr-card ul li{font-size:12px;color:var(--muted);padding:2px 0 2px 12px;position:relative;}
+.qr-card ul li::before{content:'·';position:absolute;left:0;color:var(--accent);}
+
+#ham{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--accent);color:#fff;border:none;border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:18px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:99;}
+@media(max-width:768px){
+  #sidebar{position:fixed;left:-255px;z-index:100;transition:left .25s;}
+  #sidebar.open{left:0;}
+  #ham{display:flex;align-items:center;justify-content:center;}
+  .overlay.show{display:block;}
+  #main{padding:22px 16px;padding-top:56px;}
+  .two-col,.recall-grid,.qr-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<button id="ham" onclick="toggleSidebar()">☰</button>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<nav id="sidebar">
+  <div id="sbh">
+    <h2>TS-20</h2>
+    <p>Performance &amp; Maintainability</p>
+  </div>
+  <a href="#perf" class="nav-h">Performance</a>
+  <a href="#cd" class="nav-s">Change Detection</a>
+  <a href="#signals-perf" class="nav-s">Signals vs OnPush</a>
+  <a href="#template" class="nav-s">Template Traps</a>
+  <a href="#trackby" class="nav-s">trackBy</a>
+  <a href="#pure-pipe" class="nav-s">Pure Pipes</a>
+  <a href="#bundle" class="nav-s">Bundle Size</a>
+  <a href="#virtual" class="nav-s">Virtual Scrolling</a>
+  <a href="#maintainability" class="nav-h">Maintainability</a>
+  <a href="#strict" class="nav-s">TypeScript Strict Mode</a>
+  <a href="#naming" class="nav-s">Naming & Readability</a>
+  <a href="#lint" class="nav-s">Linting & Formatting</a>
+  <a href="#yagni" class="nav-s">YAGNI & Abstraction</a>
+  <a href="#debt" class="nav-s">Technical Debt</a>
+  <a href="#qr" class="nav-h">Quick Reference</a>
+  <a href="#recall" class="nav-h">Recall</a>
+  <button class="theme-btn" onclick="toggleTheme()">Toggle Theme</button>
+</nav>
+
+<main id="main">
+  <h1>TS-20 · Performance &amp; Maintainability</h1>
+  <p class="subtitle">Change Detection · Signals · Template Traps · Bundle Size · Strict Mode · Tech Debt</p>
+
+  <!-- ══════════════════════════════════════════════════
+       PERFORMANCE
+  ══════════════════════════════════════════════════ -->
+  <section id="perf">
+    <h2>Performance</h2>
+    <p>Frontend performance issues in Angular almost always fall into three buckets: <strong>unnecessary re-renders</strong>, <strong>slow templates</strong>, and <strong>large bundles</strong>. Fix these three and 90% of Angular performance problems are gone.</p>
+  </section>
+
+  <!-- CHANGE DETECTION -->
+  <section id="cd">
+    <h2>Change Detection</h2>
+    <p>Angular's default change detection checks <em>every component</em> in the tree on every event/async operation. Even a single button click can trigger hundreds of component checks.</p>
+    <div class="two-col">
+      <div class="col-card red">
+        <h4>Default (CheckAlways)</h4>
+        <ul>
+          <li>Angular checks EVERY component on every cycle</li>
+          <li>Any DOM event, setTimeout, HTTP response triggers it</li>
+          <li>Simple but wasteful for large component trees</li>
+          <li>100 components → 100 checks per event</li>
+        </ul>
+      </div>
+      <div class="col-card green">
+        <h4>OnPush</h4>
+        <ul>
+          <li>Component only checked when @Input reference changes</li>
+          <li>Or when an Observable via <code>async</code> pipe emits</li>
+          <li>Or when a Signal read inside it changes</li>
+          <li>Or manually: <code>cdr.markForCheck()</code></li>
+        </ul>
+      </div>
+    </div>
+    <pre><code>// ✅ OnPush — skip unless inputs change or signal changes
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    &lt;div&gt;{{ user.name }}&lt;/div&gt;
+    &lt;div&gt;{{ count() }}&lt;/div&gt;  &lt;!-- signal — auto-tracked --&gt;
+    &lt;div *ngFor="let item of items$ | async"&gt;   &lt;!-- async pipe — auto --&gt;
+  `
+})
+class UserComponent {
+  @Input() user!: User;            // new object reference → re-checks
+  count = signal(0);               // signal change → re-checks
+  items$ = this.service.getItems(); // async pipe → re-checks on emit
+}</code></pre>
+    <div class="box amber">
+      <strong>OnPush Trap — Mutating Objects</strong>
+      If you mutate an <code>@Input</code> object in place (<code>user.name = 'New'</code>), the reference stays the same — OnPush sees no change — component never re-renders. Always pass new references: <code>{ ...user, name: 'New' }</code>.
+    </div>
+    <pre><code>// ❌ Mutation — OnPush component won't re-render
+this.user.name = 'Alice';         // same object reference
+
+// ✅ New reference — OnPush detects change and re-renders
+this.user = { ...this.user, name: 'Alice' };
+
+// Or use Signals — no reference-equality trap
+user = signal&lt;User&gt;({ id: 1, name: 'Bob' });
+this.user.update(u => ({ ...u, name: 'Alice' }));  // ✅ signal notifies automatically</code></pre>
+  </section>
+
+  <!-- SIGNALS vs ONPUSH -->
+  <section id="signals-perf">
+    <h2>Signals — Fine-Grained Reactivity</h2>
+    <p>OnPush checks the whole component. Signals are more surgical — only the DOM nodes that read a changed signal update. No full component re-check needed.</p>
+    <pre><code>// With OnPush + @Input:
+// → any input change → entire component template re-evaluates
+
+// With Signals (Angular 17+, Zoneless):
+// → only the specific binding that reads the signal updates
+
+@Component({
+  template: `
+    &lt;h1&gt;{{ title() }}&lt;/h1&gt;          &lt;!-- only updates when title() changes --&gt;
+    &lt;p&gt;{{ description() }}&lt;/p&gt;    &lt;!-- only updates when description() changes --&gt;
+    &lt;span&gt;{{ count() }}&lt;/span&gt;     &lt;!-- only updates when count() changes --&gt;
+  `
+})
+class DashboardComponent {
+  title       = signal('Dashboard');
+  description = signal('Overview of your data');
+  count       = signal(42);
+
+  // Updating count: ONLY the &lt;span&gt; re-renders — title and description untouched
+  increment() { this.count.update(c => c + 1); }
+}
+
+// computed() — derived signal, memoized, only recalculates when deps change
+const total = computed(() => price() * quantity());   // re-runs only when price or quantity changes
+
+// effect() — runs a side effect when signals it reads change
+effect(() => {
+  console.log('User changed:', user().name);   // only runs when user() changes
+});</code></pre>
+    <table>
+      <tr><th></th><th>OnPush + @Input</th><th>Signals</th></tr>
+      <tr><td><strong>Granularity</strong></td><td>Component-level re-check</td><td>DOM-node level update</td></tr>
+      <tr><td><strong>Trigger</strong></td><td>New @Input reference</td><td>Signal value changes</td></tr>
+      <tr><td><strong>Zone.js needed?</strong></td><td>Yes</td><td>No (zoneless-ready)</td></tr>
+      <tr><td><strong>Debugging</strong></td><td>Familiar</td><td>Angular DevTools signal graph</td></tr>
+    </table>
+  </section>
+
+  <!-- TEMPLATE TRAPS -->
+  <section id="template">
+    <h2>Template Performance Traps</h2>
+    <p>The template runs on <em>every change detection cycle</em>. Anything expensive in a template runs repeatedly.</p>
+
+    <h3>Trap 1: Function Calls in Templates</h3>
+    <div class="box red">
+      <strong>The #1 Angular Performance Anti-Pattern</strong>
+      A function call in a template is re-executed on EVERY change detection cycle — even if its inputs haven't changed. With default CD, this can be hundreds of times per second.
+    </div>
+    <pre><code>// ❌ AVOID — called on every CD cycle (could be 60x/sec)
+&lt;div&gt;{{ formatDate(user.createdAt) }}&lt;/div&gt;
+&lt;div&gt;{{ getFullName(user) }}&lt;/div&gt;
+&lt;div&gt;{{ calculateTotal(items) }}&lt;/div&gt;
+
+// ❌ Worse — complex logic in template
+&lt;div&gt;{{ items.filter(i => i.active).sort(...).slice(0,10) }}&lt;/div&gt;
+
+// ✅ Fix 1: Compute in the class, bind to a property
+class UserComponent implements OnInit {
+  formattedDate = '';
+  fullName = '';
+  ngOnInit() {
+    this.formattedDate = formatDate(this.user.createdAt);
+    this.fullName = `${this.user.firstName} ${this.user.lastName}`;
+  }
+}
+// Template: {{ formattedDate }} — reads a string, no function call
+
+// ✅ Fix 2: Use a Pure Pipe (see next section)
+&lt;div&gt;{{ user.createdAt | dateFormat }}&lt;/div&gt;
+
+// ✅ Fix 3: Use Signals + computed()
+fullName = computed(() => `${user().firstName} ${user().lastName}`);
+// Template: {{ fullName() }} — only recomputes when user() changes</code></pre>
+
+    <h3 id="trackby">Trap 2: *ngFor Without trackBy</h3>
+    <p>Without <code>trackBy</code>, Angular destroys and recreates all DOM nodes in the list when the array reference changes — even if only one item changed.</p>
+    <pre><code>// ❌ No trackBy — Angular re-renders all DOM nodes when array updates
+&lt;div *ngFor="let user of users"&gt;{{ user.name }}&lt;/div&gt;
+
+// ✅ trackBy — Angular identifies items by ID, re-renders only changed items
+&lt;div *ngFor="let user of users; trackBy: trackUserId"&gt;{{ user.name }}&lt;/div&gt;
+
+// In the component:
+trackUserId(index: number, user: User): string {
+  return user.id;   // stable identity — Angular matches old and new DOM nodes
+}
+
+// Or inline (Angular 17+):
+&lt;div *ngFor="let user of users; track user.id"&gt;{{ user.name }}&lt;/div&gt;</code></pre>
+    <div class="box blue">
+      <strong>When trackBy Matters Most</strong>
+      Lists with 20+ items that get refreshed from the server. Without trackBy, every HTTP refresh destroys and recreates all DOM nodes — expensive and causes focus/animation glitches.
+    </div>
+  </section>
+
+  <!-- PURE PIPES -->
+  <section id="pure-pipe">
+    <h2>Pure Pipes — Free Memoization</h2>
+    <p>A pure pipe is Angular's built-in memoization mechanism. It only re-runs when its input value changes. Angular caches the result and returns it without recomputing on every CD cycle.</p>
+    <pre><code>// Pure pipe — only re-runs when input reference changes
+@Pipe({ name: 'formatCurrency', pure: true })  // pure: true is default
+export class FormatCurrencyPipe implements PipeTransform {
+  transform(value: number, currency = 'USD'): string {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(value);
+  }
+}
+
+// Used in template — Angular caches result, skips recompute if 'price' unchanged
+&lt;span&gt;{{ price | formatCurrency:'USD' }}&lt;/span&gt;
+
+// Impure pipe — re-runs on EVERY CD cycle (even if input unchanged)
+@Pipe({ name: 'myFilter', pure: false })  // avoid unless you must
+export class FilterPipe implements PipeTransform {
+  transform(items: any[], query: string) {
+    return items.filter(i => i.name.includes(query));
+  }
+  // Angular must call this every cycle because it might depend on external state
+}</code></pre>
+    <table>
+      <tr><th></th><th>Pure Pipe</th><th>Impure Pipe</th></tr>
+      <tr><td><strong>Re-runs when</strong></td><td>Input reference changes</td><td>Every change detection cycle</td></tr>
+      <tr><td><strong>Performance</strong></td><td>Great — memoized</td><td>Poor — avoid for expensive transforms</td></tr>
+      <tr><td><strong>Use for</strong></td><td>Formatting, sorting, filtering on a new array reference</td><td>Data that changes without reference change (rare)</td></tr>
+    </table>
+    <div class="box green">
+      <strong>Rule</strong>
+      Prefer a pure pipe over a template function call for any transformation you'd otherwise do inline. It's faster and cleaner. <code>| date</code>, <code>| currency</code>, <code>| async</code> are all pure pipes.
+    </div>
+  </section>
+
+  <!-- BUNDLE SIZE -->
+  <section id="bundle">
+    <h2>Bundle Size</h2>
+    <p>Users download your bundle before seeing anything. Every unnecessary kilobyte is a delay, especially on mobile. The three biggest wins are lazy loading, avoiding fat libraries, and standalone components.</p>
+    <table>
+      <tr><th>Technique</th><th>Impact</th><th>How</th></tr>
+      <tr>
+        <td>Route lazy loading</td>
+        <td><span class="badge high">High</span></td>
+        <td><code>loadComponent</code> / <code>loadChildren</code> — feature code only downloads when visited</td>
+      </tr>
+      <tr>
+        <td>Named imports from libraries</td>
+        <td><span class="badge high">High</span></td>
+        <td><code>import { groupBy } from 'lodash-es'</code> not <code>import _ from 'lodash'</code></td>
+      </tr>
+      <tr>
+        <td>Standalone components</td>
+        <td><span class="badge med">Med</span></td>
+        <td>No SharedModule pulling in everything — only import what the component actually uses</td>
+      </tr>
+      <tr>
+        <td><code>import type</code> for type-only imports</td>
+        <td><span class="badge med">Med</span></td>
+        <td>Type-only imports are erased at build time — zero runtime bytes</td>
+      </tr>
+      <tr>
+        <td>Analyze bundle with <code>source-map-explorer</code></td>
+        <td><span class="badge low">Diagnostic</span></td>
+        <td><code>ng build --source-map</code> then <code>npx source-map-explorer dist/*.js</code></td>
+      </tr>
+    </table>
+    <pre><code>// ❌ Imports entire moment.js (67KB gzipped)
+import moment from 'moment';
+const d = moment(date).format('YYYY-MM-DD');
+
+// ✅ Use built-in Intl or date-fns (tree-shakeable)
+import { format } from 'date-fns';
+const d = format(date, 'yyyy-MM-dd');
+// or native:
+const d = new Intl.DateTimeFormat('en-CA').format(date);
+
+// ✅ Angular lazy route — dashboard chunk only loads when user visits /dashboard
+{
+  path: 'dashboard',
+  loadComponent: () =>
+    import('./features/dashboard/dashboard.component')
+      .then(m => m.DashboardComponent)
+}</code></pre>
+  </section>
+
+  <!-- VIRTUAL SCROLL -->
+  <section id="virtual">
+    <h2>Virtual Scrolling — Large Lists</h2>
+    <p>Rendering 1,000 DOM nodes at once is slow. Virtual scroll renders only the nodes visible in the viewport — the rest are recycled as the user scrolls.</p>
+    <pre><code>// Without virtual scroll — 10,000 rows in DOM at once = slow, choppy
+&lt;div *ngFor="let item of tenThousandItems"&gt;...&lt;/div&gt;
+
+// ✅ CDK Virtual Scroll — only ~10 rows in DOM at any time
+// npm install @angular/cdk
+
+import { ScrollingModule } from '@angular/cdk/scrolling';
+
+// Template:
+&lt;cdk-virtual-scroll-viewport itemSize="48" style="height:400px"&gt;
+  &lt;div *cdkVirtualFor="let item of items"&gt;
+    {{ item.name }}
+  &lt;/div&gt;
+&lt;/cdk-virtual-scroll-viewport&gt;</code></pre>
+    <div class="box blue">
+      <strong>When to Use</strong>
+      Lists of 100+ items where all are rendered simultaneously. If you paginate or limit to 20 rows at a time, virtual scroll is unnecessary.
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       MAINTAINABILITY
+  ══════════════════════════════════════════════════ -->
+
+  <!-- STRICT MODE -->
+  <section id="maintainability">
+    <h2>Maintainability</h2>
+    <p>Performance is about <em>runtime speed</em>. Maintainability is about <em>developer speed</em> — how fast can you understand, change, and extend the code without breaking things? These two compound each other over time.</p>
+  </section>
+
+  <section id="strict">
+    <h2>TypeScript Strict Mode — The Most Impactful Single Setting</h2>
+    <p>One flag in <code>tsconfig.json</code> that catches entire categories of bugs at compile time — before the code ever runs.</p>
+    <pre><code>// tsconfig.json
+{
+  "compilerOptions": {
+    "strict": true   // ← enables all of these:
+    // strictNullChecks     — cannot assign null/undefined where not allowed
+    // noImplicitAny        — every variable must have a type (no accidental 'any')
+    // strictFunctionTypes  — function parameter types checked correctly
+    // strictPropertyInitialization — class properties must be initialized
+  }
+}</code></pre>
+    <pre><code>// Without strict — these compile and then crash at runtime
+function greet(user: { name: string }) {
+  return user.name.toUpperCase();   // crashes if user is null!
+}
+greet(null);  // no error without strictNullChecks
+
+// With strictNullChecks — caught at compile time
+function greet(user: { name: string } | null) {
+  return user?.name.toUpperCase() ?? 'Guest';  // forced to handle null
+}
+
+// Without noImplicitAny
+function process(data) {  // 'data' is secretly 'any' — type safety gone
+  return data.whatever.you.like;   // no error — any is a silent escape hatch
+}
+
+// With noImplicitAny — must declare type
+function process(data: ApiResponse): string { ... }</code></pre>
+    <table>
+      <tr><th>Strict Flag</th><th>Bug Category It Prevents</th></tr>
+      <tr><td><code>strictNullChecks</code></td><td>Cannot read property of undefined/null (the most common runtime crash)</td></tr>
+      <tr><td><code>noImplicitAny</code></td><td>Accidental <code>any</code> spreading through your codebase, hiding type errors</td></tr>
+      <tr><td><code>strictPropertyInitialization</code></td><td>Class properties used before being set — common in Angular components</td></tr>
+    </table>
+    <div class="box amber">
+      <strong>Angular New Project Default</strong>
+      <code>ng new</code> enables strict mode by default since Angular 12. If your project was created before that, enable it in tsconfig.json. Expect a batch of compile errors — fixing them is worth it.
+    </div>
+  </section>
+
+  <!-- NAMING & READABILITY -->
+  <section id="naming">
+    <h2>Naming &amp; Readability</h2>
+    <p>Code is read 10× more than it is written. The first maintainability investment: make intent obvious without comments.</p>
+    <pre><code>// ❌ Unclear names — reader must trace code to understand
+const d = users.filter(u => u.s === 1);
+function proc(x: any) { return x * 0.9; }
+const flag = true;
+
+// ✅ Self-documenting names
+const activeUsers = users.filter(u => u.status === 'active');
+function applyLoyaltyDiscount(price: number): number { return price * 0.9; }
+const isLoggedIn = true;</code></pre>
+
+    <pre><code>// ❌ Magic numbers — what is 86400000?
+if (Date.now() - lastLogin > 86400000) logout();
+
+// ✅ Named constant — intent is clear
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+if (Date.now() - lastLogin > ONE_DAY_MS) logout();</code></pre>
+
+    <pre><code>// ❌ Boolean parameters — caller can't tell what true/false means
+createUser('Alice', true, false, true);
+
+// ✅ Options object — named, self-documenting, extensible
+createUser('Alice', { isAdmin: true, sendWelcomeEmail: false, isActive: true });</code></pre>
+
+    <h3>When to Comment vs When to Rename</h3>
+    <table>
+      <tr><th>Situation</th><th>Action</th></tr>
+      <tr><td>Name doesn't explain what it does</td><td>Rename — don't add a comment on top of a bad name</td></tr>
+      <tr><td>Why a decision was made (non-obvious trade-off)</td><td>Comment — the "why", not the "what"</td></tr>
+      <tr><td>External constraint or business rule that isn't obvious in code</td><td>Comment — e.g. <code>// API returns empty string for null — server bug #4521</code></td></tr>
+      <tr><td>Complex regex or algorithm</td><td>Comment explaining intent + link to source</td></tr>
+    </table>
+  </section>
+
+  <!-- LINTING & FORMATTING -->
+  <section id="lint">
+    <h2>Linting &amp; Formatting — Automated Consistency</h2>
+    <p>Code reviews should focus on logic, not style. Automate style enforcement so reviewers focus on what matters.</p>
+    <table>
+      <tr><th>Tool</th><th>What It Does</th><th>Config File</th></tr>
+      <tr><td><strong>ESLint</strong></td><td>Catches code quality issues: unused vars, no-any, complexity rules, Angular-specific rules</td><td><code>.eslintrc.json</code></td></tr>
+      <tr><td><strong>Prettier</strong></td><td>Enforces consistent formatting: quotes, semicolons, indentation — opinionated, no config debates</td><td><code>.prettierrc</code></td></tr>
+      <tr><td><strong>Husky + lint-staged</strong></td><td>Runs ESLint + Prettier on git commit — broken code can't enter the repo</td><td><code>.husky/pre-commit</code></td></tr>
+      <tr><td><strong>@angular-eslint</strong></td><td>Angular-specific lint rules: no unused @Input, component selector naming, template best practices</td><td>extends <code>@angular-eslint</code></td></tr>
+    </table>
+    <pre><code>// ESLint rule examples that catch real bugs
+"@typescript-eslint/no-explicit-any": "error"     // ban 'any' — breaks type safety
+"@typescript-eslint/no-unused-vars": "error"       // dead code
+"@angular-eslint/no-input-rename": "error"         // @Input('differentName') confuses callers
+"import/no-cycle": "error"                         // circular deps
+"prefer-const": "error"                            // intent: this value doesn't change
+
+// .prettierrc — agree once, argue never
+{
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "es5",
+  "printWidth": 100
+}</code></pre>
+    <div class="box green">
+      <strong>Team Benefit</strong>
+      One Prettier config = zero formatting discussions in code review ever again. All files always look the same regardless of who wrote them — dramatically easier to read unfamiliar code.
+    </div>
+  </section>
+
+  <!-- YAGNI -->
+  <section id="yagni">
+    <h2>YAGNI &amp; Avoiding Premature Abstraction</h2>
+    <p><strong>YAGNI</strong> = You Aren't Gonna Need It. The most expensive code is code you write for a future need that never comes — it still needs to be read, tested, and maintained forever.</p>
+    <div class="two-col">
+      <div class="col-card red">
+        <h4>Premature Abstraction</h4>
+        <ul>
+          <li>Building a generic config-driven table before you have 2 tables</li>
+          <li>Creating a plugin architecture for a form that exists once</li>
+          <li>Adding a factory for a service that has one implementation</li>
+          <li>Event bus for communication between two sibling components</li>
+        </ul>
+      </div>
+      <div class="col-card green">
+        <h4>Right-Time Abstraction</h4>
+        <ul>
+          <li>3+ components doing the same thing → extract a shared component</li>
+          <li>2nd data source needed → extract Repository interface</li>
+          <li>Swap needed in tests → abstract class + DI</li>
+          <li>Rule of Three: abstract when you copy something a third time</li>
+        </ul>
+      </div>
+    </div>
+    <pre><code>// ❌ Premature — building a generic BaseListComponent before you have 2 lists
+abstract class BaseListComponent&lt;T&gt; {
+  abstract loadItems(): Observable&lt;T[]&gt;;
+  abstract getItemId(item: T): string;
+  abstract renderItem(item: T): string;
+  // ... 200 lines of generic code for a problem you don't have yet
+}
+
+// ✅ Start simple — extract only when the need becomes real
+@Component({ ... })
+class UserListComponent {
+  users$ = this.userService.getAll();
+}
+
+// When OrderListComponent and ProductListComponent exist AND share 70% logic:
+// → THEN abstract into BaseListComponent</code></pre>
+    <div class="box amber">
+      <strong>The Cost</strong>
+      Premature abstractions are harder to remove than to add. Future developers see the abstraction, assume it was intentional, and build on top of it. Wrong abstractions become load-bearing walls.
+    </div>
+  </section>
+
+  <!-- TECHNICAL DEBT -->
+  <section id="debt">
+    <h2>Technical Debt</h2>
+    <p>Technical debt is the future cost of shortcuts taken today. Like financial debt — sometimes it's a good trade (ship faster, pay later), sometimes it's reckless (accumulates until the system is unmaintainable).</p>
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Strategy</th></tr>
+      <tr>
+        <td><strong>Deliberate</strong></td>
+        <td>"We know this is wrong but we'll fix it after launch." Written down, tracked.</td>
+        <td>Acceptable — budget time to repay. Add a TODO with a ticket number.</td>
+      </tr>
+      <tr>
+        <td><strong>Accidental</strong></td>
+        <td>Nobody realized this was the wrong approach until later.</td>
+        <td>Expected — refactor when you revisit the area.</td>
+      </tr>
+      <tr>
+        <td><strong>Reckless</strong></td>
+        <td>"We don't have time for best practices." Often no tests, magic strings everywhere.</td>
+        <td>Dangerous — compounds fast. Prioritize paying it down before it blocks velocity.</td>
+      </tr>
+    </table>
+    <pre><code>// How to mark deliberate debt — visible, trackable
+// ❌ Silent debt — future developer has no context
+const timeout = 5000; // magic number
+
+// ✅ Visible debt — future developer knows what to do
+// TODO(JIRA-4521): replace with config-driven timeout once feature-flag system is ready
+const TEMP_TIMEOUT_MS = 5000;
+
+// Angular-specific debt signals:
+// - any in service return types
+// - direct DOM manipulation with ElementRef (bypasses Angular)
+// - subscriptions without unsubscribe in OnDestroy
+// - @ts-ignore or // eslint-disable comments
+// - components > 300 lines</code></pre>
+    <div class="box teal">
+      <strong>The Boy Scout Rule</strong>
+      Leave code slightly cleaner than you found it. Rename one confusing variable. Add one missing type. Extract one duplicated block. Compound interest on small improvements is how large codebases stay healthy — not big refactor sprints.
+    </div>
+
+    <h3>Common Angular Debt Indicators</h3>
+    <table>
+      <tr><th>Smell</th><th>What it suggests</th></tr>
+      <tr><td>Service with 500+ lines</td><td>SRP violation — needs splitting by responsibility</td></tr>
+      <tr><td><code>any</code> in function signatures</td><td>Strict mode not enforced or type modelling skipped</td></tr>
+      <tr><td>Subscriptions without <code>takeUntilDestroyed()</code> or <code>async pipe</code></td><td>Memory leaks accumulate over time</td></tr>
+      <tr><td>Copy-pasted blocks across 3+ components</td><td>Time for a shared component or utility function</td></tr>
+      <tr><td>Template with nested ternaries / complex expressions</td><td>Move logic to component class or use computed()</td></tr>
+      <tr><td>No unit tests on a service with business logic</td><td>Any change to that service is high-risk</td></tr>
+    </table>
+  </section>
+
+  <!-- QUICK REFERENCE -->
+  <section id="qr">
+    <h2>Quick Reference</h2>
+    <div class="qr-grid">
+      <div class="qr-card">
+        <h4>Performance Checklist</h4>
+        <ul>
+          <li>OnPush on all dumb components</li>
+          <li>No function calls in templates</li>
+          <li>trackBy on all *ngFor lists</li>
+          <li>Use pure pipes for transforms</li>
+          <li>Lazy-load all routes</li>
+          <li>Virtual scroll for 100+ items</li>
+          <li>Named imports (not default) from libs</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>Signals Quick Reference</h4>
+        <ul>
+          <li><code>signal(val)</code> — writable reactive value</li>
+          <li><code>.set(v)</code> — replace value</li>
+          <li><code>.update(fn)</code> — derive new value</li>
+          <li><code>computed(fn)</code> — derived, memoized</li>
+          <li><code>effect(fn)</code> — side effect on change</li>
+          <li><code>.asReadonly()</code> — expose read-only</li>
+        </ul>
+      </div>
+      <div class="qr-card">
+        <h4>Maintainability Checklist</h4>
+        <ul>
+          <li><code>"strict": true</code> in tsconfig</li>
+          <li>ESLint + @angular-eslint configured</li>
+          <li>Prettier + Husky pre-commit</li>
+          <li>No magic numbers — named constants</li>
+          <li>Options objects over boolean params</li>
+          <li>Rule of Three before abstracting</li>
+          <li>TODO comments include a ticket number</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px;">Priority Order — Biggest Wins First</h3>
+    <table>
+      <tr><th>#</th><th>Action</th><th>Category</th><th>Impact</th></tr>
+      <tr><td>1</td><td>Enable <code>strict: true</code> in tsconfig</td><td>Maintainability</td><td><span class="badge high">High</span></td></tr>
+      <tr><td>2</td><td>Remove function calls from templates</td><td>Performance</td><td><span class="badge high">High</span></td></tr>
+      <tr><td>3</td><td>Add <code>OnPush</code> to all dumb components</td><td>Performance</td><td><span class="badge high">High</span></td></tr>
+      <tr><td>4</td><td>Lazy-load all feature routes</td><td>Performance</td><td><span class="badge high">High</span></td></tr>
+      <tr><td>5</td><td>Add <code>trackBy</code> to all *ngFor</td><td>Performance</td><td><span class="badge med">Med</span></td></tr>
+      <tr><td>6</td><td>ESLint + Prettier + Husky</td><td>Maintainability</td><td><span class="badge med">Med</span></td></tr>
+      <tr><td>7</td><td>Replace impure pipes with pure pipes</td><td>Performance</td><td><span class="badge med">Med</span></td></tr>
+      <tr><td>8</td><td>Bundle analysis (source-map-explorer)</td><td>Performance</td><td><span class="badge low">Diagnostic</span></td></tr>
+    </table>
+  </section>
+
+  <!-- RECALL -->
+  <section id="recall">
+    <h2>Active Recall</h2>
+    <p style="color:var(--muted);font-size:13px;">Click to reveal answers.</p>
+    <div class="recall-grid">
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">What's wrong with calling a function in an Angular template?</div>
+        <div class="rc-a">The function runs on every change detection cycle — potentially 60+ times per second. Fix: compute in <code>ngOnInit</code> and store in a property, use a pure pipe, or use <code>computed()</code> signal.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">You use OnPush but the component doesn't update after mutating an @Input object. Why?</div>
+        <div class="rc-a">OnPush checks reference equality. Mutating <code>user.name = 'x'</code> keeps the same object reference — Angular sees no change. Fix: always pass a new object: <code>this.user = { ...this.user, name: 'x' }</code>.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">Pure pipe vs impure pipe — when does each re-run?</div>
+        <div class="rc-a">Pure pipe: only when input reference changes (memoized — very fast). Impure pipe: every change detection cycle (expensive). Default is pure. Use impure only when the pipe needs to observe internal array/object mutations — which is a code smell anyway.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">What does <code>trackBy</code> in *ngFor do, and when must you use it?</div>
+        <div class="rc-a">Tells Angular how to identify each item across renders. Without it: any array update destroys and recreates all DOM nodes. With it: Angular reuses DOM nodes for unchanged items. Use whenever a list of 20+ items is refreshed from the server.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">What does <code>"strict": true</code> in tsconfig enable, and what's the #1 bug it prevents?</div>
+        <div class="rc-a">Enables strictNullChecks, noImplicitAny, strictPropertyInitialization, strictFunctionTypes. #1 bug: strictNullChecks prevents "Cannot read property of undefined/null" crashes — forces you to handle null/undefined at compile time, not runtime.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">What is the Rule of Three for abstraction?</div>
+        <div class="rc-a">Don't abstract until you've seen the same pattern three times. First time: write it. Second time: note the duplication. Third time: extract the abstraction. This prevents premature abstractions that are wrong because you didn't have enough context yet.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">How are Signals more granular than OnPush for change detection?</div>
+        <div class="rc-a">OnPush: when any input changes, the entire component template re-evaluates. Signals: only the specific DOM binding that reads the changed signal updates — other bindings in the same component are untouched. Signals are node-level; OnPush is component-level.</div>
+      </div>
+      <div class="rc" onclick="this.classList.toggle('open')">
+        <div class="rc-q">Name 3 Angular technical debt indicators in a codebase.</div>
+        <div class="rc-a">1. Subscriptions without <code>takeUntilDestroyed()</code> or async pipe (memory leaks). 2. <code>any</code> in function signatures (type safety gone). 3. Nested ternaries in templates (move logic to class). Also: 500+ line services, copy-pasted blocks across 3+ components.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function toggleTheme(){
+  var d=document.documentElement;
+  var t=d.getAttribute('data-theme')==='dark'?'light':'dark';
+  d.setAttribute('data-theme',t);
+  try{localStorage.setItem('ts20-theme',t);}catch(e){}
+}
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      document.querySelectorAll('.nav-s').forEach(function(l){
+        l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id);
+      });
+    }
+  });
+},{threshold:.25});
+document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+</script>
+</body>
+</html>

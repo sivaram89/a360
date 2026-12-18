@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angular Abstract Class Pattern: 12 Use Cases</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-code: #f8f8f8;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --accent-primary: #7c3aed;
+            --success: #10a937;
+            --warning: #d97706;
+            --error: #dc2626;
+            --info: #0284c7;
+            --code-bg: #f8f8f8;
+            --code-text: #1a1a1a;
+            --highlight-bg: #ede9fe;
+            --highlight-text: #5b21b6;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg-primary: #1a1a1a;
+                --bg-secondary: #2d2d2d;
+                --bg-code: #252525;
+                --text-primary: #e8e8e8;
+                --text-secondary: #b0b0b0;
+                --border-color: #404040;
+                --accent-primary: #a78bfa;
+                --success: #34d399;
+                --warning: #fbbf24;
+                --error: #f87171;
+                --info: #38bdf8;
+                --code-bg: #252525;
+                --code-text: #e8e8e8;
+                --highlight-bg: #4c1d95;
+                --highlight-text: #ddd6fe;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-code: #252525;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --border-color: #404040;
+            --accent-primary: #a78bfa;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --error: #f87171;
+            --info: #38bdf8;
+            --code-bg: #252525;
+            --code-text: #e8e8e8;
+            --highlight-bg: #4c1d95;
+            --highlight-text: #ddd6fe;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Geist', -apple-system, sans-serif;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        h1 { font-size: 1.9em; font-weight: 700; margin-bottom: 5px; }
+        .subtitle { color: var(--text-secondary); font-size: 0.95em; }
+
+        h2 {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 35px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--accent-primary);
+            padding-left: 12px;
+        }
+
+        h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-top: 22px;
+            margin-bottom: 8px;
+            color: var(--accent-primary);
+        }
+
+        p { margin-bottom: 10px; }
+        ul, ol { margin-left: 20px; margin-bottom: 10px; }
+        li { margin-bottom: 4px; }
+
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88em;
+            color: var(--accent-primary);
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 8px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
+        }
+
+        .code-block code {
+            color: var(--code-text);
+            background: transparent;
+            padding: 0;
+            display: block;
+            white-space: pre;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            font-size: 0.92em;
+        }
+
+        th {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            border: 1px solid var(--border-color);
+            padding: 8px 10px;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background: var(--bg-primary); }
+
+        .use-case {
+            margin: 20px 0;
+            padding: 15px 18px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-primary);
+        }
+
+        .use-case-title {
+            font-weight: 700;
+            font-size: 1.05em;
+            color: var(--accent-primary);
+            margin-bottom: 8px;
+        }
+
+        .problem-tag {
+            color: var(--warning);
+            font-weight: 600;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        .summary {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid var(--accent-primary);
+        }
+
+        .summary h3 {
+            color: var(--highlight-text);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .mindmap {
+            background: var(--highlight-bg);
+            color: var(--highlight-text);
+            padding: 10px 14px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .mindmap strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+
+        .bad, .good {
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .bad {
+            background: var(--bg-primary);
+            border: 1px solid var(--error);
+        }
+
+        .bad::before {
+            content: "❌ WITHOUT ABSTRACT CLASS";
+            display: block;
+            color: var(--error);
+            font-weight: 600;
+            font-size: 0.75em;
+            margin-bottom: 6px;
+        }
+
+        .good {
+            background: var(--bg-primary);
+            border: 1px solid var(--success);
+        }
+
+        .good::before {
+            content: "✅ WITH ABSTRACT CLASS";
+            display: block;
+            color: var(--success);
+            font-weight: 600;
+            font-size: 0.75em;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>Angular Abstract Class Pattern</h1>
+    <p class="subtitle">The "one contract, many implementations" pattern. 8 practical use cases with simple code.</p>
+</header>
+
+<!-- INTRO / MENTAL MODEL -->
+<div class="summary">
+    <h3>📌 What Is It? (Simple Definition)</h3>
+    <p>An <strong>abstract class</strong> defines a <em>contract</em> — what methods must exist — WITHOUT providing actual code.</p>
+    <p>Multiple <strong>concrete classes</strong> implement it differently. Angular DI picks which one to use.</p>
+
+    <p><strong>Mental Model:</strong></p>
+    <ul>
+        <li><strong>Abstract class</strong> = the "shape" / interface</li>
+        <li><strong>Concrete class</strong> = actual behavior</li>
+        <li><strong>DI (providers)</strong> = which one to use here</li>
+    </ul>
+    <p>Component asks for abstract → Angular gives concrete → Component doesn't care which. 🎯</p>
+</div>
+
+<!-- THE 4 STEPS -->
+<h2>The 4-Step Pattern (Same for Every Use Case)</h2>
+
+<div class="code-block"><code>// STEP 1: Define the contract (abstract class)
+export abstract class MyService {
+  abstract doSomething(): void;
+}
+
+// STEP 2: Concrete implementation A
+@Injectable()
+export class ImplementationA implements MyService {
+  doSomething() { /* version A */ }
+}
+
+// STEP 3: Concrete implementation B
+@Injectable()
+export class ImplementationB implements MyService {
+  doSomething() { /* version B */ }
+}
+
+// STEP 4: Register which one to use (in providers)
+providers: [{ provide: MyService, useClass: ImplementationA }]
+
+// USAGE (component/other services never change)
+export class MyComponent {
+  private svc = inject(MyService); // gets whatever was registered
+  ngOnInit() { this.svc.doSomething(); }
+}</code></div>
+
+<div class="mindmap">
+    <strong>🧠 Simple Rule:</strong>
+    Use abstract classes when the <strong>same operation</strong> needs <strong>different implementations</strong> based on context (platform, environment, tests, user tier, region, feature flag).
+</div>
+
+<!-- ==================== USE CASES ==================== -->
+<h2>8 Practical Use Cases</h2>
+
+<!-- USE CASE 1 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 1: Platform-Specific (Browser vs Server — SSR)</div>
+    <div class="problem-tag">Problem:</div>
+    <p><code>localStorage</code> exists in browser but not on server → SSR crash.</p>
+
+    <div class="code-block"><code>// Contract
+export abstract class StorageService {
+  abstract get(key: string): string | null;
+  abstract set(key: string, value: string): void;
+}
+
+// Browser version
+@Injectable()
+export class BrowserStorage implements StorageService {
+  get(key: string) { return localStorage.getItem(key); }
+  set(k: string, v: string) { localStorage.setItem(k, v); }
+}
+
+// Server version (safe no-op)
+@Injectable()
+export class ServerStorage implements StorageService {
+  get() { return null; }
+  set() {}
+}
+
+// Register per platform
+// app.config.ts:        useClass: BrowserStorage
+// app.config.server.ts: useClass: ServerStorage
+
+// Component doesn't know or care
+export class Theme {
+  private storage = inject(StorageService);
+  saveTheme() { this.storage.set('theme', 'dark'); }
+}</code></div>
+</div>
+
+<!-- USE CASE 2 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 2: Mock for Testing</div>
+    <div class="problem-tag">Problem:</div>
+    <p>Tests shouldn't hit real APIs. Need fake service.</p>
+
+    <div class="code-block"><code>// Contract
+export abstract class UserService {
+  abstract getUser(): Observable&lt;User&gt;;
+}
+
+// Real (prod)
+@Injectable()
+export class ApiUserService implements UserService {
+  private http = inject(HttpClient);
+  getUser() { return this.http.get&lt;User&gt;('/api/user'); }
+}
+
+// Mock (tests)
+@Injectable()
+export class MockUserService implements UserService {
+  getUser() { return of({ id: 1, name: 'Test' }); }
+}
+
+// Prod: { provide: UserService, useClass: ApiUserService }
+// Test: { provide: UserService, useClass: MockUserService }</code></div>
+</div>
+
+<!-- USE CASE 3 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 3: Logger by Environment (Dev / Prod / Test)</div>
+
+    <div class="code-block"><code>export abstract class Logger {
+  abstract log(msg: string): void;
+  abstract error(msg: string, err?: any): void;
+}
+
+// Dev - verbose console
+@Injectable()
+export class ConsoleLogger implements Logger {
+  log(msg: string) { console.log('[DEV]', msg); }
+  error(msg: string, err?: any) { console.error(msg, err); }
+}
+
+// Prod - Sentry only
+@Injectable()
+export class SentryLogger implements Logger {
+  log() {} // skip debug
+  error(msg: string, err?: any) { Sentry.captureException(err); }
+}
+
+// Test - silent
+@Injectable()
+export class NoopLogger implements Logger {
+  log() {} error() {}
+}
+
+// Register based on environment
+providers: [{
+  provide: Logger,
+  useClass: environment.production ? SentryLogger : ConsoleLogger
+}]</code></div>
+</div>
+
+<!-- USE CASE 4 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 4: Payment Strategy (Stripe / PayPal / Razorpay)</div>
+
+    <div class="code-block"><code>export abstract class PaymentService {
+  abstract charge(amount: number, token: string): Observable&lt;Receipt&gt;;
+  abstract refund(id: string): Observable&lt;boolean&gt;;
+}
+
+@Injectable() class StripePayment implements PaymentService { /* Stripe */ }
+@Injectable() class PayPalPayment implements PaymentService { /* PayPal */ }
+@Injectable() class RazorpayPayment implements PaymentService { /* Razorpay */ }
+
+// Choose based on region
+providers: [{
+  provide: PaymentService,
+  useFactory: () =&gt; {
+    const region = inject(RegionService).current;
+    if (region === 'IN') return new RazorpayPayment();
+    if (region === 'US') return new StripePayment();
+    return new PayPalPayment();
+  }
+}]
+
+// Checkout component - one line
+this.payment.charge(99, token);</code></div>
+</div>
+
+<!-- USE CASE 5 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 5: Notification Channel (Email / SMS / Push)</div>
+
+    <div class="code-block"><code>export abstract class NotificationService {
+  abstract send(to: string, msg: string): Observable&lt;void&gt;;
+}
+
+@Injectable() class EmailNotification implements NotificationService {
+  send(to: string, msg: string) { /* SMTP */ }
+}
+
+@Injectable() class SmsNotification implements NotificationService {
+  send(to: string, msg: string) { /* Twilio */ }
+}
+
+@Injectable() class PushNotification implements NotificationService {
+  send(to: string, msg: string) { /* Firebase */ }
+}
+
+// Based on user preference
+providers: [{
+  provide: NotificationService,
+  useFactory: () =&gt; {
+    const pref = inject(UserPrefService).channel;
+    return pref === 'sms' ? new SmsNotification() :
+           pref === 'push' ? new PushNotification() :
+           new EmailNotification();
+  }
+}]</code></div>
+</div>
+
+<!-- USE CASE 6 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 6: Analytics (Google / Mixpanel / Segment / Server)</div>
+
+    <div class="code-block"><code>export abstract class Analytics {
+  abstract trackEvent(name: string, data?: any): void;
+}
+
+@Injectable() class GoogleAnalytics implements Analytics {
+  trackEvent(name: string, data?: any) { gtag('event', name, data); }
+}
+
+@Injectable() class MixpanelAnalytics implements Analytics {
+  trackEvent(name: string, data?: any) { mixpanel.track(name, data); }
+}
+
+@Injectable() class ServerAnalytics implements Analytics {
+  trackEvent(name: string) { /* log to server file */ }
+}
+
+// Component
+this.analytics.trackEvent('purchase', { amount: 99 });
+// Doesn't know which service is running underneath</code></div>
+</div>
+
+<!-- USE CASE 7 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 7: Translation Service (Different i18n Providers)</div>
+
+    <div class="code-block"><code>export abstract class TranslationService {
+  abstract translate(key: string, params?: any): string;
+  abstract setLang(lang: string): void;
+}
+
+@Injectable() class NgxTranslate implements TranslationService {
+  translate(key: string, params?: any) { /* ngx-translate */ }
+  setLang(lang: string) { /* ngx set */ }
+}
+
+@Injectable() class TranslocoService implements TranslationService {
+  translate(key: string, params?: any) { /* transloco */ }
+  setLang(lang: string) { /* transloco set */ }
+}
+
+// Swap library without touching components
+providers: [{ provide: TranslationService, useClass: NgxTranslate }]
+
+// Component
+{{ t.translate('welcome') }}</code></div>
+</div>
+
+<!-- USE CASE 8 -->
+<div class="use-case">
+    <div class="use-case-title">Use Case 8: Auth Provider (Local / OAuth / SSO / SAML)</div>
+
+    <div class="code-block"><code>export abstract class AuthService {
+  abstract login(creds: any): Observable&lt;User&gt;;
+  abstract logout(): Observable&lt;void&gt;;
+  abstract getToken(): string | null;
+}
+
+@Injectable() class LocalAuth implements AuthService {
+  login(creds: any) { /* POST /login with password */ }
+  logout() { /* clear cookie */ }
+  getToken() { return localStorage.getItem('jwt'); }
+}
+
+@Injectable() class OAuthAuth implements AuthService {
+  login() { /* redirect to OAuth provider */ }
+  logout() { /* OAuth logout endpoint */ }
+  getToken() { /* from OAuth session */ }
+}
+
+@Injectable() class SamlAuth implements AuthService {
+  login() { /* SAML redirect */ }
+  logout() { /* SAML logout */ }
+  getToken() { /* SAML assertion */ }
+}
+
+// Enterprise config
+providers: [{
+  provide: AuthService,
+  useFactory: () =&gt; {
+    const config = inject(TenantConfig);
+    if (config.ssoEnabled) return new SamlAuth();
+    if (config.oauthEnabled) return new OAuthAuth();
+    return new LocalAuth();
+  }
+}]</code></div>
+</div>
+
+<!-- ==================== BEFORE/AFTER COMPARISON ==================== -->
+<h2>Why Not Just Use if/else?</h2>
+
+<div class="grid-2">
+    <div class="bad">
+        <div class="code-block"><code>// Every component has conditions
+export class Component {
+  save() {
+    if (isPlatformBrowser()) {
+      localStorage.setItem(...);
+    } else {
+      // do nothing on server
+    }
+
+    if (environment.production) {
+      sentry.log(...);
+    } else {
+      console.log(...);
+    }
+  }
+}
+// - Messy
+// - Duplicated in 50 components
+// - Hard to test</code></div>
+    </div>
+    <div class="good">
+        <div class="code-block"><code>// Component is clean
+export class Component {
+  private storage = inject(StorageService);
+  private logger = inject(Logger);
+
+  save() {
+    this.storage.set(...);
+    this.logger.log(...);
+  }
+}
+// - No conditions
+// - No duplication
+// - Easy to test (mock)
+// - Angular picks impl</code></div>
+    </div>
+</div>
+
+<!-- ==================== BENEFITS TABLE ==================== -->
+<h2>🎯 Benefits Summary</h2>
+
+<table>
+    <tr>
+        <th>Benefit</th>
+        <th>Impact</th>
+    </tr>
+    <tr>
+        <td><strong>Loose coupling</strong></td>
+        <td>Component doesn't know which implementation runs</td>
+    </tr>
+    <tr>
+        <td><strong>Testable</strong></td>
+        <td>Swap real service with mock in tests trivially</td>
+    </tr>
+    <tr>
+        <td><strong>Environment-flexible</strong></td>
+        <td>Dev vs Prod vs Server = different impl, same code</td>
+    </tr>
+    <tr>
+        <td><strong>Feature toggles</strong></td>
+        <td>A/B testing, gradual rollouts via DI switch</td>
+    </tr>
+    <tr>
+        <td><strong>Multi-tenant</strong></td>
+        <td>Different tenants get different implementations</td>
+    </tr>
+    <tr>
+        <td><strong>Cleaner code</strong></td>
+        <td>No <code>if (isPlatformBrowser())</code> or environment checks scattered</td>
+    </tr>
+    <tr>
+        <td><strong>Refactor-safe</strong></td>
+        <td>Change 3rd-party libs (e.g., Stripe → Razorpay) without touching components</td>
+    </tr>
+    <tr>
+        <td><strong>Type-safe</strong></td>
+        <td>Abstract class enforces implementations to match contract</td>
+    </tr>
+</table>
+
+<!-- ==================== ABSTRACT VS INTERFACE ==================== -->
+<h2>Abstract Class vs Interface (Why Abstract?)</h2>
+
+<table>
+    <tr>
+        <th></th>
+        <th>Interface</th>
+        <th>Abstract Class</th>
+    </tr>
+    <tr>
+        <td><strong>Runtime</strong></td>
+        <td>❌ Erased at compile</td>
+        <td>✅ Exists at runtime</td>
+    </tr>
+    <tr>
+        <td><strong>Can be DI token</strong></td>
+        <td>❌ No (or need InjectionToken)</td>
+        <td>✅ Yes, directly</td>
+    </tr>
+    <tr>
+        <td><strong>Can have shared code</strong></td>
+        <td>❌ No</td>
+        <td>✅ Yes (helper methods)</td>
+    </tr>
+    <tr>
+        <td><strong>Angular DI friendly</strong></td>
+        <td>❌ Need InjectionToken wrapper</td>
+        <td>✅ Directly usable</td>
+    </tr>
+</table>
+
+<div class="mindmap">
+    <strong>🧠 Why Abstract Class Wins in Angular:</strong>
+    Angular DI needs a runtime token. Interfaces disappear at runtime. Abstract classes STAY at runtime → can be used as tokens directly. That's why Angular examples always use abstract classes, not interfaces.
+</div>
+
+<!-- ==================== WHEN NOT TO USE ==================== -->
+<h2>When NOT to Use Abstract Class Pattern</h2>
+
+<ul>
+    <li>❌ Single implementation, never changes → just use a regular class</li>
+    <li>❌ Simple utility (date format, math) → just use a function or static class</li>
+    <li>❌ Only 1 environment, 1 tenant, 1 test scenario → overkill</li>
+    <li>❌ Contract keeps changing wildly → refactor first, abstract later</li>
+</ul>
+
+<div class="summary">
+    <h3>🎯 Rule of Thumb</h3>
+    <p>Use abstract class when:</p>
+    <ol>
+        <li>The <strong>same operation</strong> exists multiple ways (email vs SMS)</li>
+        <li>You need to <strong>swap</strong> based on context (platform, env, tenant, region)</li>
+        <li>You want <strong>testable</strong> mocks</li>
+        <li>You want <strong>components to stay clean</strong> (no if/else)</li>
+    </ol>
+</div>
+
+<!-- ==================== QUICK CHEAT SHEET ==================== -->
+<h2>Cheat Sheet</h2>
+
+<div class="summary">
+    <h3>The 4-Step Recipe</h3>
+    <ol>
+        <li><strong>Define</strong> <code>abstract class MyService</code> with abstract methods</li>
+        <li><strong>Implement</strong> concrete classes that <code>implements MyService</code></li>
+        <li><strong>Register</strong> which concrete class via <code>{ provide: MyService, useClass: X }</code></li>
+        <li><strong>Inject</strong> the abstract in components — they don't care which concrete runs</li>
+    </ol>
+</div>
+
+<h3>Common Provider Patterns</h3>
+<div class="code-block"><code>// Static choice
+{ provide: MyService, useClass: ImplementationA }
+
+// Environment-based
+{ provide: MyService,
+  useClass: environment.production ? ProdImpl : DevImpl }
+
+// Runtime factory
+{ provide: MyService,
+  useFactory: () =&gt; {
+    const config = inject(ConfigService);
+    return config.useNew ? new NewImpl() : new OldImpl();
+  }}
+
+// Platform-specific (browser vs server)
+// app.config.ts:        useClass: BrowserImpl
+// app.config.server.ts: useClass: ServerImpl</code></div>
+
+</div>
+</body>
+</html>

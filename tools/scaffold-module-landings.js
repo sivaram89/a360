@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const APP = '../../../Angular360/a360/src/app/features/';
+const APP = path.join(__dirname, '..', 'src', 'app', 'features').replace(/\\/g, '/') + '/';
 const TPL_DIR = APP + '04-templates/';
 
 const MODULES = [

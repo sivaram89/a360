@@ -1,10 +1,16 @@
 import { Routes } from '@angular/router';
 import { TOPICS } from './core/topics';
+import { LOCAL_ROUTES } from './local/local';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'javascript' },
 
   // Built modules (real components, lazy-loaded).
+  {
+    path: 'typescript',
+    loadChildren: () =>
+      import('./features/01-typescript/typescript.routes').then((m) => m.TYPESCRIPT_ROUTES),
+  },
   {
     path: 'javascript',
     loadComponent: () =>
@@ -45,6 +51,8 @@ export const routes: Routes = [
         (m) => m.BEST_PRACTICES_ROUTES,
       ),
   },
+  // Local-only modules (empty unless built with the `local` configuration).
+  ...LOCAL_ROUTES,
 
   // Every not-yet-built topic → the shared placeholder page.
   // `data.topic` is bound to the component's `topic` input via

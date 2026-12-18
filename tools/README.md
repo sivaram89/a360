@@ -28,3 +28,15 @@ source file to its module, route base, slug and page number.
 
 > After a run, restart `ng serve`: the folders are recreated, which the file watcher
 > does not always follow.
+
+## Where the source docs are read from
+
+The scripts use paths relative to this repo. The source html docs live outside it:
+set `A360_DOCS_SRC` to their folder, or keep them in a sibling folder `Claude_Chat/Complete`.
+
+```bash
+A360_DOCS_SRC="../somewhere/Complete" node tools/port-reference-docs.js --dry
+```
+
+Newer docs (TypeScript, project case studies) do not go through the porter at all — they are
+plain html files in `public/reference/`, shown by `shared/components/doc-frame`.

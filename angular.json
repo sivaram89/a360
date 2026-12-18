@@ -53,6 +53,17 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "local": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/app/local/local.ts",
+                  "with": "src/app/local/local.private.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -65,6 +76,9 @@
             },
             "development": {
               "buildTarget": "a360:build:development"
+            },
+            "local": {
+              "buildTarget": "a360:build:local"
             }
           },
           "defaultConfiguration": "development"

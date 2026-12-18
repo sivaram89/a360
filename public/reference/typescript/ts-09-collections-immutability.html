@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS-09: Collections & Immutability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var s=localStorage.getItem('ts09-theme');var sys=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',s||sys);}catch(e){}})();
+</script>
+<style>
+:root{
+  --bg:#F5F4F0;--surface:#FFFFFF;--surface-2:#EDECEA;--border:#E0DDDA;
+  --text:#1C1917;--text-2:#57534E;--text-3:#A8A29E;
+  --accent:#2563EB;--accent-light:#EFF6FF;
+  --sidebar-bg:#ECEAE5;--code-bg:#1B1A2A;
+  --ok:#16A34A;--err:#DC2626;--warn:#D97706;
+  --tc:#166534;--tc-bg:#DCFCE7;--tr:#854D0E;--tr-bg:#FEF9C3;
+  --ts:#991B1B;--ts-bg:#FEE2E2;--td:#5B21B6;--td-bg:#EDE9FE;
+  --ng:#9f1239;--ng-bg:#fee2e2;
+}
+[data-theme="dark"]{
+  --bg:#111019;--surface:#1C1B2A;--surface-2:#252435;--border:#322F48;
+  --text:#E4E3F2;--text-2:#A39FC0;--text-3:#6B6888;
+  --accent:#7C9EFF;--accent-light:#1C2240;
+  --sidebar-bg:#0E0D17;--code-bg:#13121E;
+  --ok:#4ADE80;--err:#F87171;--warn:#FCD34D;
+  --tc:#86EFAC;--tc-bg:#14532D;--tr:#FDE68A;--tr-bg:#713F12;
+  --ts:#FCA5A5;--ts-bg:#7F1D1D;--td:#D8B4FE;--td-bg:#3B0764;
+  --ng:#fda4af;--ng-bg:#500724;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.68;display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{width:248px;min-width:248px;flex-shrink:0;background:var(--sidebar-bg);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column}
+.sb-inner{flex:1;padding:1.5rem 0 1rem}
+.sb-brand{padding:0 1.2rem 1.2rem;border-bottom:1px solid var(--border);margin-bottom:.75rem}
+.sb-eye{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.3rem}
+.sb-title{font-family:'Syne',sans-serif;font-size:.97rem;font-weight:700;color:var(--text);line-height:1.3}
+.nav-h{padding:.28rem 1.2rem;font-size:.8rem;font-weight:500;color:var(--text-2);text-decoration:none;display:block;border-left:2px solid transparent;transition:color .12s,background .12s;line-height:1.4}
+.nav-h:hover{color:var(--text);background:var(--surface)}
+.nav-h.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-light);font-weight:600}
+.nav-s{padding:.2rem 1.2rem .2rem 2.1rem;font-size:.74rem;color:var(--text-3);text-decoration:none;display:block;border-left:2px solid transparent;transition:color .12s;line-height:1.4}
+.nav-s:hover{color:var(--text-2)}
+.nav-s.active{color:var(--accent);border-left-color:var(--accent)}
+.sb-footer{padding:.9rem 1.2rem;border-top:1px solid var(--border)}
+.theme-btn{width:100%;padding:.45rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text-2);font-size:.8rem;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:.5rem;transition:all .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── MOBILE ── */
+.mob-bar{display:none;position:fixed;top:0;left:0;right:0;background:var(--sidebar-bg);border-bottom:1px solid var(--border);padding:.7rem 1rem;align-items:center;gap:.75rem;z-index:200}
+.hamburger{background:none;border:1px solid var(--border);border-radius:6px;padding:.35rem .5rem;cursor:pointer;color:var(--text-2);font-size:.95rem;line-height:1}
+.mob-title{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:var(--text)}
+.mob-theme{margin-left:auto;background:none;border:1px solid var(--border);border-radius:6px;padding:.3rem .48rem;cursor:pointer;font-size:.88rem;line-height:1}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:150}
+.overlay.open{display:block}
+
+/* ── MAIN ── */
+.main{flex:1;min-width:0;padding:2.5rem 3rem 5rem;max-width:820px}
+
+/* ── TYPOGRAPHY ── */
+h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;line-height:1.15;text-wrap:balance;color:var(--text);margin-bottom:.4rem}
+h2{font-family:'Syne',sans-serif;font-size:1.28rem;font-weight:700;line-height:1.2;text-wrap:balance;margin:2.8rem 0 1rem;padding-bottom:.55rem;border-bottom:2px solid var(--accent);color:var(--text);scroll-margin-top:1.5rem}
+h3{font-family:'Syne',sans-serif;font-size:1.03rem;font-weight:700;margin:1.8rem 0 .65rem;color:var(--text);scroll-margin-top:1.5rem}
+h4{font-size:.9rem;font-weight:600;margin:1.2rem 0 .45rem;color:var(--text-2)}
+p{margin-bottom:.85rem;color:var(--text-2)}
+strong{color:var(--text);font-weight:600}
+ul,ol{color:var(--text-2);padding-left:1.4rem;margin-bottom:.9rem}
+li{margin-bottom:.25rem}
+a{color:var(--accent)}
+
+/* ── CODE ── */
+code{font-family:'JetBrains Mono','Fira Code',monospace;font-size:.82em;background:var(--surface-2);color:var(--accent);padding:.1em .38em;border-radius:4px;border:1px solid var(--border)}
+pre code{background:none;color:inherit;padding:0;border:none;font-size:inherit;border-radius:0}
+pre{margin:.8rem 0 1.4rem;border-radius:10px;overflow-x:auto;border:1px solid rgba(127,127,127,.12);background:var(--code-bg)!important}
+pre>code{font-family:'JetBrains Mono','Fira Code',monospace;font-size:.82rem;line-height:1.72;padding:1.1rem 1.3rem;display:block}
+
+/* ── HLJS Catppuccin Mocha ── */
+.hljs{background:var(--code-bg)!important;color:#cdd6f4}
+.hljs-comment,.hljs-quote{color:#6c7086;font-style:italic}
+.hljs-keyword,.hljs-selector-tag{color:#cba6f7;font-weight:500}
+.hljs-string,.hljs-addition{color:#a6e3a1}
+.hljs-number,.hljs-literal{color:#fab387}
+.hljs-title,.hljs-title.function_{color:#89b4fa}
+.hljs-title.class_{color:#f9e2af}
+.hljs-type,.hljs-built_in{color:#f9e2af}
+.hljs-operator{color:#89dceb}
+.hljs-meta{color:#f5c2e7}
+.hljs-deletion{color:#f38ba8}
+.hljs-attr{color:#89dceb}
+
+/* ── BADGES ── */
+.badge{display:inline-block;font-size:.67rem;font-weight:700;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:.16em .5em;border-radius:100px;white-space:nowrap;vertical-align:middle}
+.b-c{background:var(--tc-bg);color:var(--tc)}
+.b-r{background:var(--tr-bg);color:var(--tr)}
+.b-sh{background:var(--ts-bg);color:var(--ts)}
+.b-dp{background:var(--td-bg);color:var(--td)}
+.b-ng{background:var(--ng-bg);color:var(--ng)}
+
+/* ── CALLOUT ── */
+.callout{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:.85rem 1.1rem;margin:.9rem 0 1.3rem}
+.callout.warn{border-left-color:var(--warn)}
+.callout.danger{border-left-color:var(--err)}
+.callout p{margin:0;font-size:.9rem}
+.callout p+p{margin-top:.4rem}
+.cl{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin-bottom:.28rem}
+.callout.warn .cl{color:var(--warn)}
+.callout.danger .cl{color:var(--err)}
+
+/* ── COMPARE ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:.9rem 0 1.3rem}
+.cmp>div{min-width:0}
+.cmp-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:.36rem .8rem;border-radius:6px 6px 0 0}
+.cmp-bad .cmp-label{background:var(--ts-bg);color:var(--ts)}
+.cmp-good .cmp-label{background:var(--tc-bg);color:var(--tc)}
+.cmp pre{margin:0;border-radius:0 0 10px 10px}
+@media(max-width:600px){.cmp{grid-template-columns:1fr}}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;margin:.9rem 0 1.3rem;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+thead{background:var(--surface-2)}
+th{text-align:left;padding:.58rem .85rem;font-size:.69rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.55rem .85rem;border-bottom:1px solid var(--border);color:var(--text-2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface-2)}
+td code{font-size:.78em}
+.ok{color:var(--ok);font-weight:600}
+.er{color:var(--err);font-weight:600}
+
+/* ── ANALOGY ── */
+.analogy{background:var(--surface-2);border-radius:8px;padding:.8rem 1.05rem;margin:.55rem 0 1.1rem;font-size:.9rem;color:var(--text-2);border-left:3px solid var(--border)}
+
+/* ── RECALL ── */
+.recall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:.65rem;margin:.9rem 0 1.3rem}
+.recall-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.85rem .95rem;cursor:pointer;transition:border-color .15s,box-shadow .15s;user-select:none}
+.recall-item:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+.recall-q{font-size:.87rem;color:var(--text);font-weight:500;margin-bottom:.32rem}
+.recall-a{font-size:.82rem;color:var(--text-2);display:none;margin-top:.42rem;padding-top:.42rem;border-top:1px solid var(--border);line-height:1.58}
+.recall-item.open .recall-a{display:block}
+.recall-n{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--text-3);margin-bottom:.26rem}
+
+/* ── QUICK REF ── */
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.55rem;margin:.9rem 0 1.3rem}
+.qr-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.65rem .85rem}
+.qr-term{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:500;color:var(--accent);margin-bottom:.22rem}
+.qr-desc{font-size:.76rem;color:var(--text-2);line-height:1.5}
+
+/* ── PAGE HEADER ── */
+.ph{padding-bottom:1.5rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.eyebrow{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.45rem}
+.subtitle{font-size:.96rem;color:var(--text-2);margin:.25rem 0 0;max-width:58ch}
+
+/* ── MOBILE LAYOUT ── */
+@media(max-width:768px){
+  body{display:block}
+  .sidebar{position:fixed;left:-248px;top:0;height:100vh;z-index:160;transition:left .25s ease}
+  .sidebar.open{left:0;box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  .mob-bar{display:flex}
+  .main{padding:4.5rem 1.2rem 3rem;max-width:100%}
+  h1{font-size:1.6rem}
+  h2{font-size:1.15rem}
+}
+@media(min-width:769px){.mob-bar{display:none}}
+</style>
+</head>
+<body>
+
+<!-- Mobile bar -->
+<div class="mob-bar">
+  <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+  <span class="mob-title">TS-09 · Collections & Immutability</span>
+  <button class="mob-theme" onclick="toggleTheme()" id="mobThemeBtn" aria-label="Toggle theme">🌙</button>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar" aria-label="Page sections">
+  <div class="sb-inner">
+    <div class="sb-brand">
+      <div class="sb-eye">TS-09 · Architect Depth</div>
+      <div class="sb-title">Collections &amp;<br>Immutability</div>
+    </div>
+
+    <a href="#why" class="nav-h">The Problem</a>
+    <a href="#const" class="nav-h">const ≠ Immutable</a>
+    <a href="#tools" class="nav-h">TS Immutability Tools</a>
+    <a href="#readonly" class="nav-s">readonly modifier</a>
+    <a href="#readonly-t" class="nav-s">Readonly&lt;T&gt;</a>
+    <a href="#readonly-arr" class="nav-s">readonly T[]</a>
+    <a href="#as-const" class="nav-s">as const</a>
+    <a href="#deep-readonly" class="nav-s">DeepReadonly&lt;T&gt;</a>
+    <a href="#collections" class="nav-h">Collections</a>
+    <a href="#record" class="nav-s">Record&lt;K,V&gt;</a>
+    <a href="#map-set" class="nav-s">Map vs Record</a>
+    <a href="#angular" class="nav-h">Angular Patterns</a>
+    <a href="#onpush" class="nav-s">OnPush + Immutability</a>
+    <a href="#ngrx" class="nav-s">NgRx Reducers</a>
+    <a href="#immer" class="nav-s">Immer</a>
+    <a href="#mistakes" class="nav-h">Common Mistakes</a>
+    <a href="#qr" class="nav-h">Quick Reference</a>
+    <a href="#recall" class="nav-h">Active Recall</a>
+  </div>
+  <div class="sb-footer">
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span id="themeIcon">🌙</span>
+      <span id="themeLabel">Dark mode</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<div class="ph">
+  <div class="eyebrow">TS-09 · Architect Depth</div>
+  <h1>Collections &amp; Immutability</h1>
+  <p class="subtitle">Why mutation is the enemy of predictable Angular apps — and the TypeScript tools that enforce correctness at compile time.</p>
+</div>
+
+<!-- §1 THE PROBLEM -->
+<section id="why">
+  <h2>The Core Problem — Why Immutability Matters</h2>
+  <p>In a large Angular app, multiple components share the same state objects. Without immutability discipline:</p>
+  <ul>
+    <li><strong>Mutations cause ghost bugs</strong> — A component mutates a shared object. Another renders stale data. No error thrown.</li>
+    <li><strong>OnPush breaks silently</strong> — Angular's most important perf strategy can't detect mutations. Same reference = no re-render.</li>
+    <li><strong>NgRx state becomes unpredictable</strong> — Reducers that mutate state break time-travel, replay, and DevTools.</li>
+    <li><strong>Debugging becomes archaeology</strong> — "Who changed this?" with no trace.</li>
+  </ul>
+  <div class="callout">
+    <div class="cl">Architect Insight</div>
+    <p>Immutability is not about performance overhead — it's about <strong>making illegal state changes unrepresentable</strong>. When a function can't mutate its input, you can reason about it in isolation. This is the foundation of reactive Angular architecture.</p>
+  </div>
+</section>
+
+<!-- §2 const ≠ IMMUTABLE -->
+<section id="const">
+  <h2>The #1 Misconception: <code>const</code> ≠ Immutable</h2>
+  <p><code>const</code> only prevents <em>variable reassignment</em>. Properties remain fully mutable.</p>
+
+  <div class="cmp">
+    <div class="cmp-bad">
+      <div class="cmp-label">Wrong mental model</div>
+      <pre><code class="language-typescript">const user = { name: "Siva", role: "admin" }
+
+user.name = "Ram"   // ✅ Works — NOT blocked by const
+user.role = "guest" // ✅ Works — properties are mutable
+
+const nums = [1, 2, 3]
+nums.push(4)        // ✅ Works — array mutated
+
+user = {}           // ❌ Only THIS fails — reassignment</code></pre>
+    </div>
+    <div class="cmp-good">
+      <div class="cmp-label">Correct mental model</div>
+      <pre><code class="language-typescript">// const = "this variable always points to this box"
+// It says nothing about what's INSIDE the box
+
+// To protect contents you need:
+// - readonly       (TS compile-time, shallow)
+// - as const       (TS compile-time, deep)
+// - Object.freeze  (JS runtime, shallow)
+
+const user = { name: "Siva" } as const
+user.name = "Ram"   // ❌ Compile error — now protected
+user = {}           // ❌ Also fails — reassignment</code></pre>
+    </div>
+  </div>
+
+  <div class="analogy"><strong>Analogy:</strong> <code>const</code> locks the handle of a box so you can't swap it — but you can open it and change what's inside. <code>readonly</code> / <code>as const</code> weld the box shut.</div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Tool</th><th>Prevents</th><th>When enforced</th><th>Depth</th></tr></thead>
+      <tbody>
+        <tr><td><code>const</code></td><td>Variable reassignment only</td><td><span class="badge b-r">Runtime</span> + <span class="badge b-c">Compile</span></td><td>N/A</td></tr>
+        <tr><td><code>readonly</code></td><td>Property mutation</td><td><span class="badge b-c">Compile only</span></td><td><span class="badge b-sh">Shallow</span></td></tr>
+        <tr><td><code>Readonly&lt;T&gt;</code></td><td>All top-level props</td><td><span class="badge b-c">Compile only</span></td><td><span class="badge b-sh">Shallow</span></td></tr>
+        <tr><td><code>as const</code></td><td>All props + narrows to literals</td><td><span class="badge b-c">Compile only</span></td><td><span class="badge b-dp">Deep</span></td></tr>
+        <tr><td><code>Object.freeze()</code></td><td>Property mutation</td><td><span class="badge b-r">Runtime only</span></td><td><span class="badge b-sh">Shallow</span></td></tr>
+        <tr><td><code>DeepReadonly&lt;T&gt;</code></td><td>All nested props</td><td><span class="badge b-c">Compile only</span></td><td><span class="badge b-dp">Deep</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- §3 TS TOOLS -->
+<section id="tools">
+  <h2>TypeScript's Immutability Toolkit</h2>
+
+  <h3 id="readonly">1. <code>readonly</code> Modifier <span class="badge b-c">Compile</span> <span class="badge b-sh">Shallow</span></h3>
+  <p>Applied per-property. Compile-time only — erased at runtime, zero JS output.</p>
+
+  <pre><code class="language-typescript">interface Product {
+  readonly id: string      // Set once, never changed
+  name: string             // Mutable — can be updated
+  price: number
+}
+
+const p: Product = { id: "p-1", name: "Widget", price: 9.99 }
+p.id = "p-2"              // ❌ Compile error
+p.name = "Gadget"         // ✅ Fine
+
+// Class: set once in constructor, never after
+class User {
+  readonly createdAt = new Date()
+  constructor(
+    public readonly id: string,
+    public name: string
+  ) {}
+}
+const u = new User("u-1", "Siva")
+u.id = "u-2"              // ❌ Compile error
+u.name = "Ram"            // ✅ Fine
+
+// Function param — prevents mutation of inputs
+function format(item: { readonly id: string }): string {
+  item.id = "x"           // ❌ Error — signals "don't mutate me"
+  return item.id
+}</code></pre>
+
+  <div class="callout">
+    <div class="cl">Angular Pattern</div>
+    <p>Mark entity IDs <code>readonly</code>. An ID that changes is almost always a bug — the compiler catches it before production at zero runtime cost.</p>
+  </div>
+
+  <h3 id="readonly-t">2. <code>Readonly&lt;T&gt;</code> <span class="badge b-c">Compile</span> <span class="badge b-sh">Shallow</span></h3>
+  <p>Makes all top-level properties readonly at once. Critical limitation: <strong>nested objects remain mutable.</strong></p>
+
+  <pre><code class="language-typescript">interface AppState {
+  user: { name: string; role: string }
+  count: number
+  items: string[]
+}
+
+const state: Readonly&lt;AppState&gt; = {
+  user: { name: "Siva", role: "admin" }, count: 0, items: []
+}
+
+state.count = 1                        // ❌ Compile error
+state.user = { name: "x", role: "y" } // ❌ Error
+
+// THE SHALLOW TRAP:
+state.user.name = "Ram"   // ✅ WORKS — nested NOT protected!
+state.items.push("new")   // ✅ WORKS — array contents not protected!</code></pre>
+
+  <div class="callout warn">
+    <div class="cl">Common Pitfall</div>
+    <p><code>Readonly&lt;T&gt;</code> gives false confidence. Developers apply it to NgRx state and assume nested objects are protected — they're not. Use <code>DeepReadonly&lt;T&gt;</code> for real depth.</p>
+  </div>
+
+  <h3 id="readonly-arr">3. <code>readonly T[]</code> <span class="badge b-c">Compile</span></h3>
+  <p>Prevents array mutation. Forces callers to return new arrays instead of mutating in place.</p>
+
+  <pre><code class="language-typescript">// Both forms are equivalent:
+type A = ReadonlyArray&lt;Product&gt;
+type B = readonly Product[]
+
+function processItems(items: readonly Product[]): Product[] {
+  items.push(newItem)    // ❌ No push
+  items.sort()           // ❌ No sort (mutates)
+  items[0] = newItem     // ❌ No index assignment
+  return items.filter(p => p.price > 10)  // ✅ map/filter/reduce OK
+}
+
+// Angular pattern — component that displays but does NOT mutate:
+@Component({ selector: 'app-list', template: '' })
+export class ListComponent {
+  @Input() products: readonly Product[] = []
+  // Contract: "I display these, I will NOT change your array"
+}
+
+// Mutable arrays are assignable to readonly — safe narrowing:
+const mutable: Product[] = [...]
+const view: readonly Product[] = mutable  // ✅ Fine</code></pre>
+
+  <h3 id="as-const">4. <code>as const</code> — The Power Tool <span class="badge b-c">Compile</span> <span class="badge b-dp">Deep</span></h3>
+  <p>Two effects: makes all properties deeply <code>readonly</code> AND narrows types to exact literal values (prevents widening to <code>string</code>). Zero runtime cost.</p>
+
+  <div class="cmp">
+    <div class="cmp-bad">
+      <div class="cmp-label">Without as const — widened types</div>
+      <pre><code class="language-typescript">const STATUS = {
+  ACTIVE: 'active',
+  INACTIVE: 'inactive',
+}
+// Type: { ACTIVE: string, INACTIVE: string }
+// ❌ Types widened — no literal safety
+// ❌ Properties still mutable
+STATUS.ACTIVE = 'anything'  // Compiles! (bad)
+
+type S = typeof STATUS[keyof typeof STATUS]
+// = string ← completely useless</code></pre>
+    </div>
+    <div class="cmp-good">
+      <div class="cmp-label">With as const — literal types preserved</div>
+      <pre><code class="language-typescript">const STATUS = {
+  ACTIVE: 'active',
+  INACTIVE: 'inactive',
+} as const
+// { readonly ACTIVE: 'active', readonly INACTIVE: 'inactive' }
+// ✅ Literal types preserved
+STATUS.ACTIVE = 'anything'  // ❌ Compile error
+
+type S = typeof STATUS[keyof typeof STATUS]
+// = 'active' | 'inactive' ← single source of truth!</code></pre>
+    </div>
+  </div>
+
+  <h4>Real Angular use cases</h4>
+  <pre><code class="language-typescript">// 1. Route constants — type-safe navigation, no magic strings
+export const ROUTES = {
+  HOME: '/home',
+  PRODUCTS: '/products',
+  PRODUCT_DETAIL: '/products/:id',
+} as const
+type AppRoute = typeof ROUTES[keyof typeof ROUTES]
+// router.navigate([ROUTES.HOME]) — autocomplete, no typos
+
+// 2. Array → literal union type
+const ALLOWED_ROLES = ['admin', 'manager', 'viewer'] as const
+type AllowedRole = typeof ALLOWED_ROLES[number]
+// = 'admin' | 'manager' | 'viewer'
+function canAccess(role: AllowedRole): boolean { return true }
+canAccess('hacker')  // ❌ Compile error — not in the list
+
+// 3. Feature flags with exhaustive key type
+const FEATURE_FLAGS = {
+  NEW_CHECKOUT: 'new_checkout',
+  DARK_MODE: 'dark_mode',
+} as const
+type FeatureFlag = keyof typeof FEATURE_FLAGS
+// = 'NEW_CHECKOUT' | 'DARK_MODE'
+
+// 4. NgRx action type strings — before createAction
+export const ProductActionTypes = {
+  LOAD: '[Products] Load',
+  LOAD_SUCCESS: '[Products] Load Success',
+} as const</code></pre>
+
+  <div class="callout">
+    <div class="cl">Architect Rule</div>
+    <p>Any config object, constants map, or enum-like structure should use <code>as const</code>. You get: readonly enforcement + literal types + derived union types — all at zero runtime cost. It's a pure TypeScript compile-time feature.</p>
+  </div>
+
+  <h3 id="deep-readonly">5. <code>DeepReadonly&lt;T&gt;</code> <span class="badge b-c">Compile</span> <span class="badge b-dp">Deep</span></h3>
+  <p>No built-in TypeScript version — use a custom utility or <code>ts-essentials</code>:</p>
+
+  <pre><code class="language-typescript">// DIY recursive utility type
+type DeepReadonly&lt;T&gt; =
+  T extends (infer U)[]
+    ? ReadonlyArray&lt;DeepReadonly&lt;U&gt;&gt;
+    : T extends object
+    ? { readonly [K in keyof T]: DeepReadonly&lt;T[K]&gt; }
+    : T
+
+// Usage — true depth protection:
+const state: DeepReadonly&lt;RootState&gt; = { ... }
+state.user.profile.address.city = "Chennai"  // ❌ Error even 4 levels deep!
+
+// From ts-essentials (production-tested):
+import type { DeepReadonly } from 'ts-essentials'
+
+// When to use: NgRx root state types, complex domain models
+type RootState = DeepReadonly&lt;{
+  products: ProductState
+  users: UserState
+}&gt;</code></pre>
+</section>
+
+<!-- §4 COLLECTIONS -->
+<section id="collections">
+  <h2>Collections</h2>
+
+  <h3 id="record"><code>Record&lt;K, V&gt;</code> — Typed Dictionary</h3>
+  <pre><code class="language-typescript">// Index signature — any string key, loose
+type M1 = { [key: string]: User }
+
+// Record — equivalent, cleaner intent
+type M2 = Record&lt;string, User&gt;
+
+// Record with literal union — only these exact keys
+type RolePerms = Record&lt;'admin' | 'user' | 'guest', string[]&gt;
+const perms: RolePerms = {
+  admin: ['read', 'write', 'delete'],
+  user: ['read', 'write'],
+  guest: ['read'],
+  // hacker: ['all']  // ❌ Compile error — unlisted key
+}
+
+// NgRx Entity pattern — ID-indexed lookup map
+interface ProductState {
+  entities: Record&lt;string, Product&gt;  // O(1) lookup by ID
+  ids: string[]                       // Ordered list for rendering
+  loading: boolean
+}
+
+// Build a Record from an array:
+const byId = Object.fromEntries(
+  products.map(p =&gt; [p.id, p])
+) as Record&lt;string, Product&gt;</code></pre>
+
+  <h3 id="map-set">Map and Set — When (and When Not) to Use</h3>
+  <pre><code class="language-typescript">// Map: non-string keys, or insertion order matters
+const elementMap = new Map&lt;HTMLElement, ComponentRef&lt;any&gt;&gt;()
+const userCache = new Map&lt;string, User&gt;()
+userCache.set('u-1', user)
+userCache.get('u-1')   // O(1)
+userCache.has('u-1')   // boolean
+userCache.size         // property, not .length
+
+// Set: unique values, O(1) membership
+const selectedIds = new Set&lt;string&gt;()
+selectedIds.add('prod-1')
+selectedIds.add('prod-1')  // no-op — already in set
+selectedIds.has('prod-1')  // true
+selectedIds.size           // 1
+
+// Converting for NgRx (must serialize):
+const idsArray = [...selectedIds]               // Set → Array
+const mapRecord = Object.fromEntries(userCache) // Map → Record</code></pre>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Feature</th><th>Map</th><th>Record / Object</th></tr></thead>
+      <tbody>
+        <tr><td>Key types</td><td>Any — objects, DOM nodes, functions</td><td>string | number | symbol only</td></tr>
+        <tr><td>Iteration order</td><td>Guaranteed insertion order</td><td>Numeric keys first, then insertion</td></tr>
+        <tr><td>Size</td><td><code>.size</code> — O(1)</td><td><code>Object.keys().length</code> — O(n)</td></tr>
+        <tr><td>JSON.stringify</td><td class="er">❌ Serializes to {}</td><td class="ok">✅ Works correctly</td></tr>
+        <tr><td>NgRx state</td><td class="er">❌ Never use</td><td class="ok">✅ Record&lt;string, T&gt;</td></tr>
+        <tr><td>Redux DevTools</td><td class="er">❌ Broken</td><td class="ok">✅ Works</td></tr>
+        <tr><td>Best use</td><td>In-memory caches, DOM-keyed maps</td><td>NgRx state, API payloads, config</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout danger">
+    <div class="cl">NgRx Hard Rule</div>
+    <p>Never put <code>Map</code>, <code>Set</code>, or <code>Date</code> in NgRx state. Not JSON-serializable — DevTools time-travel breaks completely. Enable <code>strictStateSerializability: true</code> in <code>runtimeChecks</code> to catch this in dev mode.</p>
+  </div>
+</section>
+
+<!-- §5 ANGULAR -->
+<section id="angular">
+  <h2>Angular Architecture Patterns <span class="badge b-ng">Angular</span></h2>
+
+  <h3 id="onpush">OnPush Change Detection + Immutability</h3>
+  <p>The highest-impact architectural connection. <code>OnPush</code> is a massive performance win but <strong>requires immutable patterns</strong> to work correctly.</p>
+  <p><strong>OnPush re-renders only when:</strong> (1) an <code>@Input()</code> reference changes, (2) an Observable emits via <code>async</code> pipe, (3) a DOM event fires inside, or (4) <code>markForCheck()</code> is called.</p>
+
+  <div class="cmp">
+    <div class="cmp-bad">
+      <div class="cmp-label">Mutation — OnPush silently breaks</div>
+      <pre><code class="language-typescript">// Parent — WRONG
+addProduct(p: Product) {
+  this.products.push(p)
+  // ❌ Same array reference!
+  // OnPush child never re-renders.
+}
+
+updateProduct(updated: Product) {
+  const found = this.products
+    .find(p =&gt; p.id === updated.id)
+  Object.assign(found, updated)
+  // ❌ Mutated existing object.
+  // Still same Product reference!
+}</code></pre>
+    </div>
+    <div class="cmp-good">
+      <div class="cmp-label">New references — OnPush works</div>
+      <pre><code class="language-typescript">// Parent — CORRECT
+addProduct(p: Product) {
+  this.products = [...this.products, p]
+  // ✅ New array reference — OnPush detects it!
+}
+
+updateProduct(updated: Product) {
+  this.products = this.products.map(p =&gt;
+    p.id === updated.id
+      ? { ...p, ...updated }  // New object!
+      : p
+  )
+  // ✅ New array + new item object
+}
+
+removeProduct(id: string) {
+  this.products = this.products
+    .filter(p =&gt; p.id !== id)
+  // ✅ filter() always returns new array
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="analogy"><strong>OnPush analogy:</strong> A motion sensor that only triggers when someone walks through the door (new reference). Rearranging furniture inside the room (mutation) never fires it.</div>
+
+  <h3 id="ngrx">NgRx State Immutability</h3>
+  <p>Reducers are pure functions — state in, new state out. <strong>Never mutate the incoming state.</strong></p>
+
+  <pre><code class="language-typescript">// ❌ WRONG — mutating reducers
+on(addProduct, (state, { product }) => {
+  state.products.push(product)  // Mutates! Same reference returned!
+  return state                  // Store won't emit. UI freezes.
+})
+
+// ✅ CORRECT — immutable reducers
+on(loadProductsSuccess, (state, { products }) => ({
+  ...state,              // New state object
+  products: [...products], // New array
+  loading: false
+})),
+
+on(addProduct, (state, { product }) => ({
+  ...state,
+  products: [...state.products, product]
+})),
+
+on(updateProduct, (state, { product }) => ({
+  ...state,
+  products: state.products.map(p =>
+    p.id === product.id
+      ? { ...p, ...product }  // New object for updated item
+      : p                     // Unchanged items reuse same reference
+  )
+})),
+
+on(removeProduct, (state, { id }) => ({
+  ...state,
+  products: state.products.filter(p => p.id !== id)
+}))
+
+// Enable runtime immutability guards (dev mode, no prod cost):
+StoreModule.forRoot(reducers, {
+  runtimeChecks: {
+    strictStateImmutability: true,    // Throws if reducer mutates state
+    strictActionImmutability: true,   // Throws if action mutated
+    strictStateSerializability: true  // Catches Map/Set/Date in state
+  }
+})</code></pre>
+
+  <h3 id="immer">Immer — Write Mutably, Get Immutability</h3>
+  <p>Deep nested state updates with manual spreading get verbose and fragile. Immer solves this:</p>
+
+  <pre><code class="language-typescript">// Without Immer — update city 4 levels deep:
+const updated = {
+  ...state,
+  users: {
+    ...state.users,
+    [userId]: {
+      ...state.users[userId],
+      profile: {
+        ...state.users[userId].profile,
+        address: {
+          ...state.users[userId].profile.address,
+          city: 'Chennai'
+        }
+      }
+    }
+  }
+}  // Fragile — miss one spread, you mutate the original
+
+// With Immer:
+import { produce } from 'immer'
+
+const updated = produce(state, draft => {
+  draft.users[userId].profile.address.city = 'Chennai'
+  // Write mutably against a proxy draft
+  // Immer produces a new immutable state
+})
+
+// In NgRx reducer with Immer plugin:
+on(updateCity, (state, { userId, city }) =>
+  produce(state, draft => {
+    draft.users[userId].profile.address.city = city
+  })
+)</code></pre>
+</section>
+
+<!-- §6 MISTAKES -->
+<section id="mistakes">
+  <h2>Common Mistakes &amp; Anti-Patterns</h2>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Mistake</th><th>What Actually Happens</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td><code>const obj = {}</code> — assumes immutable</td><td>Properties freely mutable; <code>const</code> only blocks reassignment</td><td>Add <code>as const</code> or <code>readonly</code></td></tr>
+        <tr><td><code>Readonly&lt;T&gt;</code> on nested state</td><td>Nested objects still mutable — false confidence</td><td><code>DeepReadonly&lt;T&gt;</code> or <code>ts-essentials</code></td></tr>
+        <tr><td>Mutating <code>@Input()</code> array in child</td><td>Parent state corrupted; siblings get stale data; OnPush breaks</td><td>Spread to new array; type as <code>readonly T[]</code></td></tr>
+        <tr><td><code>Map</code> / <code>Set</code> in NgRx state</td><td>DevTools can't serialize; time-travel broken; hydration may fail</td><td><code>Record&lt;string, T&gt;</code> and <code>string[]</code></td></tr>
+        <tr><td>Config objects without <code>as const</code></td><td>Types widen to <code>string</code>; can't derive literal union types</td><td>Always add <code>as const</code></td></tr>
+        <tr><td>Shallow spread for nested updates</td><td>Nested objects share references — mutating one mutates "copy"</td><td>Spread each level, or use Immer</td></tr>
+        <tr><td><code>Object.assign(existing, patch)</code></td><td>Mutates the first argument — same reference returned</td><td><code>Object.assign({}, existing, patch)</code> or spread</td></tr>
+        <tr><td>Reducer returns same state reference</td><td>Store doesn't emit; selectors don't run; UI freezes silently</td><td>Always return <code>{ ...state, changed: newValue }</code></td></tr>
+        <tr><td><code>Object.freeze()</code> assumed deep</td><td>Only freezes top level; nested objects still mutable; silent in sloppy mode</td><td>Freeze each level recursively, or use TS compile-time tools</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- §7 QUICK REF -->
+<section id="qr">
+  <h2>Quick Reference</h2>
+  <div class="qr-grid">
+    <div class="qr-item"><div class="qr-term">const</div><p class="qr-desc">Prevents variable reassignment only. Object/array contents still mutable. JS + TS.</p></div>
+    <div class="qr-item"><div class="qr-term">readonly prop</div><p class="qr-desc">Prevents property write. Compile-time, shallow. Great for entity IDs, config fields.</p></div>
+    <div class="qr-item"><div class="qr-term">Readonly&lt;T&gt;</div><p class="qr-desc">All top-level props readonly. Shallow trap — nested still mutable. Compile-time.</p></div>
+    <div class="qr-item"><div class="qr-term">readonly T[]</div><p class="qr-desc">No push/pop/splice/sort. map/filter/reduce still return new arrays. Use on @Input().</p></div>
+    <div class="qr-item"><div class="qr-term">as const</div><p class="qr-desc">Literal types + deep readonly. Use on all config/constant objects. Zero runtime cost.</p></div>
+    <div class="qr-item"><div class="qr-term">Object.freeze()</div><p class="qr-desc">Runtime shallow freeze. Silent in sloppy mode. Rarely needed when using TypeScript.</p></div>
+    <div class="qr-item"><div class="qr-term">DeepReadonly&lt;T&gt;</div><p class="qr-desc">Recursively readonly. Use on NgRx root state types. From ts-essentials or DIY.</p></div>
+    <div class="qr-item"><div class="qr-term">Record&lt;K,V&gt;</div><p class="qr-desc">Typed dictionary. JSON-serializable. Use in NgRx state instead of Map.</p></div>
+    <div class="qr-item"><div class="qr-term">Map&lt;K,V&gt;</div><p class="qr-desc">Any key type, ordered. Use for in-memory caches, DOM maps. NOT in NgRx state.</p></div>
+    <div class="qr-item"><div class="qr-term">Set&lt;T&gt;</div><p class="qr-desc">Unique values, O(1) has/add. Good for selected IDs in memory. NOT in NgRx state.</p></div>
+    <div class="qr-item"><div class="qr-term">immer produce()</div><p class="qr-desc">Write mutably against a draft, get immutable output. Best for deep nested updates.</p></div>
+    <div class="qr-item"><div class="qr-term">runtimeChecks</div><p class="qr-desc">NgRx dev-mode guards. strictStateImmutability throws if reducer mutates state object.</p></div>
+  </div>
+
+  <h3>Angular / NgRx Golden Rules</h3>
+  <pre><code class="language-typescript">// 1. Always as const on config/constants
+export const ROUTES = { HOME: '/home', PRODUCTS: '/products' } as const
+type AppRoute = typeof ROUTES[keyof typeof ROUTES]
+
+// 2. Always readonly on @Input() arrays
+@Input() items: readonly Product[] = []
+
+// 3. Never Map/Set in NgRx state
+entities: Record&lt;string, Product&gt;  // ✅ JSON-serializable
+entities: Map&lt;string, Product&gt;     // ❌ DevTools broken
+
+// 4. Reducers always return new objects
+on(action, (state) =&gt; ({ ...state, changed: newValue }))  // ✅
+on(action, (state) =&gt; { state.x = 1; return state })      // ❌
+
+// 5. Enable all NgRx strictness
+StoreModule.forRoot(reducers, {
+  runtimeChecks: {
+    strictStateImmutability: true,
+    strictActionImmutability: true,
+    strictStateSerializability: true
+  }
+})
+
+// 6. OnPush = always new references
+this.items = [...this.items, newItem]  // ✅
+this.items.push(newItem)               // ❌ OnPush misses it</code></pre>
+</section>
+
+<!-- §8 RECALL -->
+<section id="recall">
+  <h2>Active Recall — Click to Reveal</h2>
+  <p>Click a card to reveal the answer.</p>
+  <div class="recall-grid">
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">01</div>
+      <div class="recall-q">What exactly does <code>const</code> prevent?</div>
+      <div class="recall-a">Only variable <em>reassignment</em>. <code>const obj = {}</code> — you can still do <code>obj.x = 1</code>. Properties are fully mutable. <code>const</code> prevents the variable from pointing to a different value, nothing more.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">02</div>
+      <div class="recall-q">Why does OnPush miss <code>this.items.push(x)</code>?</div>
+      <div class="recall-a">OnPush checks input <em>references</em>, not contents. <code>push()</code> mutates in place — same array reference. Angular sees no reference change and skips change detection. The view never updates.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">03</div>
+      <div class="recall-q">What does <code>as const</code> do that <code>Readonly&lt;T&gt;</code> doesn't?</div>
+      <div class="recall-a">Two things: (1) preserves <em>literal types</em> instead of widening to <code>string</code>/<code>number</code>; (2) applies readonly <em>deeply</em>. <code>Readonly&lt;T&gt;</code> is shallow and doesn't preserve literal types.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">04</div>
+      <div class="recall-q">Show the <code>Readonly&lt;T&gt;</code> shallow trap.</div>
+      <div class="recall-a"><code>const s: Readonly&lt;State&gt; = {...}</code> — <code>s.user = x</code> fails, but <code>s.user.name = "x"</code> compiles fine. The nested <code>user</code> object is still mutable. Use <code>DeepReadonly&lt;T&gt;</code> for true protection.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">05</div>
+      <div class="recall-q">How do you derive a union type from <code>as const</code>?</div>
+      <div class="recall-a"><code>const OBJ = { A: 'a', B: 'b' } as const</code> → <code>type T = typeof OBJ[keyof typeof OBJ]</code> gives <code>'a' | 'b'</code>. For arrays: <code>const ARR = ['x','y'] as const</code> → <code>type T = typeof ARR[number]</code>.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">06</div>
+      <div class="recall-q">Why can't <code>Map</code> / <code>Set</code> be in NgRx state?</div>
+      <div class="recall-a"><code>JSON.stringify(new Map())</code> gives <code>"{}"</code> — all data lost. NgRx state must be JSON-serializable for DevTools time-travel. Use <code>Record&lt;string, T&gt;</code> and <code>string[]</code> instead.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">07</div>
+      <div class="recall-q">When would you use <code>Map</code> over <code>Record</code>?</div>
+      <div class="recall-a">When keys are non-string types (<code>Map&lt;HTMLElement, ComponentRef&gt;</code>), guaranteed iteration order is needed, or for in-memory caches <em>outside</em> NgRx state. Never inside NgRx/Redux state.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">08</div>
+      <div class="recall-q">What does <code>strictStateImmutability: true</code> do?</div>
+      <div class="recall-a">In dev mode, NgRx wraps state in a deep freeze proxy. If any reducer mutates the incoming state directly, it throws a runtime error immediately — catching mutation bugs before production. No production cost.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">09</div>
+      <div class="recall-q">What's wrong with <code>{ ...state }</code> for deep updates?</div>
+      <div class="recall-a">Spreading only the top level creates a shallow copy — nested objects are still the same references. Mutating a nested property after spreading mutates the original too. Spread each level, or use Immer.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">10</div>
+      <div class="recall-q">When does Immer help?</div>
+      <div class="recall-a">Deeply nested state — manually spreading 4+ levels is verbose and fragile (miss one spread = mutation). Immer's <code>produce(state, draft => { draft.a.b.c = x })</code> writes mutation-style against a proxy and produces a new immutable state.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">11</div>
+      <div class="recall-q">What does <code>readonly items: readonly Product[]</code> express?</div>
+      <div class="recall-a">Two guarantees: the first <code>readonly</code> means you can't reassign the <code>items</code> property itself. The <code>readonly Product[]</code> means you can't call <code>push</code>, <code>splice</code>, or write to indices. Both are compile-time only.</div>
+    </div>
+    <div class="recall-item" onclick="this.classList.toggle('open')">
+      <div class="recall-n">12</div>
+      <div class="recall-q"><code>Object.freeze()</code> vs <code>readonly</code> — key differences?</div>
+      <div class="recall-a"><code>readonly</code>: compile-time only, erased at runtime, TypeScript type system is aware. <code>Object.freeze()</code>: runtime only, JS enforces it, TS type is NOT updated automatically. Both are shallow. In TypeScript apps, prefer compile-time tools.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Syntax highlighting
+  document.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
+
+  // Active nav tracking
+  const sections = document.querySelectorAll('section[id], h3[id]');
+  const links = document.querySelectorAll('.nav-h, .nav-s');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-5% 0% -75% 0%' });
+  sections.forEach(s => io.observe(s));
+});
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  try { localStorage.setItem('ts09-theme', next); } catch(e) {}
+  updateThemeUI(next);
+}
+
+function updateThemeUI(theme) {
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  const mob = document.getElementById('mobThemeBtn');
+  const isDark = theme === 'dark';
+  if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+  if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
+  if (mob) mob.textContent = isDark ? '☀️' : '🌙';
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+
+// Init UI state
+updateThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+</script>
+</body>
+</html>

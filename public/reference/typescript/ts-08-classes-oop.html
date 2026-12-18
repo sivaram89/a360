@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS-08 Classes & OOP — Complete</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg:#0D1117;--surface:#161B27;--surface2:#1E2535;--border:#252D3D;
+  --text:#E2E8F0;--muted:#8892A4;--accent:#58A6FF;--green:#3FB950;
+  --red:#F85149;--amber:#E3B341;--purple:#BC8CFF;--pink:#FF7EDB;--teal:#2DD4BF;
+  --code-bg:#0B0F18;--code-label-bg:#131923;
+  --kw:#FF7B72;--fn:#D2A8FF;--str:#A5D6FF;--tp:#FFA657;
+  --cm:#5C6A7E;--deco:#7EE787;--num:#79C0FF;--op:#8892A4;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--border:#E2E8F0;
+    --text:#0F172A;--muted:#64748B;--accent:#2563EB;--green:#16A34A;
+    --red:#DC2626;--amber:#D97706;--purple:#7C3AED;--pink:#DB2777;--teal:#0D9488;
+    --code-bg:#F4F6FA;--code-label-bg:#EAECF2;
+    --kw:#B91C1C;--fn:#6D28D9;--str:#0369A1;--tp:#C2410C;
+    --cm:#9CA3AF;--deco:#15803D;--num:#1D4ED8;--op:#64748B;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--border:#E2E8F0;
+  --text:#0F172A;--muted:#64748B;--accent:#2563EB;--green:#16A34A;
+  --red:#DC2626;--amber:#D97706;--purple:#7C3AED;--pink:#DB2777;--teal:#0D9488;
+  --code-bg:#F4F6FA;--code-label-bg:#EAECF2;
+  --kw:#B91C1C;--fn:#6D28D9;--str:#0369A1;--tp:#C2410C;
+  --cm:#9CA3AF;--deco:#15803D;--num:#1D4ED8;--op:#64748B;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.65;padding-inline:16px}
+.layout{display:grid;grid-template-columns:200px 1fr;max-width:1100px;margin:0 auto}
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 14px 24px 0;border-right:1px solid var(--border);scrollbar-width:thin}
+.sidebar-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:14px 0 6px;padding-left:8px}
+.sidebar-label:first-child{margin-top:0}
+.nav-link{display:block;padding:5px 8px;color:var(--muted);text-decoration:none;font-size:12px;border-radius:5px;margin-bottom:1px;transition:background .12s,color .12s;border-left:2px solid transparent}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(88,166,255,.08)}
+.nav-link.adv{font-size:11.5px}
+.content{padding:32px 0 80px 40px;min-width:0}
+.page-header{margin-bottom:40px}
+.topic-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(88,166,255,.12);padding:4px 10px;border-radius:4px;margin-bottom:12px;font-family:'JetBrains Mono',monospace}
+.page-header h1{font-size:28px;font-weight:700;color:var(--text);line-height:1.2}
+.page-header .lead{margin-top:8px;color:var(--muted);font-size:13.5px;max-width:640px}
+.divider{height:1px;background:var(--border);margin:48px 0 40px;position:relative}
+.divider-label{position:absolute;top:-10px;left:0;background:var(--bg);padding-right:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--purple)}
+
+section{margin-bottom:50px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.sec-num{font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--accent);background:rgba(88,166,255,.1);padding:3px 8px;border-radius:3px}
+.sec-num.adv{color:var(--purple);background:rgba(188,140,255,.1)}
+h2{font-size:18px;font-weight:600;color:var(--text)}
+h3{font-size:14px;font-weight:600;color:var(--text);margin:18px 0 8px}
+h4{font-size:13px;font-weight:600;color:var(--text);margin:12px 0 6px}
+p{color:var(--muted);margin-bottom:10px}
+strong{color:var(--text);font-weight:600}
+ul,ol{color:var(--muted);padding-left:20px;margin-bottom:10px}
+li{margin-bottom:4px;line-height:1.6}
+code{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--surface2);padding:1px 5px;border-radius:3px;color:var(--tp)}
+
+.code-block{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:10px 0}
+.code-label{background:var(--code-label-bg);padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace}
+.code-label.bad{color:var(--red)}.code-label.good{color:var(--green)}.code-label.ok{color:var(--amber)}
+pre{padding:16px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:var(--text);background:var(--code-bg)}
+
+.kw{color:var(--kw)}.fn{color:var(--fn)}.str{color:var(--str)}
+.tp{color:var(--tp)}.cm{color:var(--cm);font-style:italic}
+.deco{color:var(--deco)}.num{color:var(--num)}.op{color:var(--op)}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.compare-col .code-label.bad{color:var(--red)}.compare-col .code-label.good{color:var(--green)}
+
+.callout{display:flex;gap:12px;padding:12px 14px;border-radius:7px;margin:10px 0;font-size:13px;line-height:1.6}
+.callout-icon{font-size:15px;flex-shrink:0;line-height:1.6}
+.callout p{margin:0;font-size:13px}
+.callout.info{background:rgba(88,166,255,.07);border:1px solid rgba(88,166,255,.2)}
+.callout.warn{background:rgba(227,179,65,.07);border:1px solid rgba(227,179,65,.25)}
+.callout.wrong{background:rgba(248,81,73,.07);border:1px solid rgba(248,81,73,.2)}
+.callout.right{background:rgba(63,185,80,.07);border:1px solid rgba(63,185,80,.2)}
+.callout.purple{background:rgba(188,140,255,.07);border:1px solid rgba(188,140,255,.25)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:8px 12px;background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--border)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent)}
+
+.diagram{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin:10px 0;display:flex;justify-content:center;overflow-x:auto}
+
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}
+.ref-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:14px}
+.ref-card h4{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px;font-family:'JetBrains Mono',monospace}
+.ref-card ul{padding-left:14px;font-size:12px}
+.ref-card li{color:var(--muted);margin-bottom:3px}
+
+.mistake-list{display:flex;flex-direction:column;gap:10px}
+.mistake-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 7px 7px 0;padding:14px}
+.mistake-card h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.mistake-card p{font-size:12.5px;margin:0 0 4px}
+.fix-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+
+/* Advanced section styles */
+.doubts-banner{background:rgba(188,140,255,.07);border:1px solid rgba(188,140,255,.25);border-radius:10px;padding:16px 20px;margin-bottom:36px}
+.doubts-banner h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin-bottom:10px;font-family:'JetBrains Mono',monospace;margin-top:0}
+.doubts-banner ul{padding-left:18px;margin:0}
+.doubts-banner li{color:var(--muted);font-size:13px;margin-bottom:4px}
+.doubts-banner li strong{color:var(--text)}
+
+.coupling-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.coupling-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px}
+.coupling-box h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;margin-top:0}
+.coupling-box.tight h4{color:var(--red)}
+.coupling-box.loose h4{color:var(--green)}
+.dep-chain{display:flex;flex-direction:column;gap:4px}
+.dep-item{padding:6px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:11px;text-align:center}
+.dep-arrow{text-align:center;color:var(--muted);font-size:13px}
+
+.poly-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.poly-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.poly-card-head{padding:10px 14px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.poly-card-head .icon{font-size:16px}
+.poly-card-head h4{font-size:12px;font-weight:700;color:var(--text);margin:0}
+.poly-card-head .sub{font-size:11px;color:var(--muted)}
+.poly-card pre{padding:12px;font-size:11px;margin:0;background:var(--code-bg);border:none;border-radius:0}
+
+.static-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.static-card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:14px}
+.static-card h4{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fn);font-weight:600;margin-bottom:6px;margin-top:0}
+.static-card p{font-size:12.5px;margin-bottom:6px}
+.static-card .tag-use{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green)}
+.static-card .tag-avoid{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+
+.badge{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.badge.g{background:rgba(63,185,80,.15);color:var(--green)}
+.badge.r{background:rgba(248,81,73,.15);color:var(--red)}
+.badge.b{background:rgba(88,166,255,.15);color:var(--accent)}
+.badge.p{background:rgba(188,140,255,.15);color:var(--purple)}
+
+@media(max-width:720px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .content{padding:24px 0 60px}
+  .compare,.poly-grid,.coupling-grid{grid-template-columns:1fr}
+  h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-label">Core — TS-08</div>
+    <a class="nav-link active" href="#anatomy">Class Anatomy</a>
+    <a class="nav-link" href="#modifiers">Access Modifiers</a>
+    <a class="nav-link" href="#inheritance">Inheritance</a>
+    <a class="nav-link" href="#abstract">Abstract vs Interface</a>
+    <a class="nav-link" href="#polymorphism">Polymorphism</a>
+    <a class="nav-link" href="#static">Static Members</a>
+    <a class="nav-link" href="#accessors">Getters &amp; Setters</a>
+    <a class="nav-link" href="#mistakes">❌ Mistakes</a>
+    <a class="nav-link" href="#production">Production Patterns</a>
+
+    <div class="sidebar-label">Advanced — Doubts</div>
+    <a class="nav-link adv" href="#doubts">📌 Your Doubts</a>
+    <a class="nav-link adv" href="#composition">Composition vs Inheritance</a>
+    <a class="nav-link adv" href="#di-coupling">DI &amp; Loose Coupling</a>
+    <a class="nav-link adv" href="#poly-deep">Polymorphism (deep)</a>
+    <a class="nav-link adv" href="#poly-examples">→ 8 Use Cases</a>
+    <a class="nav-link adv" href="#static-adv">Static Patterns</a>
+
+    <div class="sidebar-label">Reference</div>
+    <a class="nav-link" href="#quickref">Quick Reference</a>
+  </nav>
+
+  <!-- Content -->
+  <main class="content">
+    <div class="page-header">
+      <div class="topic-tag">TS-08 — Complete</div>
+      <h1>Classes &amp; OOP — Core + Advanced Doubts</h1>
+      <p class="lead">Blueprint-to-instance thinking, encapsulation, composition vs inheritance, DI loose coupling, polymorphism (8 real Angular use cases), and static patterns — all in one file.</p>
+    </div>
+
+    <!-- ═══════════════════════════════ CORE SECTIONS ═══════════════════════════════ -->
+
+    <!-- 1. Class Anatomy -->
+    <section id="anatomy">
+      <div class="section-head">
+        <span class="sec-num">01</span>
+        <h2>Class Anatomy</h2>
+      </div>
+      <p><strong>What is a class?</strong> A template (blueprint) that defines the shape and behavior of objects. Without classes, every object needs manually repeated properties and methods — no reuse, no enforcement, no encapsulation.</p>
+      <div class="callout info">
+        <span class="callout-icon">💡</span>
+        <p><strong>Mental model:</strong> Class = cookie cutter. Object/instance = the cookie. The cutter defines shape; each cookie is its own thing.</p>
+      </div>
+      <h3>Full anatomy with constructor shorthand</h3>
+      <div class="code-block">
+        <div class="code-label">TypeScript — Class anatomy</div>
+        <pre><span class="cm">// ① Property declarations (optional when using shorthand)</span>
+<span class="kw">class</span> <span class="tp">UserService</span> {
+
+  <span class="cm">// ② Class field — initialized directly</span>
+  <span class="kw">private</span> cache: <span class="tp">Map</span>&lt;<span class="tp">number</span>, <span class="tp">User</span>&gt; <span class="op">=</span> <span class="kw">new</span> <span class="fn">Map</span>();
+
+  <span class="cm">// ③ Constructor shorthand — declares + assigns in one line</span>
+  <span class="kw">constructor</span>(
+    <span class="kw">private readonly</span> http: <span class="tp">HttpClient</span>,   <span class="cm">// ← shorthand: private field 'http'</span>
+    <span class="kw">public</span> baseUrl: <span class="tp">string</span> <span class="op">=</span> <span class="str">'/api'</span>       <span class="cm">// ← shorthand with default</span>
+  ) {}
+
+  <span class="cm">// ④ Method</span>
+  <span class="fn">getUser</span>(id: <span class="tp">number</span>): <span class="tp">Observable</span>&lt;<span class="tp">User</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">User</span>&gt;(<span class="str">`<span class="op">${</span><span class="kw">this</span>.baseUrl<span class="op">}</span>/users/<span class="op">${</span>id<span class="op">}</span>`</span>);
+  }
+}</pre>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p><strong>Constructor shorthand is the most misunderstood syntax.</strong> When you write <code>private http: HttpClient</code> in constructor params, TypeScript BOTH declares the property AND assigns it. You do NOT need a separate field declaration.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-col">
+          <div class="code-block">
+            <div class="code-label bad">❌ Redundant — beginners write this</div>
+            <pre><span class="kw">class</span> <span class="tp">A</span> {
+  <span class="kw">private</span> http: <span class="tp">HttpClient</span>; <span class="cm">// ← extra</span>
+
+  <span class="kw">constructor</span>(http: <span class="tp">HttpClient</span>) {
+    <span class="kw">this</span>.http <span class="op">=</span> http; <span class="cm">// ← extra</span>
+  }
+}</pre>
+          </div>
+        </div>
+        <div class="compare-col">
+          <div class="code-block">
+            <div class="code-label good">✅ Shorthand — same result</div>
+            <pre><span class="kw">class</span> <span class="tp">A</span> {
+  <span class="kw">constructor</span>(
+    <span class="kw">private</span> http: <span class="tp">HttpClient</span>
+  ) {}
+}
+<span class="cm">// http is auto-declared + assigned</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Access Modifiers -->
+    <section id="modifiers">
+      <div class="section-head">
+        <span class="sec-num">02</span>
+        <h2>Access Modifiers</h2>
+      </div>
+      <p>Access modifiers are a <strong>compile-time contract</strong>, not runtime security. They tell the compiler what's allowed, but at runtime (JavaScript), all properties exist on the object.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Modifier</th><th>Accessible from</th><th>Use when</th><th>Angular example</th></tr></thead>
+          <tbody>
+            <tr><td>public</td><td>Anywhere (default)</td><td>Template-bound props, public API</td><td><code style="font-size:11px">public title = 'App'</code> in component</td></tr>
+            <tr><td>private</td><td>Same class only</td><td>Internal state, injected deps</td><td><code style="font-size:11px">private http: HttpClient</code></td></tr>
+            <tr><td>protected</td><td>Class + subclasses</td><td>Base class shared logic</td><td><code style="font-size:11px">protected logger: Logger</code> in base service</td></tr>
+            <tr><td>readonly</td><td>Set once (constructor)</td><td>Immutable deps, config</td><td><code style="font-size:11px">readonly apiUrl: string</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout wrong">
+        <span class="callout-icon">❌</span>
+        <p><strong>Common mistake:</strong> Skipping modifiers entirely. Without modifiers, everything is <code>public</code> by default — you lose all encapsulation and any developer can mutate your internal state.</p>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">🔒</span>
+        <p><strong>private vs #field:</strong> <code>private</code> is TypeScript-only (compile-time). <code>#field</code> (ES2022) is true JavaScript runtime privacy. For Angular services, <code>private</code> is almost always sufficient and more readable.</p>
+      </div>
+    </section>
+
+    <!-- 3. Inheritance -->
+    <section id="inheritance">
+      <div class="section-head">
+        <span class="sec-num">03</span>
+        <h2>Inheritance — extends</h2>
+      </div>
+      <p>A subclass gets all non-private members of the parent. Use only when there is a true <strong>IS-A</strong> relationship. Overuse of inheritance is one of the most common OOP mistakes in enterprise code.</p>
+      <div class="diagram">
+        <svg width="520" height="180" viewBox="0 0 520 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="180" y="10" width="160" height="50" rx="6" fill="#1E2535" stroke="#58A6FF" stroke-width="1.5"/>
+          <text x="260" y="31" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#FFA657">«abstract»</text>
+          <text x="260" y="50" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#E2E8F0" font-weight="600">BaseApiService</text>
+          <line x1="160" y1="120" x2="228" y2="62" stroke="#5C6A7E" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="360" y1="120" x2="292" y2="62" stroke="#5C6A7E" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <polygon points="228,62 220,74 238,68" fill="#5C6A7E"/>
+          <polygon points="292,62 282,68 300,74" fill="#5C6A7E"/>
+          <rect x="60" y="120" width="200" height="50" rx="6" fill="#1E2535" stroke="#3FB950" stroke-width="1.5"/>
+          <text x="160" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8892A4">extends</text>
+          <text x="160" y="158" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#E2E8F0" font-weight="600">UserService</text>
+          <rect x="280" y="120" width="200" height="50" rx="6" fill="#1E2535" stroke="#BC8CFF" stroke-width="1.5"/>
+          <text x="380" y="141" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8892A4">extends</text>
+          <text x="380" y="158" text-anchor="middle" font-family="JetBrains Mono" font-size="13" fill="#E2E8F0" font-weight="600">ProductService</text>
+        </svg>
+      </div>
+      <div class="code-block">
+        <div class="code-label">Real-world Angular base service pattern</div>
+        <pre><span class="kw">abstract class</span> <span class="tp">BaseApiService</span>&lt;<span class="tp">T</span>&gt; {
+  <span class="kw">constructor</span>(<span class="kw">protected</span> http: <span class="tp">HttpClient</span>, <span class="kw">protected</span> endpoint: <span class="tp">string</span>) {}
+
+  <span class="fn">getAll</span>(): <span class="tp">Observable</span>&lt;<span class="tp">T</span>[]&gt; { <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">T</span>[]&gt;(<span class="kw">this</span>.endpoint); }
+  <span class="fn">getById</span>(id: <span class="tp">number</span>): <span class="tp">Observable</span>&lt;<span class="tp">T</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">T</span>&gt;(<span class="str">`<span class="op">${</span><span class="kw">this</span>.endpoint<span class="op">}</span>/<span class="op">${</span>id<span class="op">}</span>`</span>);
+  }
+}
+
+<span class="deco">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">class</span> <span class="tp">UserService</span> <span class="kw">extends</span> <span class="tp">BaseApiService</span>&lt;<span class="tp">User</span>&gt; {
+  <span class="kw">constructor</span>(http: <span class="tp">HttpClient</span>) {
+    <span class="kw">super</span>(http, <span class="str">'/api/users'</span>); <span class="cm">// ← must call super() first</span>
+  }
+}
+<span class="cm">// UserService has getAll(), getById() for free</span></pre>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p><strong>super() rule:</strong> If you extend a class and write a constructor, you <em>must</em> call <code>super()</code> before accessing <code>this</code>. Forgetting this is a runtime crash, not just a compile error.</p>
+      </div>
+    </section>
+
+    <!-- 4. Abstract vs Interface -->
+    <section id="abstract">
+      <div class="section-head">
+        <span class="sec-num">04</span>
+        <h2>Abstract Class vs Interface</h2>
+      </div>
+      <p>The most important design decision in OOP TypeScript. Wrong choice leads to either too-rigid hierarchies or lost implementation sharing.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Feature</th><th>Abstract Class</th><th>Interface</th></tr></thead>
+          <tbody>
+            <tr><td>Instantiable</td><td>❌ No</td><td>❌ No</td></tr>
+            <tr><td>Can have implementation</td><td>✅ Yes — shared methods</td><td>❌ No (type-only)</td></tr>
+            <tr><td>Can have constructor</td><td>✅ Yes</td><td>❌ No</td></tr>
+            <tr><td>Access modifiers</td><td>✅ Yes</td><td>❌ All public</td></tr>
+            <tr><td>Class can extend</td><td>Only 1 (single inheritance)</td><td>Multiple via implements</td></tr>
+            <tr><td>Exists at runtime</td><td>✅ Yes (JS class)</td><td>❌ No (erased)</td></tr>
+            <tr><td>Use for</td><td>Shared base logic (IS-A)</td><td>Contract/capability (CAN-DO)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="compare">
+        <div class="compare-col">
+          <div class="code-block">
+            <div class="code-label">Abstract class — shared logic</div>
+            <pre><span class="kw">abstract class</span> <span class="tp">Validator</span>&lt;<span class="tp">T</span>&gt; {
+  <span class="cm">// shared implementation</span>
+  <span class="fn">validate</span>(value: <span class="tp">T</span>): <span class="tp">boolean</span> {
+    <span class="kw">return</span> value <span class="op">!==</span> <span class="kw">null</span> <span class="op">&&</span> <span class="kw">this</span>.<span class="fn">check</span>(value);
+  }
+  <span class="cm">// subclass MUST implement</span>
+  <span class="kw">protected abstract</span> <span class="fn">check</span>(v: <span class="tp">T</span>): <span class="tp">boolean</span>;
+}
+
+<span class="kw">class</span> <span class="tp">EmailValidator</span>
+  <span class="kw">extends</span> <span class="tp">Validator</span>&lt;<span class="tp">string</span>&gt; {
+  <span class="kw">protected</span> <span class="fn">check</span>(v: <span class="tp">string</span>) {
+    <span class="kw">return</span> v.<span class="fn">includes</span>(<span class="str">'@'</span>);
+  }
+}</pre>
+          </div>
+        </div>
+        <div class="compare-col">
+          <div class="code-block">
+            <div class="code-label">Interface — capability contract</div>
+            <pre><span class="kw">interface</span> <span class="tp">Serializable</span> {
+  <span class="fn">toJSON</span>(): <span class="tp">string</span>;
+}
+<span class="kw">interface</span> <span class="tp">Cacheable</span> {
+  cacheKey: <span class="tp">string</span>;
+}
+
+<span class="cm">// Can implement MULTIPLE interfaces</span>
+<span class="kw">class</span> <span class="tp">User</span>
+  <span class="kw">implements</span> <span class="tp">Serializable</span>, <span class="tp">Cacheable</span> {
+  cacheKey <span class="op">=</span> <span class="str">'user'</span>;
+  <span class="fn">toJSON</span>() {
+    <span class="kw">return</span> <span class="tp">JSON</span>.<span class="fn">stringify</span>(<span class="kw">this</span>);
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <p><strong>Decision rule:</strong> <em>"Does it share <u>code</u>?"</em> → Abstract class. <em>"Does it share a <u>shape/contract</u>?"</em> → Interface. In Angular DI, interfaces can be used as tokens only via <code>InjectionToken</code> since interfaces are erased at runtime.</p>
+      </div>
+    </section>
+
+    <!-- 5. Polymorphism (intro) -->
+    <section id="polymorphism">
+      <div class="section-head">
+        <span class="sec-num">05</span>
+        <h2>Polymorphism</h2>
+      </div>
+      <p>"Many forms" — same method call, different behavior based on the actual instance type. This is what makes shared base-class code powerful without knowing the concrete subclass.</p>
+      <div class="code-block">
+        <div class="code-label">Angular — polymorphic notification service</div>
+        <pre><span class="kw">interface</span> <span class="tp">Notifier</span> {
+  <span class="fn">send</span>(msg: <span class="tp">string</span>): <span class="tp">void</span>;
+}
+
+<span class="kw">class</span> <span class="tp">EmailNotifier</span> <span class="kw">implements</span> <span class="tp">Notifier</span> {
+  <span class="fn">send</span>(msg: <span class="tp">string</span>) { <span class="cm">/* send email */</span> }
+}
+
+<span class="kw">class</span> <span class="tp">PushNotifier</span> <span class="kw">implements</span> <span class="tp">Notifier</span> {
+  <span class="fn">send</span>(msg: <span class="tp">string</span>) { <span class="cm">/* send push */</span> }
+}
+
+<span class="cm">// Consumer doesn't care which — just calls send()</span>
+<span class="kw">class</span> <span class="tp">AlertService</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> notifiers: <span class="tp">Notifier</span>[]) {}
+  <span class="fn">alert</span>(msg: <span class="tp">string</span>) {
+    <span class="kw">this</span>.notifiers.<span class="fn">forEach</span>(n <span class="op">=></span> n.<span class="fn">send</span>(msg)); <span class="cm">// polymorphic</span>
+  }
+}</pre>
+      </div>
+      <div class="callout right">
+        <span class="callout-icon">✅</span>
+        <p><strong>Real benefit:</strong> Adding a new <code>SMSNotifier</code> requires <em>zero changes</em> to <code>AlertService</code> — just add it to the array. This is the Open/Closed Principle in action.</p>
+      </div>
+    </section>
+
+    <!-- 6. Static Members -->
+    <section id="static">
+      <div class="section-head">
+        <span class="sec-num">06</span>
+        <h2>Static Members</h2>
+      </div>
+      <p>Static members belong to the <strong>class itself</strong>, not to instances. Think of them as class-level global state or utilities.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pattern</th><th>Use case</th><th>Warning</th></tr></thead>
+          <tbody>
+            <tr><td>static counter</td><td>Track instance count, generate IDs</td><td>Shared state — reset between tests</td></tr>
+            <tr><td>static factory</td><td>Named constructors (e.g. <code>User.fromDTO(dto)</code>)</td><td>Can't be overridden cleanly in subclasses</td></tr>
+            <tr><td>static singleton</td><td>Config, logger, registry</td><td>Hard to test; prefer DI in Angular</td></tr>
+            <tr><td>static constants</td><td>Config values, enum-like</td><td>Fine — safest use</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-block">
+        <div class="code-label">Static factory method — production pattern</div>
+        <pre><span class="kw">class</span> <span class="tp">ApiError</span> {
+  <span class="kw">static</span> <span class="fn">fromResponse</span>(res: <span class="tp">HttpErrorResponse</span>): <span class="tp">ApiError</span> {
+    <span class="kw">return</span> <span class="kw">new</span> <span class="tp">ApiError</span>(res.status, res.error?.message <span class="op">??</span> <span class="str">'Unknown error'</span>);
+  }
+  <span class="kw">private</span> <span class="kw">constructor</span>(
+    <span class="kw">public readonly</span> status: <span class="tp">number</span>,
+    <span class="kw">public readonly</span> message: <span class="tp">string</span>
+  ) {}
+}
+<span class="cm">// Usage — clear intent, can't create invalid errors</span>
+<span class="kw">const</span> err <span class="op">=</span> <span class="tp">ApiError</span>.<span class="fn">fromResponse</span>(httpErr);</pre>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p><strong>In Angular:</strong> Avoid static singleton pattern (<code>static instance</code>) — use Angular's DI instead. Static singletons bypass DI, making testing and scoping impossible.</p>
+      </div>
+    </section>
+
+    <!-- 7. Getters & Setters -->
+    <section id="accessors">
+      <div class="section-head">
+        <span class="sec-num">07</span>
+        <h2>Getters &amp; Setters</h2>
+      </div>
+      <p>Look like property access, but run logic. Use when you need <strong>computed values or validation on assignment</strong>. Don't overuse — setters with side effects are hard to trace.</p>
+      <div class="compare">
+        <div class="compare-col">
+          <div class="code-block">
+            <div class="code-label">Getter — computed property</div>
+            <pre><span class="kw">class</span> <span class="tp">Cart</span> {
+  <span class="kw">private</span> _items: <span class="tp">Item</span>[] <span class="op">=</span> [];
+
+  <span class="kw">get</span> <span class="fn">total</span>(): <span class="tp">number</span> {
+    <span class="kw">return</span> <span class="kw">this</span>._items
+      .<span class="fn">reduce</span>((sum, i) <span class="op">=></span> sum <span class="op">+</span> i.price, <span class="num">0</span>);
+  }
+}
+<span class="cm">// Reads like a property</span>
+cart.total  <span class="cm">// ← calls the getter fn</span></pre>
+          </div>
+        </div>
+        <div class="compare-col">
+          <div class="code-block">
+            <div class="code-label">Setter — validation on write</div>
+            <pre><span class="kw">class</span> <span class="tp">Product</span> {
+  <span class="kw">private</span> _price: <span class="tp">number</span> <span class="op">=</span> <span class="num">0</span>;
+
+  <span class="kw">set</span> <span class="fn">price</span>(v: <span class="tp">number</span>) {
+    <span class="kw">if</span> (v <span class="op">&lt;</span> <span class="num">0</span>) <span class="kw">throw new</span> <span class="tp">Error</span>(<span class="str">'Negative price'</span>);
+    <span class="kw">this</span>._price <span class="op">=</span> v;
+  }
+  <span class="kw">get</span> <span class="fn">price</span>(): <span class="tp">number</span> { <span class="kw">return</span> <span class="kw">this</span>._price; }
+}
+product.price <span class="op">=</span> <span class="op">-</span><span class="num">1</span>; <span class="cm">// ← throws</span></pre>
+          </div>
+        </div>
+      </div>
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p><strong>Angular gotcha:</strong> Getters called in templates are re-evaluated every change detection cycle. For expensive computations, use a signal or a pipe instead.</p>
+      </div>
+    </section>
+
+    <!-- 8. Mistakes -->
+    <section id="mistakes">
+      <div class="section-head">
+        <span class="sec-num">08</span>
+        <h2>❌ Common Mistakes</h2>
+      </div>
+      <div class="mistake-list">
+        <div class="mistake-card">
+          <h4>1. Inheritance for code reuse (not IS-A)</h4>
+          <p>Extending a class just to get its methods when there is no real parent-child relationship. Causes tight coupling.</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Use composition — inject the helper service instead of extending it.</p>
+        </div>
+        <div class="mistake-card">
+          <h4>2. Forgetting super() in subclass constructor</h4>
+          <p><code>ReferenceError: Must call super constructor in derived class before accessing 'this'</code> — runtime crash, not compile error.</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Always <code>super(...args)</code> as the first line in a subclass constructor.</p>
+        </div>
+        <div class="mistake-card">
+          <h4>3. Using interface as DI token</h4>
+          <p>Interfaces are erased at runtime. <code>@Inject(MyInterface)</code> fails — Angular DI needs a runtime value.</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Use <code>InjectionToken&lt;MyInterface&gt;</code> or an abstract class as the token.</p>
+        </div>
+        <div class="mistake-card">
+          <h4>4. Public everything (no access modifiers)</h4>
+          <p>No modifiers = all public. Internal state can be mutated by any consumer. Breaks encapsulation.</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Default to <code>private</code>. Escalate to <code>protected</code> or <code>public</code> only when needed.</p>
+        </div>
+        <div class="mistake-card">
+          <h4>5. Deep inheritance chains (3+ levels)</h4>
+          <p>A → B → C → D. When D breaks, you trace through 4 files. Extremely common in enterprise code — "just add a feature by extending".</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Max 2 levels. Beyond that, compose with mixins or services.</p>
+        </div>
+        <div class="mistake-card">
+          <h4>6. Getters with heavy computation in templates</h4>
+          <p>A getter called in an Angular template runs every change detection cycle — potentially hundreds of times per second.</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Cache the result in a field, use a <code>signal()</code>, or use a <code>pure</code> pipe.</p>
+        </div>
+        <div class="mistake-card">
+          <h4>7. Static state in Angular services</h4>
+          <p>Static properties share state across ALL DI scopes. A lazy-loaded module gets the same static value as the root injector.</p>
+          <span class="fix-label">✅ Fix:</span>
+          <p>Use Angular DI scoping (root / module / component) for state management — not static.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Production Patterns -->
+    <section id="production">
+      <div class="section-head">
+        <span class="sec-num">09</span>
+        <h2>Production Patterns</h2>
+      </div>
+      <h3>Pattern 1 — Generic Base Service (CRUD)</h3>
+      <div class="code-block">
+        <div class="code-label">enterprise — base CRUD service</div>
+        <pre><span class="kw">abstract class</span> <span class="tp">CrudService</span>&lt;<span class="tp">T</span>, <span class="tp">CreateDTO</span>, <span class="tp">UpdateDTO</span>&gt; {
+  <span class="kw">constructor</span>(
+    <span class="kw">protected</span> http: <span class="tp">HttpClient</span>,
+    <span class="kw">protected readonly</span> resource: <span class="tp">string</span>
+  ) {}
+
+  <span class="fn">list</span>():    <span class="tp">Observable</span>&lt;<span class="tp">T</span>[]&gt;  { <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">T</span>[]&gt;(<span class="kw">this</span>.resource); }
+  <span class="fn">get</span>(id):   <span class="tp">Observable</span>&lt;<span class="tp">T</span>&gt;   { <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">T</span>&gt;(<span class="str">`<span class="op">${</span><span class="kw">this</span>.resource<span class="op">}</span>/<span class="op">${</span>id<span class="op">}</span>`</span>); }
+  <span class="fn">create</span>(dto: <span class="tp">CreateDTO</span>): <span class="tp">Observable</span>&lt;<span class="tp">T</span>&gt; { <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">post</span>&lt;<span class="tp">T</span>&gt;(<span class="kw">this</span>.resource, dto); }
+  <span class="fn">update</span>(id, dto: <span class="tp">UpdateDTO</span>): <span class="tp">Observable</span>&lt;<span class="tp">T</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">patch</span>&lt;<span class="tp">T</span>&gt;(<span class="str">`<span class="op">${</span><span class="kw">this</span>.resource<span class="op">}</span>/<span class="op">${</span>id<span class="op">}</span>`</span>, dto);
+  }
+  <span class="fn">delete</span>(id): <span class="tp">Observable</span>&lt;<span class="kw">void</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">delete</span>&lt;<span class="kw">void</span>&gt;(<span class="str">`<span class="op">${</span><span class="kw">this</span>.resource<span class="op">}</span>/<span class="op">${</span>id<span class="op">}</span>`</span>);
+  }
+}
+
+<span class="deco">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">class</span> <span class="tp">UserService</span> <span class="kw">extends</span> <span class="tp">CrudService</span>&lt;<span class="tp">User</span>, <span class="tp">CreateUserDTO</span>, <span class="tp">UpdateUserDTO</span>&gt; {
+  <span class="kw">constructor</span>(http: <span class="tp">HttpClient</span>) { <span class="kw">super</span>(http, <span class="str">'/api/users'</span>); }
+
+  <span class="fn">search</span>(query: <span class="tp">string</span>): <span class="tp">Observable</span>&lt;<span class="tp">User</span>[]&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">User</span>[]&gt;(<span class="str">`/api/users?q=<span class="op">${</span>query<span class="op">}</span>`</span>);
+  }
+}</pre>
+      </div>
+      <h3>Pattern 2 — Strategy via Polymorphism</h3>
+      <div class="code-block">
+        <div class="code-label">export strategy — replace implementation without changing consumer</div>
+        <pre><span class="kw">interface</span> <span class="tp">ExportStrategy</span> { <span class="fn">export</span>(data: <span class="tp">Report</span>[]): <span class="kw">void</span>; }
+
+<span class="kw">class</span> <span class="tp">PdfExport</span>  <span class="kw">implements</span> <span class="tp">ExportStrategy</span> { <span class="fn">export</span>(d) { <span class="cm">/* jsPDF */</span> } }
+<span class="kw">class</span> <span class="tp">CsvExport</span>  <span class="kw">implements</span> <span class="tp">ExportStrategy</span> { <span class="fn">export</span>(d) { <span class="cm">/* stringify */</span> } }
+<span class="kw">class</span> <span class="tp">XlsxExport</span> <span class="kw">implements</span> <span class="tp">ExportStrategy</span> { <span class="fn">export</span>(d) { <span class="cm">/* xlsx */</span> } }
+
+<span class="kw">const</span> <span class="tp">EXPORT_STRATEGY</span> <span class="op">=</span> <span class="kw">new</span> <span class="tp">InjectionToken</span>&lt;<span class="tp">ExportStrategy</span>&gt;(<span class="str">'ExportStrategy'</span>);
+<span class="cm">// Component just calls strategy.export() — doesn't know or care which</span></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════ ADVANCED / DOUBTS ════════════════════════════ -->
+    <div class="divider">
+      <span class="divider-label">🧩 Advanced — Your Doubts Answered</span>
+    </div>
+
+    <!-- DOUBTS BANNER -->
+    <div class="doubts-banner" id="doubts">
+      <h3>📌 Your Doubts — Covered Below</h3>
+      <ul>
+        <li><strong>Composition vs Inheritance</strong> — What's the problem with inheritance? When IS it right? What exactly is composition?</li>
+        <li><strong>DI &amp; Loose Coupling</strong> — How does DI break tight coupling? What changes? With before/after diagrams.</li>
+        <li><strong>Polymorphism</strong> — Deep dive with 8 different real Angular use cases and code examples.</li>
+        <li><strong>Static Patterns</strong> — Simply: what each is, when to use, when to avoid in Angular.</li>
+      </ul>
+    </div>
+
+    <!-- A1. Composition vs Inheritance -->
+    <section id="composition">
+      <div class="section-head">
+        <span class="sec-num adv">A1</span>
+        <h2>Composition vs Inheritance — Deep Dive</h2>
+      </div>
+
+      <h3>The problem with inheritance</h3>
+      <p>Inheritance looks great for 1-2 levels. The moment requirements change or new combinations appear, the rigid tree breaks down.</p>
+      <div class="callout warn">
+        <span class="callout-icon">🦍</span>
+        <p><strong>The Banana-Gorilla-Jungle Problem:</strong> You wanted a banana. Inheritance gave you the gorilla holding the banana, and the entire jungle it lives in. You asked for one method — you got the entire parent class chain.</p>
+      </div>
+      <div class="code-block">
+        <div class="code-label bad">❌ Inheritance breaks down — fragile base class problem</div>
+        <pre><span class="kw">class</span> <span class="tp">Animal</span> {
+  <span class="fn">breathe</span>() {} <span class="fn">move</span>() {}
+}
+<span class="kw">class</span> <span class="tp">Bird</span> <span class="kw">extends</span> <span class="tp">Animal</span> {
+  <span class="fn">fly</span>() {}   <span class="cm">// all birds fly... right?</span>
+}
+<span class="kw">class</span> <span class="tp">Penguin</span> <span class="kw">extends</span> <span class="tp">Bird</span> {
+  <span class="cm">// ❌ Penguin can't fly! But it INHERITS fly()</span>
+  <span class="fn">fly</span>() { <span class="kw">throw new</span> <span class="tp">Error</span>(<span class="str">"Penguins can't fly"</span>); }
+}
+<span class="cm">// Enterprise reality: parent method rename → ALL children break</span></pre>
+      </div>
+
+      <h3>Problems with deep inheritance</h3>
+      <ul>
+        <li><strong>Fragile base class</strong> — changing a parent method signature breaks all subclasses at once</li>
+        <li><strong>Gorilla-banana</strong> — you get ALL parent behavior whether you want it or not</li>
+        <li><strong>Single inheritance limit</strong> — a class can only extend one parent in TS/JS</li>
+        <li><strong>Hard to test</strong> — testing a child forces construction of all parent dependencies</li>
+        <li><strong>Misleading IS-A</strong> — Penguin IS-A Bird is true in life, but wrong in software when "Bird" implies "can fly"</li>
+      </ul>
+
+      <h3>When inheritance IS the right choice</h3>
+      <div class="callout right">
+        <span class="callout-icon">✅</span>
+        <p><strong>Use inheritance only when:</strong> (1) A true IS-A relationship exists AND (2) subclasses genuinely share behavior they shouldn't re-implement AND (3) the hierarchy is shallow (max 2 levels). Examples: Angular's <code>AbstractControl → FormControl/FormGroup</code>, or your own <code>BaseApiService → UserService</code>.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Situation</th><th>Use Inheritance?</th><th>Use Composition?</th></tr></thead>
+          <tbody>
+            <tr><td>UserService needs HTTP utility</td><td>❌ No — not IS-A</td><td>✅ Inject HttpClient</td></tr>
+            <tr><td>UserService IS-A BaseApiService</td><td>✅ Yes — true IS-A, shared logic</td><td>Could work either way</td></tr>
+            <tr><td>Need behavior from 2+ sources</td><td>❌ Can't extend 2 classes</td><td>✅ Inject 2 services</td></tr>
+            <tr><td>Want to swap impl at runtime</td><td>❌ Static hierarchy</td><td>✅ Swap injected dep</td></tr>
+            <tr><td>Abstract base with template method</td><td>✅ Abstract class</td><td>Not applicable</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Composition — what it actually is</h3>
+      <p>Instead of <em>inheriting</em> behavior from a parent, a class <em>holds references</em> to objects that provide the behavior it needs. <strong>"HAS-A" instead of "IS-A".</strong></p>
+      <div class="callout info">
+        <span class="callout-icon">🧩</span>
+        <p><strong>Mental model:</strong> A car doesn't inherit from Engine + Wheels + AC. It HAS an engine, wheels, AC. Each is independently replaceable. You can swap the engine without touching the wheels.</p>
+      </div>
+
+      <div class="compare">
+        <div>
+          <div class="code-block">
+            <div class="code-label bad">❌ Inheritance — rigid</div>
+            <pre><span class="kw">class</span> <span class="tp">ReportService</span>
+  <span class="kw">extends</span> <span class="tp">EmailService</span> {
+  <span class="cm">// Coupled to email forever</span>
+  <span class="cm">// Can't swap to SMS without</span>
+  <span class="cm">// changing class hierarchy</span>
+  <span class="fn">generateAndSend</span>() {
+    <span class="kw">const</span> r <span class="op">=</span> <span class="kw">this</span>.<span class="fn">build</span>();
+    <span class="kw">this</span>.<span class="fn">send</span>(r); <span class="cm">// inherited</span>
+  }
+}</pre>
+          </div>
+        </div>
+        <div>
+          <div class="code-block">
+            <div class="code-label good">✅ Composition — flexible</div>
+            <pre><span class="kw">class</span> <span class="tp">ReportService</span> {
+  <span class="kw">constructor</span>(
+    <span class="kw">private</span> notifier: <span class="tp">Notifier</span>
+    <span class="cm">// ← can be Email, SMS, Push</span>
+    <span class="cm">// ← swap via DI, no code change</span>
+  ) {}
+
+  <span class="fn">generateAndSend</span>() {
+    <span class="kw">const</span> r <span class="op">=</span> <span class="kw">this</span>.<span class="fn">build</span>();
+    <span class="kw">this</span>.notifier.<span class="fn">send</span>(r);
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>Composition use cases in Angular</h3>
+      <div class="code-block">
+        <div class="code-label">Composing services for complex domain logic</div>
+        <pre><span class="cm">// Instead of a massive OrderService that extends multiple things:</span>
+<span class="deco">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">class</span> <span class="tp">OrderService</span> {
+  <span class="kw">constructor</span>(
+    <span class="kw">private</span> pricing:   <span class="tp">PricingService</span>,     <span class="cm">// HAS pricing logic</span>
+    <span class="kw">private</span> inventory: <span class="tp">InventoryService</span>,   <span class="cm">// HAS inventory check</span>
+    <span class="kw">private</span> notifier:  <span class="tp">NotificationService</span>, <span class="cm">// HAS notification</span>
+    <span class="kw">private</span> analytics: <span class="tp">AnalyticsService</span>,    <span class="cm">// HAS analytics</span>
+  ) {}
+
+  <span class="kw">async</span> <span class="fn">placeOrder</span>(order: <span class="tp">Order</span>): <span class="tp">Promise</span>&lt;<span class="tp">OrderResult</span>&gt; {
+    <span class="kw">const</span> price <span class="op">=</span> <span class="kw">await</span> <span class="kw">this</span>.pricing.<span class="fn">calculate</span>(order);
+    <span class="kw">const</span> ok    <span class="op">=</span> <span class="kw">await</span> <span class="kw">this</span>.inventory.<span class="fn">reserve</span>(order);
+    <span class="kw">if</span> (!ok) <span class="kw">throw new</span> <span class="tp">Error</span>(<span class="str">'Out of stock'</span>);
+    <span class="kw">await</span> <span class="kw">this</span>.notifier.<span class="fn">orderConfirmed</span>(order);
+    <span class="kw">this</span>.analytics.<span class="fn">track</span>(<span class="str">'order_placed'</span>, order);
+    <span class="kw">return</span> { price, orderId: <span class="kw">this</span>.<span class="fn">newId</span>() };
+  }
+}
+<span class="cm">// Each service: independently testable, swappable, single-responsibility</span></pre>
+      </div>
+    </section>
+
+    <!-- A2. DI & Coupling -->
+    <section id="di-coupling">
+      <div class="section-head">
+        <span class="sec-num adv">A2</span>
+        <h2>DI &amp; Loose Coupling — How It Works</h2>
+      </div>
+
+      <h3>What is tight coupling?</h3>
+      <p>When a class creates its own dependencies using <code>new</code>, it is <strong>hardwired</strong> to that specific implementation. Changing the dependency means changing the class.</p>
+
+      <div class="coupling-grid">
+        <div class="coupling-box tight">
+          <h4>❌ Tight Coupling</h4>
+          <div class="dep-chain">
+            <div class="dep-item" style="background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.3)">UserComponent</div>
+            <div class="dep-arrow">↓ new (hardwired)</div>
+            <div class="dep-item" style="background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.3)">RealUserService</div>
+            <div class="dep-arrow">↓ new (hardwired)</div>
+            <div class="dep-item" style="background:rgba(248,81,73,.12);color:var(--red);border:1px solid rgba(248,81,73,.3)">RealHttpClient</div>
+          </div>
+          <p style="font-size:12px;margin-top:10px;color:var(--muted)">Can't test. Can't swap. Can't mock. Change one = change all.</p>
+        </div>
+        <div class="coupling-box loose">
+          <h4>✅ Loose Coupling (DI)</h4>
+          <div class="dep-chain">
+            <div class="dep-item" style="background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.3)">UserComponent</div>
+            <div class="dep-arrow">↓ depends on interface</div>
+            <div class="dep-item" style="background:rgba(88,166,255,.12);color:var(--accent);border:1px solid rgba(88,166,255,.3)">UserService (token)</div>
+            <div class="dep-arrow">↓ injector provides</div>
+            <div class="dep-item" style="background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.3)">RealUserService OR MockUserService</div>
+          </div>
+          <p style="font-size:12px;margin-top:10px;color:var(--muted)">Testable. Swappable. Change implementation, not the consumer.</p>
+        </div>
+      </div>
+
+      <div class="compare">
+        <div>
+          <div class="code-block">
+            <div class="code-label bad">❌ Tight — class builds its own deps</div>
+            <pre><span class="kw">class</span> <span class="tp">UserComponent</span> {
+  <span class="kw">private</span> svc <span class="op">=</span> <span class="kw">new</span> <span class="tp">UserService</span>();
+  <span class="cm">// Can't test without real HTTP</span>
+  <span class="cm">// Can't swap to mock</span>
+  <span class="cm">// UserService also does: </span>
+  <span class="cm">//   this.http = new HttpClient()</span>
+  <span class="cm">// Chain goes 3 levels deep</span>
+}</pre>
+          </div>
+        </div>
+        <div>
+          <div class="code-block">
+            <div class="code-label good">✅ Loose — ask for what you need</div>
+            <pre><span class="deco">@Component</span>({...})
+<span class="kw">class</span> <span class="tp">UserComponent</span> {
+  <span class="kw">constructor</span>(
+    <span class="kw">private</span> svc: <span class="tp">UserServiceBase</span>
+  ) {}
+  <span class="cm">// Angular decides what to inject</span>
+  <span class="cm">// Tests inject MockUserService</span>
+  <span class="cm">// Prod injects real UserService</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <span class="callout-icon">🔑</span>
+        <p><strong>The key shift:</strong> Tight coupling: <em>"I'll build what I need"</em> (uses <code>new</code>). Loose coupling: <em>"Give me what I need"</em> (receives via constructor). Angular's injector is the only one who knows <em>how</em> to build things and <em>which</em> implementation to use.</p>
+      </div>
+
+      <h3>3 Concrete DI benefits</h3>
+      <div class="code-block">
+        <div class="code-label">Benefit 1 — Swap for testing</div>
+        <pre><span class="cm">// Production: real HTTP</span>
+providers: [{ provide: <span class="tp">UserServiceBase</span>, useClass: <span class="tp">UserService</span> }]
+
+<span class="cm">// Tests: instant mock response, no HTTP</span>
+providers: [{ provide: <span class="tp">UserServiceBase</span>, useClass: <span class="tp">MockUserService</span> }]
+
+<span class="cm">// Zero changes to UserComponent — it never knew which it got</span></pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">Benefit 2 — Swap at module level (feature flags)</div>
+        <pre>providers: [{
+  provide: <span class="tp">ANALYTICS_SERVICE</span>,
+  useClass: environment.production
+    ? <span class="tp">GAAnalytics</span>          <span class="cm">// prod → Google Analytics</span>
+    : <span class="tp">ConsoleAnalytics</span>     <span class="cm">// dev  → console.log</span>
+}]</pre>
+      </div>
+      <div class="code-block">
+        <div class="code-label">Benefit 3 — Scope control (singleton vs fresh)</div>
+        <pre><span class="cm">// providedIn: 'root'     → singleton (one shared instance app-wide)</span>
+<span class="cm">// providers: [MyService]  → new instance per component</span>
+<span class="cm">// Without DI: new MyService() is always a fresh instance — no control</span></pre>
+      </div>
+    </section>
+
+    <!-- A3. Polymorphism Deep -->
+    <section id="poly-deep">
+      <div class="section-head">
+        <span class="sec-num adv">A3</span>
+        <h2>Polymorphism — Deep Dive</h2>
+      </div>
+      <p><strong>What is polymorphism?</strong> The same interface/method call produces different behavior depending on the <em>actual runtime type</em> of the object. The caller doesn't know or care which concrete type it's dealing with.</p>
+      <div class="callout info">
+        <span class="callout-icon">🧠</span>
+        <p><strong>Mental model:</strong> A universal remote's "Play" button works on any device — TV, DVD, soundbar. The remote doesn't know which brand/model. Each device interprets "Play" differently. That's polymorphism.</p>
+      </div>
+      <div class="compare">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:14px">
+          <p style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Interface-based (most common)</p>
+          <p style="font-size:12.5px;color:var(--muted)">Multiple classes implement the same interface. Caller holds interface type — works with any implementation. Add new implementations without changing the caller.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:14px">
+          <p style="font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Abstract class-based</p>
+          <p style="font-size:12.5px;color:var(--muted)">Parent defines abstract methods; each subclass overrides them. Parent type reference = polymorphic behavior. Useful when subclasses share common logic.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3a. Poly 8 examples -->
+    <section id="poly-examples">
+      <div class="section-head">
+        <span class="sec-num adv">A3a</span>
+        <h2>Polymorphism — 8 Real Angular Use Cases</h2>
+      </div>
+
+      <div class="poly-grid">
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">📣</span>
+            <div><h4>1. Notification System</h4><span class="sub">Email / SMS / Push / Slack</span></div>
+          </div>
+          <pre><span class="kw">interface</span> <span class="tp">Notifier</span> {
+  <span class="fn">send</span>(msg: <span class="tp">string</span>, to: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="kw">void</span>&gt;;
+}
+<span class="kw">class</span> <span class="tp">EmailNotifier</span> <span class="kw">implements</span> <span class="tp">Notifier</span> {
+  <span class="kw">async</span> <span class="fn">send</span>(msg, to) { <span class="cm">/* sendgrid */</span> }
+}
+<span class="kw">class</span> <span class="tp">SmsNotifier</span> <span class="kw">implements</span> <span class="tp">Notifier</span> {
+  <span class="kw">async</span> <span class="fn">send</span>(msg, to) { <span class="cm">/* twilio */</span> }
+}
+<span class="kw">class</span> <span class="tp">SlackNotifier</span> <span class="kw">implements</span> <span class="tp">Notifier</span> {
+  <span class="kw">async</span> <span class="fn">send</span>(msg, to) { <span class="cm">/* webhook */</span> }
+}
+<span class="cm">// AlertService just calls notifier.send()</span>
+<span class="cm">// Add WhatsApp → zero changes to AlertService</span></pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">💳</span>
+            <div><h4>2. Payment Gateway</h4><span class="sub">Stripe / PayPal / Cash / Crypto</span></div>
+          </div>
+          <pre><span class="kw">interface</span> <span class="tp">PaymentGateway</span> {
+  <span class="fn">charge</span>(amount: <span class="tp">number</span>, token: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="tp">Receipt</span>&gt;;
+  <span class="fn">refund</span>(txId: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="kw">void</span>&gt;;
+}
+<span class="kw">class</span> <span class="tp">StripeGateway</span> <span class="kw">implements</span> <span class="tp">PaymentGateway</span> { <span class="cm">/* ... */</span> }
+<span class="kw">class</span> <span class="tp">PayPalGateway</span> <span class="kw">implements</span> <span class="tp">PaymentGateway</span> { <span class="cm">/* ... */</span> }
+
+<span class="kw">class</span> <span class="tp">CheckoutService</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> gw: <span class="tp">PaymentGateway</span>) {}
+  <span class="kw">async</span> <span class="fn">pay</span>(amount: <span class="tp">number</span>, token: <span class="tp">string</span>) {
+    <span class="kw">return</span> <span class="kw">this</span>.gw.<span class="fn">charge</span>(amount, token);
+  }
+}
+<span class="cm">// Swap Stripe→PayPal in providers, zero code change</span></pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">📤</span>
+            <div><h4>3. Export Strategy</h4><span class="sub">PDF / CSV / Excel / JSON</span></div>
+          </div>
+          <pre><span class="kw">interface</span> <span class="tp">ExportStrategy</span>&lt;<span class="tp">T</span>&gt; {
+  <span class="fn">export</span>(data: <span class="tp">T</span>[], filename: <span class="tp">string</span>): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="tp">PdfExporter</span>&lt;<span class="tp">T</span>&gt; <span class="kw">implements</span> <span class="tp">ExportStrategy</span>&lt;<span class="tp">T</span>&gt; {
+  <span class="fn">export</span>(data, name) { <span class="cm">/* jsPDF */</span> }
+}
+<span class="kw">class</span> <span class="tp">CsvExporter</span>&lt;<span class="tp">T</span>&gt; <span class="kw">implements</span> <span class="tp">ExportStrategy</span>&lt;<span class="tp">T</span>&gt; {
+  <span class="fn">export</span>(data, name) { <span class="cm">/* csv-stringify */</span> }
+}
+<span class="cm">// User picks format → inject matching strategy</span>
+<span class="cm">// ReportComponent always calls strategy.export()</span></pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">✅</span>
+            <div><h4>4. Form Validators</h4><span class="sub">Angular ValidatorFn is polymorphism</span></div>
+          </div>
+          <pre><span class="cm">// Angular's ValidatorFn IS polymorphism</span>
+<span class="kw">type</span> <span class="tp">ValidatorFn</span> <span class="op">=</span>
+  (c: <span class="tp">AbstractControl</span>) <span class="op">=></span> <span class="tp">ValidationErrors</span> <span class="op">|</span> <span class="kw">null</span>;
+
+<span class="kw">const</span> <span class="fn">required</span>: <span class="tp">ValidatorFn</span> <span class="op">=</span> c <span class="op">=></span>
+  c.value ? <span class="kw">null</span> : { required: <span class="kw">true</span> };
+
+<span class="kw">const</span> <span class="fn">minLength</span> <span class="op">=</span> (n: <span class="tp">number</span>): <span class="tp">ValidatorFn</span> <span class="op">=></span> c <span class="op">=></span>
+  c.value?.length >= n ? <span class="kw">null</span> : { minLength: { n } };
+
+<span class="cm">// FormControl calls each the same way</span>
+<span class="kw">new</span> <span class="tp">FormControl</span>(<span class="str">''</span>, [<span class="fn">required</span>, <span class="fn">minLength</span>(<span class="num">8</span>)]);</pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">💾</span>
+            <div><h4>5. Storage Adapter</h4><span class="sub">LocalStorage / Session / Memory / IDB</span></div>
+          </div>
+          <pre><span class="kw">interface</span> <span class="tp">StorageAdapter</span> {
+  <span class="fn">get</span>&lt;<span class="tp">T</span>&gt;(key: <span class="tp">string</span>): <span class="tp">T</span> <span class="op">|</span> <span class="kw">null</span>;
+  <span class="fn">set</span>&lt;<span class="tp">T</span>&gt;(key: <span class="tp">string</span>, value: <span class="tp">T</span>): <span class="kw">void</span>;
+  <span class="fn">remove</span>(key: <span class="tp">string</span>): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="tp">LocalStorageAdapter</span> <span class="kw">implements</span> <span class="tp">StorageAdapter</span> { <span class="cm">/*...*/</span> }
+<span class="kw">class</span> <span class="tp">MemoryStorageAdapter</span> <span class="kw">implements</span> <span class="tp">StorageAdapter</span> { <span class="cm">/*...*/</span> }
+<span class="cm">// SSR  → inject Memory (no window/localStorage)</span>
+<span class="cm">// Browser → inject LocalStorage</span>
+<span class="cm">// Tests → inject Memory (no browser needed)</span></pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">🔐</span>
+            <div><h4>6. Route Guards</h4><span class="sub">Different guards, same CanActivateFn shape</span></div>
+          </div>
+          <pre><span class="cm">// Angular's CanActivateFn is polymorphic</span>
+<span class="kw">type</span> <span class="tp">CanActivateFn</span> <span class="op">=</span>
+  (route, state) <span class="op">=></span> <span class="tp">Observable</span>&lt;<span class="tp">boolean</span>&gt; <span class="op">|</span> <span class="tp">boolean</span>;
+
+<span class="kw">const</span> <span class="fn">authGuard</span>: <span class="tp">CanActivateFn</span> <span class="op">=</span> () <span class="op">=></span>
+  <span class="fn">inject</span>(<span class="tp">AuthService</span>).<span class="fn">isLoggedIn</span>();
+<span class="kw">const</span> <span class="fn">roleGuard</span>: <span class="tp">CanActivateFn</span> <span class="op">=</span> (r) <span class="op">=></span>
+  <span class="fn">inject</span>(<span class="tp">AuthService</span>).<span class="fn">hasRole</span>(r.data.role);
+<span class="kw">const</span> <span class="fn">featureGuard</span>: <span class="tp">CanActivateFn</span> <span class="op">=</span> (r) <span class="op">=></span>
+  <span class="fn">inject</span>(<span class="tp">FeatureService</span>).<span class="fn">isEnabled</span>(r.data.feature);
+
+<span class="cm">// Router applies all identically</span>
+{ path: <span class="str">'admin'</span>, canActivate: [<span class="fn">authGuard</span>, <span class="fn">roleGuard</span>] }</pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">📋</span>
+            <div><h4>7. Logger / Telemetry</h4><span class="sub">Console / Datadog / Sentry / Splunk</span></div>
+          </div>
+          <pre><span class="kw">interface</span> <span class="tp">Logger</span> {
+  <span class="fn">log</span>(msg: <span class="tp">string</span>, ctx?: <span class="tp">Record</span>&lt;<span class="tp">string</span>, <span class="kw">unknown</span>&gt;): <span class="kw">void</span>;
+  <span class="fn">error</span>(err: <span class="tp">Error</span>, ctx?: <span class="tp">Record</span>&lt;<span class="tp">string</span>, <span class="kw">unknown</span>&gt;): <span class="kw">void</span>;
+}
+<span class="kw">class</span> <span class="tp">ConsoleLogger</span> <span class="kw">implements</span> <span class="tp">Logger</span> { <span class="cm">/* console.log */</span> }
+<span class="kw">class</span> <span class="tp">DatadogLogger</span> <span class="kw">implements</span> <span class="tp">Logger</span> { <span class="cm">/* dd.log */</span> }
+<span class="kw">class</span> <span class="tp">CompositeLogger</span> <span class="kw">implements</span> <span class="tp">Logger</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> loggers: <span class="tp">Logger</span>[]) {}
+  <span class="fn">log</span>(m, c) { <span class="kw">this</span>.loggers.<span class="fn">forEach</span>(l <span class="op">=></span> l.<span class="fn">log</span>(m, c)); }
+  <span class="fn">error</span>(e, c) { <span class="kw">this</span>.loggers.<span class="fn">forEach</span>(l <span class="op">=></span> l.<span class="fn">error</span>(e, c)); }
+}
+<span class="cm">// Switch Console→Datadog in prod — zero service changes</span></pre>
+        </div>
+
+        <div class="poly-card">
+          <div class="poly-card-head">
+            <span class="icon">🔗</span>
+            <div><h4>8. HTTP Interceptors</h4><span class="sub">Polymorphic middleware pipeline</span></div>
+          </div>
+          <pre><span class="cm">// All interceptors share the same shape:</span>
+<span class="kw">type</span> <span class="tp">HttpInterceptorFn</span> <span class="op">=</span>
+  (req: <span class="tp">HttpRequest</span>&lt;<span class="kw">unknown</span>&gt;, next: <span class="tp">HttpHandlerFn</span>)
+    <span class="op">=></span> <span class="tp">Observable</span>&lt;<span class="tp">HttpEvent</span>&lt;<span class="kw">unknown</span>&gt;&gt;;
+
+<span class="kw">const</span> <span class="fn">authInterceptor</span>: <span class="tp">HttpInterceptorFn</span> <span class="op">=</span> (req, next) <span class="op">=></span>
+  <span class="fn">next</span>(req.<span class="fn">clone</span>({ setHeaders: { Authorization: <span class="fn">token</span>() } }));
+
+<span class="kw">const</span> <span class="fn">retryInterceptor</span>: <span class="tp">HttpInterceptorFn</span> <span class="op">=</span> (req, next) <span class="op">=></span>
+  <span class="fn">next</span>(req).<span class="fn">pipe</span>(<span class="fn">retry</span>(<span class="num">3</span>));
+
+<span class="cm">// HttpClient runs all identically — same interface</span></pre>
+        </div>
+      </div>
+
+      <h3>Abstract class polymorphism — template method pattern</h3>
+      <div class="code-block">
+        <div class="code-label">Shared algorithm, swappable steps</div>
+        <pre><span class="kw">abstract class</span> <span class="tp">DataImporter</span>&lt;<span class="tp">T</span>&gt; {
+  <span class="cm">// Template method — defines the algorithm</span>
+  <span class="kw">async</span> <span class="fn">import</span>(source: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="tp">T</span>[]&gt; {
+    <span class="kw">const</span> raw    <span class="op">=</span> <span class="kw">await</span> <span class="kw">this</span>.<span class="fn">fetch</span>(source);   <span class="cm">// ← subclass implements</span>
+    <span class="kw">const</span> parsed <span class="op">=</span> <span class="kw">this</span>.<span class="fn">parse</span>(raw);            <span class="cm">// ← subclass implements</span>
+    <span class="kw">const</span> valid  <span class="op">=</span> <span class="kw">this</span>.<span class="fn">validate</span>(parsed);      <span class="cm">// ← shared, can override</span>
+    <span class="kw">return</span> valid;
+  }
+  <span class="kw">protected abstract</span> <span class="fn">fetch</span>(src: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="tp">string</span>&gt;;
+  <span class="kw">protected abstract</span> <span class="fn">parse</span>(raw: <span class="tp">string</span>): <span class="tp">T</span>[];
+  <span class="kw">protected</span> <span class="fn">validate</span>(items: <span class="tp">T</span>[]): <span class="tp">T</span>[] { <span class="kw">return</span> items.<span class="fn">filter</span>(<span class="tp">Boolean</span>); }
+}
+
+<span class="kw">class</span> <span class="tp">CsvImporter</span> <span class="kw">extends</span> <span class="tp">DataImporter</span>&lt;<span class="tp">Product</span>&gt; {
+  <span class="kw">protected async</span> <span class="fn">fetch</span>(src) { <span class="kw">return</span> <span class="kw">await</span> (<span class="kw">await</span> <span class="fn">fetch</span>(src)).<span class="fn">text</span>(); }
+  <span class="kw">protected</span> <span class="fn">parse</span>(raw): <span class="tp">Product</span>[] { <span class="kw">return</span> <span class="fn">parseCsv</span>(raw); }
+}
+<span class="kw">class</span> <span class="tp">JsonImporter</span> <span class="kw">extends</span> <span class="tp">DataImporter</span>&lt;<span class="tp">Product</span>&gt; {
+  <span class="kw">protected async</span> <span class="fn">fetch</span>(src) { <span class="kw">return</span> <span class="kw">await</span> (<span class="kw">await</span> <span class="fn">fetch</span>(src)).<span class="fn">text</span>(); }
+  <span class="kw">protected</span> <span class="fn">parse</span>(raw): <span class="tp">Product</span>[] { <span class="kw">return</span> <span class="tp">JSON</span>.<span class="fn">parse</span>(raw); }
+}
+<span class="cm">// importer.import(url) — caller doesn't know CSV vs JSON</span></pre>
+      </div>
+
+      <h3>Runtime polymorphism via DI — the most powerful form in Angular</h3>
+      <div class="code-block">
+        <div class="code-label">Swap entire behavior at module boundary</div>
+        <pre><span class="kw">const</span> <span class="tp">CHART_RENDERER</span> <span class="op">=</span> <span class="kw">new</span> <span class="tp">InjectionToken</span>&lt;<span class="tp">ChartRenderer</span>&gt;(<span class="str">'ChartRenderer'</span>);
+
+<span class="cm">// Feature module A uses D3</span>
+{ provide: <span class="tp">CHART_RENDERER</span>, useClass: <span class="tp">D3ChartRenderer</span> }
+
+<span class="cm">// Feature module B uses Chart.js</span>
+{ provide: <span class="tp">CHART_RENDERER</span>, useClass: <span class="tp">ChartJsRenderer</span> }
+
+<span class="cm">// DashboardComponent just calls renderer.draw(data)</span>
+<span class="deco">@Component</span>({...})
+<span class="kw">class</span> <span class="tp">DashboardComponent</span> {
+  renderer <span class="op">=</span> <span class="fn">inject</span>(<span class="tp">CHART_RENDERER</span>);
+  <span class="fn">ngOnInit</span>() { <span class="kw">this</span>.renderer.<span class="fn">draw</span>(<span class="kw">this</span>.data); }
+}</pre>
+      </div>
+
+      <div class="callout right">
+        <span class="callout-icon">✅</span>
+        <p><strong>The payoff:</strong> Adding a new behavior (WhatsApp notifier, crypto payment, XLSX export) requires <em>zero changes to existing code</em> — just create a new class that implements the interface. Open/Closed Principle: open for extension, closed for modification.</p>
+      </div>
+    </section>
+
+    <!-- A4. Static Patterns -->
+    <section id="static-adv">
+      <div class="section-head">
+        <span class="sec-num adv">A4</span>
+        <h2>Static Patterns — Simply</h2>
+      </div>
+      <p>Quick overview of the patterns you'll actually use — and one to avoid in Angular.</p>
+
+      <div class="static-grid">
+        <div class="static-card">
+          <h4>static constants</h4>
+          <p>Config values, limits, keys scoped to a class namespace.</p>
+          <p class="tag-use">✅ Safe — use freely</p>
+          <div class="code-block" style="margin-top:8px">
+            <pre style="font-size:11px"><span class="kw">class</span> <span class="tp">ApiConfig</span> {
+  <span class="kw">static readonly</span> BASE    <span class="op">=</span> <span class="str">'/api/v2'</span>;
+  <span class="kw">static readonly</span> TIMEOUT <span class="op">=</span> <span class="num">5000</span>;
+}</pre>
+          </div>
+        </div>
+
+        <div class="static-card">
+          <h4>static factory method</h4>
+          <p>Named constructors — create objects with intent, validate before construction.</p>
+          <p class="tag-use">✅ Great pattern</p>
+          <div class="code-block" style="margin-top:8px">
+            <pre style="font-size:11px"><span class="kw">class</span> <span class="tp">ApiError</span> {
+  <span class="kw">static</span> <span class="fn">fromHttp</span>(r: <span class="tp">HttpErrorResponse</span>) {
+    <span class="kw">return</span> <span class="kw">new</span> <span class="tp">ApiError</span>(r.status, r.message);
+  }
+  <span class="kw">private</span> <span class="fn">constructor</span>(
+    <span class="kw">public</span> status: <span class="tp">number</span>,
+    <span class="kw">public</span> msg: <span class="tp">string</span>
+  ) {}
+}</pre>
+          </div>
+        </div>
+
+        <div class="static-card">
+          <h4>static registry / map</h4>
+          <p>Map keys to implementations — lookup table pattern.</p>
+          <p class="tag-use">✅ Useful for strategy maps</p>
+          <div class="code-block" style="margin-top:8px">
+            <pre style="font-size:11px"><span class="kw">class</span> <span class="tp">ExporterRegistry</span> {
+  <span class="kw">static readonly</span> map <span class="op">=</span> {
+    pdf: <span class="kw">new</span> <span class="tp">PdfExporter</span>(),
+    csv: <span class="kw">new</span> <span class="tp">CsvExporter</span>(),
+  };
+  <span class="kw">static</span> <span class="fn">get</span>(type: <span class="tp">string</span>) {
+    <span class="kw">return</span> <span class="kw">this</span>.map[type];
+  }
+}</pre>
+          </div>
+        </div>
+
+        <div class="static-card">
+          <h4>static singleton ⚠️</h4>
+          <p>Single shared instance via static property.</p>
+          <p class="tag-avoid">❌ Avoid in Angular — use DI scope</p>
+          <div class="code-block" style="margin-top:8px">
+            <pre style="font-size:11px"><span class="cm">// ❌ Don't do this in Angular</span>
+<span class="kw">class</span> <span class="tp">Config</span> {
+  <span class="kw">static</span> instance <span class="op">=</span> <span class="kw">new</span> <span class="tp">Config</span>();
+}
+<span class="cm">// ✅ Do this instead:</span>
+<span class="cm">// providedIn: 'root' = DI singleton</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-icon">⚠️</span>
+        <p><strong>Static in Angular:</strong> Static state is global and persists across all DI scopes — can't be reset between tests and ignores module-level scoping. For anything testable or scoped, use Angular DI (<code>providedIn: 'root'</code>) instead of static singletons.</p>
+      </div>
+    </section>
+
+    <!-- Quick Reference -->
+    <section id="quickref">
+      <div class="section-head">
+        <span class="sec-num">REF</span>
+        <h2>Quick Reference</h2>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-card">
+          <h4>Access Modifiers</h4>
+          <ul>
+            <li><code>public</code> — anywhere (default)</li>
+            <li><code>private</code> — class only</li>
+            <li><code>protected</code> — class + subclasses</li>
+            <li><code>readonly</code> — set in constructor only</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Constructor Shorthand</h4>
+          <ul>
+            <li>Modifier in param = auto-declares field</li>
+            <li><code>private x: T</code> → property + assignment</li>
+            <li>No need for separate field + this.x = x</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Abstract Class</h4>
+          <ul>
+            <li>Has shared implementation</li>
+            <li>Can't be instantiated directly</li>
+            <li>Abstract methods must be overridden</li>
+            <li>Exists at runtime (real JS class)</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Interface</h4>
+          <ul>
+            <li>Type contract only</li>
+            <li>Erased at compile time</li>
+            <li>Implement multiple interfaces</li>
+            <li>Can't be used as DI token directly</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Inheritance — use when</h4>
+          <ul>
+            <li>True IS-A relationship</li>
+            <li>Max 2 levels deep</li>
+            <li>Shared code, not just interface</li>
+            <li>Example: BaseApiService → UserService</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Composition — use when</h4>
+          <ul>
+            <li>HAS-A relationship</li>
+            <li>Need multiple behaviors</li>
+            <li>Want to swap at runtime</li>
+            <li>Example: OrderService HAS PricingService</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>DI Loose Coupling</h4>
+          <ul>
+            <li>Depends on interface, not concrete</li>
+            <li>Injector decides the implementation</li>
+            <li>Swap with useClass, useFactory</li>
+            <li>Benefits: testable, scoped, swappable</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Polymorphism shapes</h4>
+          <ul>
+            <li>Interface + multiple implements</li>
+            <li>Abstract class + subclasses</li>
+            <li>InjectionToken + DI</li>
+            <li>Function type (ValidatorFn, CanActivateFn)</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Getters / Setters</h4>
+          <ul>
+            <li>Getter = computed property</li>
+            <li>Setter = controlled write with logic</li>
+            <li>Avoid heavy getters in Angular templates</li>
+            <li>Use signal() or pipe for heavy compute</li>
+          </ul>
+        </div>
+        <div class="ref-card">
+          <h4>Static — safe uses</h4>
+          <ul>
+            <li>readonly constants</li>
+            <li>Factory methods</li>
+            <li>Registry/lookup maps</li>
+            <li>Avoid: singleton state in Angular</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Most Important Interview Q&amp;A</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+          <tbody>
+            <tr><td>abstract vs interface</td><td>Abstract class shares <em>code</em>; interface shares a <em>contract</em>. Abstract exists at runtime; interface is erased.</td></tr>
+            <tr><td>private vs #</td><td><code>private</code> is TS compile-time only; <code>#</code> is true JS runtime privacy.</td></tr>
+            <tr><td>When to use inheritance?</td><td>Only for true IS-A + shallow hierarchy (max 2 levels). For code reuse alone, compose instead.</td></tr>
+            <tr><td>Composition vs Inheritance</td><td>Inheritance = IS-A, shares code vertically. Composition = HAS-A, builds behavior by combining. Prefer composition — avoids fragile base class.</td></tr>
+            <tr><td>How DI reduces coupling</td><td>Class receives dep via constructor (asks, doesn't build). Injector controls which concrete impl is used. Swap impl by changing the provider, not the consumer.</td></tr>
+            <tr><td>What is polymorphism</td><td>Same call, different behavior based on runtime type. Caller knows only the interface/contract, not the concrete class.</td></tr>
+            <tr><td>Polymorphism in Angular?</td><td>HTTP interceptors (HttpInterceptorFn), route guards (CanActivateFn), validators (ValidatorFn), DI with InjectionToken.</td></tr>
+            <tr><td>Static singleton in Angular?</td><td>Avoid — use DI scoping. Static bypasses injector, can't be tested or scoped to a module.</td></tr>
+            <tr><td>Why can't interface be a DI token?</td><td>Interfaces don't exist at runtime — DI needs a real value. Use InjectionToken or abstract class.</td></tr>
+            <tr><td>Constructor shorthand</td><td>Modifier on constructor param = automatic property declaration + assignment in one line.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

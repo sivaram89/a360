@@ -34,5 +34,7 @@ export class ComponentsHome {
     { no: '12', path: 'programmatic-rendering', label: 'Programmatic rendering', blurb: 'createComponent / NgComponentOutlet.' },
     { no: '13', path: 'advanced-config', label: 'Advanced configuration', blurb: 'OnPush, exportAs, providers, whitespace.' },
     { no: '14', path: 'angular-elements', label: 'Angular elements', blurb: 'Ship a component as a native custom element.' },
+    { no: '15', path: 'abstract-class-pattern', label: 'Abstract class pattern', blurb: '12 use cases for an abstract base class — goes deeper than 11 · Inheritance.' },
+    { no: '16', path: 'implements-vs-extends', label: 'Implements vs extends', blurb: 'Contract vs shared code: when each fits, with practical examples.' },
   ];
 }

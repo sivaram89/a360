@@ -25,7 +25,7 @@ topic, we build its `*.routes.ts` + demo component(s) inside that folder and add
 
 | # | Folder | Status | Focus |
 |---|--------|--------|-------|
-| 01 | `features/01-typescript`       | ☐ | TS foundations: types, generics, utility types, guards, decorators |
+| 01 | `features/01-typescript`       | ☑ | TS-02…TS-20 reference docs (type system, functions, classes, async, errors, validation, architecture) |
 | 02 | `features/02-javascript`       | ☑ | Core JS for architects: 10 clustered branches + JS→Angular map (interactive) |
 | 03 | `features/03-components`       | ☑ | One rating-card task covering all 14 component concepts (interactive) |
 | 04 | `features/04-templates`        | ☐ | Bindings, two-way, control flow, `@defer`, `@let`, template refs |
@@ -41,6 +41,7 @@ topic, we build its `*.routes.ts` + demo component(s) inside that folder and add
 | 14 | `features/14-change-detection` | ☐ | Zones vs zoneless, OnPush, signals & CD |
 | 15 | `features/15-testing`          | ☐ | vitest: unit + component tests, TestBed, mocks |
 | 16 | `features/16-build-deploy`     | ☐ | Environments, build config, nginx, Docker |
+| 19 | `features/19-projects`         | ☑ | Local-only case studies (git-ignored, loaded through `src/app/local`) |
 
 > Suggested order = the numbering. Foundations (01–02) → Angular core (03–09) →
 > app architecture (10–14) → quality & delivery (15–16). But pick any topic anytime.

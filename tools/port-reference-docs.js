@@ -7,8 +7,12 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 
-const SRC = '../../../Claude_Chat/Complete/';
-const APP = '../../../Angular360/a360/src/app/features/';
+//- Paths are relative to this repo so nothing machine-specific is committed.
+//- The source docs live outside the repo: pass their folder in A360_DOCS_SRC,
+//- or keep them in a sibling folder `Claude_Chat/Complete` (the default).
+const slash = (p) => p.replace(/\\/g, '/').replace(/\/?$/, '/');
+const SRC = slash(process.env.A360_DOCS_SRC || path.join(__dirname, '..', '..', 'Claude_Chat', 'Complete'));
+const APP = slash(path.join(__dirname, '..', 'src', 'app', 'features'));
 const DRY = process.argv.includes('--dry');
 
 //- the crumb sits on top of whatever background the ported doc paints,

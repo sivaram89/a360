@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS-11 · Async Programming</title>
+<style>
+:root{
+  --bg:#0D1117;--surface:#161B27;--surface2:#1E2535;--border:#252D3D;
+  --text:#E2E8F0;--muted:#8892A4;--accent:#58A6FF;--green:#3FB950;
+  --red:#F85149;--amber:#E3B341;--purple:#BC8CFF;--pink:#FF7EDB;--teal:#2DD4BF;
+  --orange:#FFA657;
+  --code-bg:#0B0F18;--code-label-bg:#131923;
+  --kw:#FF7B72;--fn:#D2A8FF;--str:#A5D6FF;--tp:#FFA657;
+  --cm:#5C6A7E;--deco:#7EE787;--num:#79C0FF;--op:#8892A4;
+  --sidebar-w:260px;
+}
+[data-theme="light"]{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#EFF2F5;--border:#D0D7DE;
+  --text:#1F2328;--muted:#57606A;--accent:#0969DA;--green:#1A7F37;
+  --red:#CF222E;--amber:#9A6700;--purple:#8250DF;--pink:#BF3989;--teal:#0E7490;
+  --orange:#D1242F;--code-bg:#F0F1F3;--code-label-bg:#E7E9EC;
+  --kw:#CF222E;--fn:#8250DF;--str:#0A3069;--tp:#953800;
+  --cm:#8C959F;--deco:#116329;--num:#0550AE;--op:#57606A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:15px;line-height:1.6}
+
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;padding:0 0 40px;z-index:100;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.sidebar-header{padding:20px 18px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:2}
+.sidebar-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block}
+.sidebar-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.sidebar-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 18px 4px}
+.nav-link{display:block;padding:6px 18px;font-size:13px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;transition:all .15s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(88,166,255,.07)}
+.theme-toggle{position:fixed;top:14px;right:18px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;z-index:200}
+
+.main{margin-left:var(--sidebar-w);padding:40px 48px;max-width:1100px;width:100%}
+.page-hero{margin-bottom:48px}
+.page-badge{display:inline-block;background:rgba(88,166,255,.12);color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;border:1px solid rgba(88,166,255,.25);margin-bottom:12px}
+.page-title{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.page-sub{color:var(--muted);font-size:1rem;max-width:660px}
+
+section{margin-bottom:60px;scroll-margin-top:24px}
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sec-num{font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:rgba(88,166,255,.1);color:var(--accent);font-family:monospace}
+.sec-num.green{color:var(--green);background:rgba(63,185,80,.1)}
+.sec-num.amber{color:var(--amber);background:rgba(227,179,65,.1)}
+.sec-num.purple{color:var(--purple);background:rgba(188,140,255,.1)}
+.sec-num.red{color:var(--red);background:rgba(248,81,73,.1)}
+.sec-num.teal{color:var(--teal);background:rgba(45,212,191,.1)}
+.sec-title{font-size:1.3rem;font-weight:700}
+.sec-subtitle{color:var(--muted);font-size:.85rem;margin-top:4px}
+
+.why-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:24px;border-left:4px solid var(--accent)}
+.why-box h4{color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.why-box p{color:var(--text);font-size:.9rem;line-height:1.7}
+
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.65;margin:16px 0;position:relative}
+pre .label{display:block;background:var(--code-label-bg);padding:6px 14px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border);border-radius:8px 8px 0 0}
+pre code{display:block;padding:16px 18px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.str{color:var(--str)}.tp{color:var(--tp)}.cm{color:var(--cm)}.deco{color:var(--deco)}.num{color:var(--num)}.op{color:var(--op)}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.card h4{font-size:.85rem;font-weight:700;margin-bottom:8px}
+.card p,.card li{font-size:.83rem;color:var(--muted);line-height:1.6}
+.card ul{padding-left:16px}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;margin-left:4px}
+.tag.green{background:rgba(63,185,80,.15);color:var(--green)}
+.tag.red{background:rgba(248,81,73,.15);color:var(--red)}
+.tag.amber{background:rgba(227,179,65,.15);color:var(--amber)}
+.tag.blue{background:rgba(88,166,255,.15);color:var(--accent)}
+.tag.purple{background:rgba(188,140,255,.15);color:var(--purple)}
+.tag.teal{background:rgba(45,212,191,.15);color:var(--teal)}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.compare-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.compare-box .compare-head{padding:8px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.compare-box.bad .compare-head{background:rgba(248,81,73,.12);color:var(--red)}
+.compare-box.good .compare-head{background:rgba(63,185,80,.12);color:var(--green)}
+.compare-box pre{margin:0;border:none;border-radius:0}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{background:var(--surface2);color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface)}
+
+.callout{padding:14px 18px;border-radius:8px;margin:16px 0;font-size:.875rem;border-left:4px solid;line-height:1.7}
+.callout.info{background:rgba(88,166,255,.08);border-color:var(--accent)}
+.callout.warn{background:rgba(227,179,65,.08);border-color:var(--amber)}
+.callout.danger{background:rgba(248,81,73,.08);border-color:var(--red)}
+.callout.success{background:rgba(63,185,80,.08);border-color:var(--green)}
+.callout.teal{background:rgba(45,212,191,.08);border-color:var(--teal)}
+.callout strong{font-weight:700}
+
+/* EVENT LOOP VISUAL */
+.el-diagram{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:12px;margin:20px 0}
+.el-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.el-box h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.el-box ul{list-style:none;font-size:12px;color:var(--muted)}
+.el-box ul li::before{content:"▸ ";color:var(--accent)}
+.el-box.stack{border-color:var(--accent);background:rgba(88,166,255,.05)}
+.el-box.stack h5{color:var(--accent)}
+.el-box.micro{border-color:var(--green);background:rgba(63,185,80,.05)}
+.el-box.micro h5{color:var(--green)}
+.el-box.macro{border-color:var(--amber);background:rgba(227,179,65,.05)}
+.el-box.macro h5{color:var(--amber)}
+.el-box.webapi{border-color:var(--purple);background:rgba(188,140,255,.05)}
+.el-box.webapi h5{color:var(--purple)}
+.el-box.loop{border-color:var(--teal);background:rgba(45,212,191,.05);grid-column:1/-1;text-align:center}
+.el-box.loop h5{color:var(--teal)}
+.el-box.loop p{font-size:13px;color:var(--muted)}
+
+/* ORDER VISUAL */
+.order-steps{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.order-step{display:flex;align-items:flex-start;gap:14px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-bottom:none}
+.order-step:first-child{border-radius:8px 8px 0 0}
+.order-step:last-child{border-radius:0 0 8px 8px;border-bottom:1px solid var(--border)}
+.order-num{min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;margin-top:1px}
+.order-num.sync{background:rgba(88,166,255,.2);color:var(--accent)}
+.order-num.micro{background:rgba(63,185,80,.2);color:var(--green)}
+.order-num.macro{background:rgba(227,179,65,.2);color:var(--amber)}
+.order-step h5{font-size:13px;font-weight:700;margin-bottom:2px}
+.order-step p{font-size:12px;color:var(--muted)}
+
+/* KEY POINTS */
+.kp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px;margin:16px 0}
+.kp{display:flex;align-items:flex-start;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:13px}
+.kp-num{font-size:10px;font-weight:700;color:var(--accent);min-width:24px;padding-top:2px}
+
+/* MISTAKE */
+.mistake-list{display:flex;flex-direction:column;gap:14px;margin:16px 0}
+.mistake{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.mistake-head{background:rgba(248,81,73,.08);padding:10px 16px;font-size:13px;font-weight:700;color:var(--red);border-bottom:1px solid var(--border)}
+.mistake-body{padding:12px 16px}
+.mistake-body p{font-size:13px;color:var(--muted);margin-bottom:8px}
+
+/* Q&A */
+.qa-item{border:1px solid var(--border);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.qa-q{padding:12px 16px;background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.qa-q:hover{background:var(--surface2)}
+.qa-a{padding:12px 16px;background:var(--code-bg);font-size:13px;color:var(--muted);display:none;border-top:1px solid var(--border);line-height:1.7}
+.qa-item.open .qa-a{display:block}
+.qa-item.open .qa-q{color:var(--accent)}
+.qa-toggle{font-size:16px;color:var(--muted);transition:transform .2s}
+.qa-item.open .qa-toggle{transform:rotate(180deg)}
+
+/* REF */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.ref-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.ref-card h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
+.ref-card ul{list-style:none;font-size:12px}
+.ref-card li{padding:3px 0;color:var(--muted);border-bottom:1px solid var(--border)}
+.ref-card li:last-child{border:none}
+.ref-card li b{color:var(--text)}
+
+/* PROMISE STATE VISUAL */
+.promise-states{display:flex;align-items:center;gap:0;margin:16px 0;flex-wrap:wrap}
+.ps{padding:10px 20px;font-size:13px;font-weight:700;text-align:center;border:1px solid var(--border)}
+.ps.pending{background:rgba(227,179,65,.1);color:var(--amber);border-color:var(--amber);border-radius:8px 0 0 8px}
+.ps.fulfilled{background:rgba(63,185,80,.1);color:var(--green);border-color:var(--green)}
+.ps.rejected{background:rgba(248,81,73,.1);color:var(--red);border-color:var(--red);border-radius:0 8px 8px 0}
+.ps-arrow{padding:0 8px;color:var(--muted);font-size:18px}
+.ps-sub{font-size:10px;font-weight:400;display:block;color:var(--muted)}
+
+@media(max-width:700px){
+  .sidebar{display:none}.main{margin-left:0;padding:20px 16px}
+  .compare,.el-diagram{grid-template-columns:1fr}
+  .el-box.loop{grid-column:1}
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">TS-11 · Async Programming</span>
+    <span class="sidebar-sub">Event Loop → Angular Patterns</span>
+  </div>
+  <div class="sidebar-label">JS Runtime</div>
+  <a class="nav-link active" href="#why">Why Async?</a>
+  <a class="nav-link" href="#runtime">Runtime Architecture</a>
+  <a class="nav-link" href="#callstack">Call Stack</a>
+  <a class="nav-link" href="#eventloop">Event Loop Deep Dive</a>
+  <a class="nav-link" href="#order">Execution Order</a>
+  <div class="sidebar-label">Async Patterns</div>
+  <a class="nav-link" href="#callbacks">Callbacks</a>
+  <a class="nav-link" href="#promises">Promises</a>
+  <a class="nav-link" href="#asyncawait">Async / Await</a>
+  <a class="nav-link" href="#combinators">Promise Combinators</a>
+  <div class="sidebar-label">TypeScript + Angular</div>
+  <a class="nav-link" href="#typing">TypeScript Typing</a>
+  <a class="nav-link" href="#angular">Angular Async Patterns</a>
+  <a class="nav-link" href="#observable">Observable vs Promise</a>
+  <div class="sidebar-label">Reference</div>
+  <a class="nav-link" href="#mistakes">Common Mistakes</a>
+  <a class="nav-link" href="#keypoints">Key Points (50)</a>
+  <a class="nav-link" href="#diagnostic">Diagnostic Q&amp;A</a>
+  <a class="nav-link" href="#ref">Quick Reference</a>
+</nav>
+
+<button class="theme-toggle" onclick="toggleTheme()">☀ Light</button>
+
+<main class="main">
+
+<div class="page-hero">
+  <span class="page-badge">TS-11</span>
+  <h1 class="page-title">Async Programming</h1>
+  <p class="page-sub">From JavaScript's single-threaded heart — the Event Loop, Call Stack, Microtasks — to Promises, async/await, and Angular's Observable patterns. How JS does many things without doing them at the same time.</p>
+</div>
+
+<!-- ===== 01 WHY ===== -->
+<section id="why">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <div><div class="sec-title">Why Async Exists</div><div class="sec-subtitle">The problem JavaScript was designed to solve</div></div>
+  </div>
+
+  <div class="why-box">
+    <h4>The Core Problem</h4>
+    <p>JavaScript runs on a <strong>single thread</strong>. If it waited for every network request, file read, or timer to complete before moving on, the entire browser would freeze — no scrolling, no clicks, nothing. Async programming lets JS <em>start</em> a task, move on, and come back when the result is ready — all without multiple threads.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>🧊 Synchronous world (blocking)</h4>
+      <ul>
+        <li>Line 1 runs → done</li>
+        <li>Line 2 runs → done</li>
+        <li>Fetch user from DB → WAIT 200ms... frozen</li>
+        <li>Line 3 runs</li>
+      </ul>
+      <p style="margin-top:8px">Browser freezes during every slow operation. Unusable.</p>
+    </div>
+    <div class="card">
+      <h4>⚡ Async world (non-blocking)</h4>
+      <ul>
+        <li>Line 1 runs → done</li>
+        <li>Start fetch → hand off to browser, move on</li>
+        <li>Line 3 runs immediately</li>
+        <li>200ms later → callback/promise resolves</li>
+      </ul>
+      <p style="margin-top:8px">Thread is never blocked. UI stays responsive.</p>
+    </div>
+    <div class="card">
+      <h4>🔑 Mental Model</h4>
+      <p>Think of a restaurant: the waiter (JS thread) takes your order, gives it to the kitchen (Web API), then takes orders from other tables. When food is ready, the kitchen rings a bell (event loop). The waiter delivers it. <strong>One waiter, many orders, no freezing.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 RUNTIME ===== -->
+<section id="runtime">
+  <div class="sec-header">
+    <span class="sec-num teal">02</span>
+    <div><div class="sec-title">JavaScript Runtime Architecture</div><div class="sec-subtitle">The four components that make async possible</div></div>
+  </div>
+
+  <div class="el-diagram">
+    <div class="el-box stack">
+      <h5>🗂 Call Stack</h5>
+      <ul>
+        <li>Where JS executes code</li>
+        <li>LIFO — last in, first out</li>
+        <li>One frame per function call</li>
+        <li>Empty = thread is idle</li>
+      </ul>
+    </div>
+    <div class="el-box webapi">
+      <h5>🌐 Web APIs (Browser)</h5>
+      <ul>
+        <li>setTimeout / setInterval</li>
+        <li>fetch / XMLHttpRequest</li>
+        <li>DOM events (click, resize)</li>
+        <li>Geolocation, WebSockets</li>
+      </ul>
+    </div>
+    <div class="el-box micro">
+      <h5>🔬 Microtask Queue</h5>
+      <ul>
+        <li>Promise.then/catch/finally</li>
+        <li>queueMicrotask()</li>
+        <li>MutationObserver</li>
+        <li>Runs before macrotasks</li>
+      </ul>
+    </div>
+    <div class="el-box macro">
+      <h5>⏱ Macrotask Queue</h5>
+      <ul>
+        <li>setTimeout callbacks</li>
+        <li>setInterval ticks</li>
+        <li>DOM event handlers</li>
+        <li>MessageChannel</li>
+      </ul>
+    </div>
+    <div class="el-box loop">
+      <h5>🔄 Event Loop — The Coordinator</h5>
+      <p>Continuously checks: Is the call stack empty? → Drain ALL microtasks → Run ONE macrotask → Render (browser) → Repeat.</p>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <strong>Node.js vs Browser:</strong> Same event loop concept. Node replaces Web APIs with Node APIs (fs, net, crypto). Node also adds <code>setImmediate</code> (between I/O and timers) and <code>process.nextTick</code> (runs before microtasks!).
+  </div>
+</section>
+
+<!-- ===== 03 CALL STACK ===== -->
+<section id="callstack">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <div><div class="sec-title">Call Stack — How JS Executes Code</div><div class="sec-subtitle">LIFO, stack frames, and stack overflow</div></div>
+  </div>
+
+<pre><code class="label">Call stack in action</code><code><span class="kw">function</span> <span class="fn">greet</span>(name: <span class="tp">string</span>) {
+  <span class="kw">return</span> <span class="str">`Hello, <span class="kw">${</span><span class="fn">getName</span>(name)<span class="kw">}</span>`</span>;
+}
+<span class="kw">function</span> <span class="fn">getName</span>(name: <span class="tp">string</span>) {
+  <span class="kw">return</span> name.toUpperCase();
+}
+<span class="fn">greet</span>(<span class="str">'Siva'</span>);
+
+<span class="cm">// Call stack trace (bottom → top = old → new):
+// [greet]          ← 2. greet pushes
+// [getName]        ← 3. getName pushes (top of stack)
+// getName returns  ← 4. getName pops
+// greet returns    ← 5. greet pops
+// stack empty      ← 6. event loop checks microtask queue</span></code></pre>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Stack Overflow</h4>
+      <p>Infinite recursion fills the stack. JS throws <code>RangeError: Maximum call stack size exceeded</code>. Each function call adds a frame — too many without returning = crash.</p>
+      <pre style="margin-top:8px"><code><span class="kw">function</span> <span class="fn">infinite</span>() { <span class="kw">return</span> <span class="fn">infinite</span>() }
+<span class="fn">infinite</span>(); <span class="cm">// RangeError!</span></code></pre>
+    </div>
+    <div class="card">
+      <h4>Single Thread Reality</h4>
+      <p>Only ONE thing runs at a time. When a function is executing, nothing else can run. This is why long-running sync code (heavy loop, large JSON.parse) <strong>blocks the UI</strong> — the event loop can't process events while the stack is busy.</p>
+    </div>
+    <div class="card">
+      <h4>Async = Offloading</h4>
+      <p>Async APIs (setTimeout, fetch) are handled OUTSIDE the JS engine by the browser/Node. JS just registers a callback and keeps going. When the work is done, the callback is queued — the event loop picks it up when the stack is empty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 EVENT LOOP ===== -->
+<section id="eventloop">
+  <div class="sec-header">
+    <span class="sec-num teal">04</span>
+    <div><div class="sec-title">Event Loop Deep Dive</div><div class="sec-subtitle">Microtasks vs Macrotasks — exact execution order</div></div>
+  </div>
+
+  <div class="order-steps">
+    <div class="order-step">
+      <div class="order-num sync">1</div>
+      <div><h5>Execute synchronous code (Call Stack)</h5><p>All sync code runs first. No async callback can interrupt this phase. This is why sync code blocks the event loop.</p></div>
+    </div>
+    <div class="order-step">
+      <div class="order-num micro">2</div>
+      <div><h5>Drain Microtask Queue (ALL of them)</h5><p>Every microtask runs to completion. If a microtask adds another microtask, that also runs before any macrotask. Promise.then → queueMicrotask → MutationObserver.</p></div>
+    </div>
+    <div class="order-step">
+      <div class="order-num macro">3</div>
+      <div><h5>Run ONE Macrotask</h5><p>Pick the oldest macrotask: one setTimeout callback, one click handler. Then go back to step 2 (check microtasks again before next macrotask).</p></div>
+    </div>
+    <div class="order-step">
+      <div class="order-num sync" style="background:rgba(45,212,191,.2);color:var(--teal)">4</div>
+      <div><h5>Browser Render (if needed)</h5><p>Browser paints/repaints the UI. Happens after macrotask, before next iteration. ~60fps = every 16ms. This is where requestAnimationFrame callbacks run.</p></div>
+    </div>
+  </div>
+
+<pre><code class="label">Classic execution order quiz</code><code>console.<span class="fn">log</span>(<span class="str">'1 — sync'</span>);
+
+<span class="fn">setTimeout</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">'2 — macrotask'</span>), <span class="num">0</span>);
+
+<span class="tp">Promise</span>.<span class="fn">resolve</span>().<span class="fn">then</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">'3 — microtask'</span>));
+
+<span class="tp">Promise</span>.<span class="fn">resolve</span>().<span class="fn">then</span>(() =&gt; {
+  console.<span class="fn">log</span>(<span class="str">'4 — microtask'</span>);
+  <span class="fn">setTimeout</span>(() =&gt; console.<span class="fn">log</span>(<span class="str">'5 — macrotask from microtask'</span>), <span class="num">0</span>);
+});
+
+console.<span class="fn">log</span>(<span class="str">'6 — sync'</span>);
+
+<span class="cm">// Output: 1, 6, 3, 4, 2, 5
+//
+// Why?
+// Sync runs first:     1, 6
+// Microtasks drain:    3, 4  (both promises resolve)
+// Macrotask #1 runs:   2     (setTimeout from line 2)
+// Microtasks: none
+// Macrotask #2 runs:   5     (setTimeout from inside microtask)</span></code></pre>
+
+  <div class="callout warn">
+    <strong>setTimeout(fn, 0) does NOT mean "run immediately".</strong> It means "run after the current sync code AND all microtasks finish". The actual delay is always ≥ 0ms, often 4ms minimum in browsers.
+  </div>
+
+<pre><code class="label">Microtask starvation — when microtasks block macrotasks</code><code><span class="cm">// ❌ DANGER: infinite microtask loop — macrotasks (UI) never run</span>
+<span class="kw">function</span> <span class="fn">infiniteMicrotask</span>() {
+  <span class="tp">Promise</span>.<span class="fn">resolve</span>().<span class="fn">then</span>(<span class="fn">infiniteMicrotask</span>);
+}
+<span class="fn">infiniteMicrotask</span>();
+<span class="cm">// setTimeout callback never runs — UI freezes!</span>
+<span class="cm">// Microtask queue never empties → event loop stuck</span></code></pre>
+</section>
+
+<!-- ===== 05 ORDER ===== -->
+<section id="order">
+  <div class="sec-header">
+    <span class="sec-num amber">05</span>
+    <div><div class="sec-title">What Goes Where</div><div class="sec-subtitle">Microtask vs Macrotask — quick lookup</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>API</th><th>Queue</th><th>Priority</th><th>Use Case</th></tr></thead>
+    <tbody>
+      <tr><td><b>Promise.then / catch / finally</b></td><td>Microtask</td><td>🟢 High</td><td>Async results, error handling</td></tr>
+      <tr><td><b>async/await</b></td><td>Microtask</td><td>🟢 High</td><td>Sequential async operations</td></tr>
+      <tr><td><b>queueMicrotask()</b></td><td>Microtask</td><td>🟢 High</td><td>Defer to end of current task</td></tr>
+      <tr><td><b>MutationObserver</b></td><td>Microtask</td><td>🟢 High</td><td>DOM change reactions</td></tr>
+      <tr><td><b>setTimeout(fn, 0)</b></td><td>Macrotask</td><td>🟡 Low</td><td>Defer after rendering</td></tr>
+      <tr><td><b>setInterval</b></td><td>Macrotask</td><td>🟡 Low</td><td>Repeating timers</td></tr>
+      <tr><td><b>DOM events (click, input)</b></td><td>Macrotask</td><td>🟡 Low</td><td>User interaction handling</td></tr>
+      <tr><td><b>MessageChannel</b></td><td>Macrotask</td><td>🟡 Low</td><td>Worker communication</td></tr>
+      <tr><td><b>requestAnimationFrame</b></td><td>Animation (before render)</td><td>🔵 Special</td><td>Smooth animations, ~60fps</td></tr>
+      <tr><td><b>process.nextTick (Node)</b></td><td>Before microtasks</td><td>🔴 Highest</td><td>Node-specific, before Promise.then</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== 06 CALLBACKS ===== -->
+<section id="callbacks">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <div><div class="sec-title">Callbacks — The Original Async</div><div class="sec-subtitle">What Promises were invented to replace</div></div>
+  </div>
+
+<pre><code class="label">Callback pattern → Callback Hell</code><code><span class="cm">// Basic callback</span>
+<span class="fn">setTimeout</span>(() =&gt; {
+  console.<span class="fn">log</span>(<span class="str">'Fired after 1 second'</span>);
+}, <span class="num">1000</span>);
+
+<span class="cm">// Error-first callback convention (Node.js)</span>
+fs.<span class="fn">readFile</span>(<span class="str">'data.json'</span>, (err, data) =&gt; {
+  <span class="kw">if</span> (err) <span class="kw">return</span> console.error(err);
+  console.<span class="fn">log</span>(data);
+});
+
+<span class="cm">// ❌ Callback Hell — the pyramid of doom</span>
+<span class="fn">getUser</span>(id, (err, user) =&gt; {
+  <span class="kw">if</span> (err) <span class="kw">return</span> <span class="fn">handleError</span>(err);
+  <span class="fn">getOrders</span>(user.id, (err, orders) =&gt; {
+    <span class="kw">if</span> (err) <span class="kw">return</span> <span class="fn">handleError</span>(err);
+    <span class="fn">getInvoice</span>(orders[<span class="num">0</span>].id, (err, invoice) =&gt; {
+      <span class="kw">if</span> (err) <span class="kw">return</span> <span class="fn">handleError</span>(err);
+      <span class="cm">// 4 levels deep... and growing</span>
+    });
+  });
+});</code></pre>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>❌ Problems with Callbacks</h4>
+      <ul>
+        <li>Inversion of control — you hand your code to someone else</li>
+        <li>Hard to read — pyramid structure, non-linear flow</li>
+        <li>Error handling must be repeated at every level</li>
+        <li>No return value — can't compose easily</li>
+        <li>Hard to parallelize multiple operations</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>✅ Still used for</h4>
+      <ul>
+        <li>Event listeners (addEventListener)</li>
+        <li>Array methods (map, filter, forEach)</li>
+        <li>setTimeout / setInterval</li>
+        <li>Angular event bindings <code>(click)="fn()"</code></li>
+        <li>Simple single-step async operations</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 PROMISES ===== -->
+<section id="promises">
+  <div class="sec-header">
+    <span class="sec-num green">07</span>
+    <div><div class="sec-title">Promises</div><div class="sec-subtitle">A contract for a future value</div></div>
+  </div>
+
+  <div class="promise-states">
+    <div class="ps pending">Pending<span class="ps-sub">initial state</span></div>
+    <span class="ps-arrow">→</span>
+    <div class="ps fulfilled">Fulfilled<span class="ps-sub">.then(value)</span></div>
+    <span class="ps-arrow">|</span>
+    <div class="ps rejected">Rejected<span class="ps-sub">.catch(error)</span></div>
+  </div>
+
+<pre><code class="label">Creating and chaining Promises</code><code><span class="cm">// Creating a Promise</span>
+<span class="kw">const</span> fetchUser = (id: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="tp">User</span>&gt; =&gt;
+  <span class="kw">new</span> <span class="tp">Promise</span>((resolve, reject) =&gt; {
+    api.<span class="fn">get</span>(<span class="str">`/users/<span class="kw">${</span>id<span class="kw">}</span>`</span>, (err, data) =&gt; {
+      <span class="kw">if</span> (err) reject(err);
+      <span class="kw">else</span> resolve(data);
+    });
+  });
+
+<span class="cm">// Chaining — flat, readable</span>
+<span class="fn">fetchUser</span>(userId)
+  .then(user =&gt; <span class="fn">fetchOrders</span>(user.id))  <span class="cm">// returns a new Promise</span>
+  .then(orders =&gt; <span class="fn">renderOrders</span>(orders))
+  .catch(err =&gt; <span class="fn">showError</span>(err))       <span class="cm">// catches ALL errors above</span>
+  .finally(() =&gt; loading = <span class="kw">false</span>);     <span class="cm">// always runs</span>
+
+<span class="cm">// Key rule: .then() ALWAYS returns a new Promise
+// If you return a value → next .then receives it
+// If you return a Promise → it's "unwrapped" (awaited)</span></code></pre>
+
+<pre><code class="label">Promise states — sealed, not reversible</code><code><span class="kw">const</span> p = <span class="kw">new</span> <span class="tp">Promise</span>((resolve, reject) =&gt; {
+  resolve(<span class="str">'value'</span>);   <span class="cm">// ← now FULFILLED, sealed</span>
+  resolve(<span class="str">'again'</span>);   <span class="cm">// ← ignored, already settled</span>
+  reject(<span class="str">'error'</span>);    <span class="cm">// ← ignored, already settled</span>
+});
+
+<span class="cm">// Once fulfilled or rejected, a Promise can NEVER change state.
+// This is different from Observables which can emit multiple values.</span></code></pre>
+
+  <div class="callout info">
+    <strong>Mental model:</strong> A Promise is like a valet ticket — you hand your car to the valet (start async op), get a ticket (Promise), do other things. When you show the ticket (.then), you either get your car (fulfilled) or an apology (rejected). The ticket can only be redeemed once.
+  </div>
+</section>
+
+<!-- ===== 08 ASYNC AWAIT ===== -->
+<section id="asyncawait">
+  <div class="sec-header">
+    <span class="sec-num purple">08</span>
+    <div><div class="sec-title">Async / Await</div><div class="sec-subtitle">Syntactic sugar over Promises — reads like sync code</div></div>
+  </div>
+
+  <div class="why-box" style="border-color:var(--purple)">
+    <h4 style="color:var(--purple)">What async/await actually is</h4>
+    <p><code>async</code> functions always return a Promise. <code>await</code> pauses the <em>function</em> (not the thread!) until the Promise resolves, then resumes. Under the hood, it's compiled to Promise.then chains. Same microtask queue, just much cleaner syntax.</p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-box bad">
+      <div class="compare-head">Promise chains — harder to read</div>
+<pre><code><span class="kw">function</span> <span class="fn">loadDashboard</span>() {
+  <span class="kw">return</span> <span class="fn">getUser</span>()
+    .then(user =&gt; <span class="fn">getOrders</span>(user.id))
+    .then(orders =&gt; <span class="fn">render</span>(orders))
+    .catch(e =&gt; <span class="fn">showError</span>(e));
+}</code></pre>
+    </div>
+    <div class="compare-box good">
+      <div class="compare-head">async/await — reads like sync</div>
+<pre><code><span class="kw">async function</span> <span class="fn">loadDashboard</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">getUser</span>();
+    <span class="kw">const</span> orders = <span class="kw">await</span> <span class="fn">getOrders</span>(user.id);
+    <span class="fn">render</span>(orders);
+  } <span class="kw">catch</span>(e) { <span class="fn">showError</span>(e); }
+}</code></pre>
+    </div>
+  </div>
+
+<pre><code class="label">Sequential vs Parallel — the most common performance mistake</code><code><span class="cm">// ❌ Sequential — 3 seconds total (waits for each)</span>
+<span class="kw">const</span> user   = <span class="kw">await</span> <span class="fn">getUser</span>();    <span class="cm">// 1s wait</span>
+<span class="kw">const</span> orders = <span class="kw">await</span> <span class="fn">getOrders</span>(); <span class="cm">// 1s wait</span>
+<span class="kw">const</span> stats  = <span class="kw">await</span> <span class="fn">getStats</span>();  <span class="cm">// 1s wait</span>
+<span class="cm">// Total: 3000ms</span>
+
+<span class="cm">// ✅ Parallel — 1 second total (all start at once)</span>
+<span class="kw">const</span> [user, orders, stats] = <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">all</span>([
+  <span class="fn">getUser</span>(),
+  <span class="fn">getOrders</span>(),
+  <span class="fn">getStats</span>()
+]);
+<span class="cm">// Total: 1000ms — independent calls should ALWAYS be parallel</span></code></pre>
+
+<pre><code class="label">await in loops — another performance trap</code><code><span class="cm">// ❌ Sequential — await inside forEach does NOT work as expected</span>
+userIds.<span class="fn">forEach</span>(<span class="kw">async</span> (id) =&gt; {
+  <span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">getUser</span>(id); <span class="cm">// forEach can't await these!</span>
+});
+<span class="cm">// forEach returns void — the awaits are ignored by the caller</span>
+
+<span class="cm">// ✅ Option 1: for...of (sequential, each waits for previous)</span>
+<span class="kw">for</span> (<span class="kw">const</span> id <span class="kw">of</span> userIds) {
+  <span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">getUser</span>(id);
+  <span class="fn">process</span>(user);
+}
+
+<span class="cm">// ✅ Option 2: Promise.all (parallel — all start at once)</span>
+<span class="kw">const</span> users = <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">all</span>(userIds.<span class="fn">map</span>(id =&gt; <span class="fn">getUser</span>(id)));
+
+<span class="cm">// ✅ Option 3: Batched (limit concurrency to avoid overloading API)</span>
+<span class="kw">const</span> <span class="fn">chunk</span> = (arr, size) =&gt; arr.<span class="fn">reduce</span>((acc, _, i) =&gt;
+  i % size ? acc : [...acc, arr.<span class="fn">slice</span>(i, i + size)], []);
+<span class="kw">for</span> (<span class="kw">const</span> batch <span class="kw">of</span> <span class="fn">chunk</span>(userIds, <span class="num">5</span>)) {
+  <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">all</span>(batch.<span class="fn">map</span>(<span class="fn">getUser</span>));
+}</code></pre>
+</section>
+
+<!-- ===== 09 COMBINATORS ===== -->
+<section id="combinators">
+  <div class="sec-header">
+    <span class="sec-num amber">09</span>
+    <div><div class="sec-title">Promise Combinators</div><div class="sec-subtitle">Handling multiple async operations</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Combinator</th><th>Resolves when</th><th>Rejects when</th><th>Use when</th></tr></thead>
+    <tbody>
+      <tr><td><b>Promise.all([])</b></td><td>ALL resolve</td><td>ANY rejects (fail fast)</td><td>All results required, all independent</td></tr>
+      <tr><td><b>Promise.allSettled([])</b></td><td>ALL settle (any state)</td><td>Never</td><td>Want all results even if some fail</td></tr>
+      <tr><td><b>Promise.race([])</b></td><td>FIRST settles</td><td>FIRST rejects</td><td>Timeout pattern, fastest response</td></tr>
+      <tr><td><b>Promise.any([])</b></td><td>FIRST resolves</td><td>ALL reject</td><td>Fallback chains, redundant endpoints</td></tr>
+    </tbody>
+  </table>
+
+<pre><code class="label">Real-world examples of each</code><code><span class="cm">// Promise.all — load dashboard (all required)</span>
+<span class="kw">const</span> [user, config, perms] = <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">all</span>([
+  <span class="fn">getUser</span>(), <span class="fn">getConfig</span>(), <span class="fn">getPermissions</span>()
+]);
+
+<span class="cm">// Promise.allSettled — batch notifications (partial success OK)</span>
+<span class="kw">const</span> results = <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">allSettled</span>(
+  userIds.<span class="fn">map</span>(id =&gt; <span class="fn">sendNotification</span>(id))
+);
+<span class="kw">const</span> failed = results.<span class="fn">filter</span>(r =&gt; r.status === <span class="str">'rejected'</span>);
+console.<span class="fn">log</span>(<span class="str">`<span class="kw">${</span>failed.length<span class="kw">}</span> notifications failed`</span>);
+
+<span class="cm">// Promise.race — timeout guard</span>
+<span class="kw">const</span> <span class="fn">withTimeout</span> = &lt;<span class="tp">T</span>&gt;(p: <span class="tp">Promise</span>&lt;<span class="tp">T</span>&gt;, ms: <span class="tp">number</span>) =&gt;
+  <span class="tp">Promise</span>.<span class="fn">race</span>([p, <span class="kw">new</span> <span class="tp">Promise</span>&lt;<span class="kw">never</span>&gt;((_, rej) =&gt;
+    <span class="fn">setTimeout</span>(() =&gt; rej(<span class="kw">new</span> <span class="tp">Error</span>(<span class="str">'Timeout'</span>)), ms))]);
+<span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">withTimeout</span>(<span class="fn">fetchUser</span>(id), <span class="num">5000</span>);
+
+<span class="cm">// Promise.any — try primary, fallback to CDN</span>
+<span class="kw">const</span> data = <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">any</span>([
+  <span class="fn">fetchFromPrimary</span>(),
+  <span class="fn">fetchFromCDN</span>(),
+  <span class="fn">fetchFromBackup</span>()
+]);</code></pre>
+</section>
+
+<!-- ===== 10 TYPING ===== -->
+<section id="typing">
+  <div class="sec-header">
+    <span class="sec-num">10</span>
+    <div><div class="sec-title">TypeScript Typing for Async</div><div class="sec-subtitle">Promise&lt;T&gt;, Awaited&lt;T&gt;, async return types</div></div>
+  </div>
+
+<pre><code class="label">Typing async functions correctly</code><code><span class="cm">// Explicit return type on async function</span>
+<span class="kw">async function</span> <span class="fn">getUser</span>(id: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="tp">User</span>&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="str">`/api/users/<span class="kw">${</span>id<span class="kw">}</span>`</span>);
+  <span class="kw">return</span> res.<span class="fn">json</span>() <span class="kw">as</span> <span class="tp">User</span>;
+}
+
+<span class="cm">// Awaited<T> — unwraps nested Promise types (TS 4.5+)</span>
+<span class="kw">type</span> <span class="tp">UserResult</span> = <span class="tp">Awaited</span>&lt;<span class="tp">ReturnType</span>&lt;<span class="kw">typeof</span> getUser&gt;&gt;; <span class="cm">// → User</span>
+<span class="kw">type</span> <span class="tp">Unwrapped</span> = <span class="tp">Awaited</span>&lt;<span class="tp">Promise</span>&lt;<span class="tp">Promise</span>&lt;<span class="tp">string</span>&gt;&gt;&gt;;    <span class="cm">// → string</span>
+
+<span class="cm">// Typing Promise-returning callbacks</span>
+<span class="kw">type</span> <span class="tp">AsyncHandler</span>&lt;<span class="tp">T</span>&gt; = (input: <span class="tp">T</span>) =&gt; <span class="tp">Promise</span>&lt;<span class="kw">void</span>&gt;;
+<span class="kw">type</span> <span class="tp">AsyncTransform</span>&lt;<span class="tp">T</span>, <span class="tp">R</span>&gt; = (input: <span class="tp">T</span>) =&gt; <span class="tp">Promise</span>&lt;<span class="tp">R</span>&gt;;
+
+<span class="cm">// Never use Promise&lt;any&gt; — defeats TypeScript safety</span>
+<span class="kw">async function</span> <span class="fn">bad</span>(): <span class="tp">Promise</span>&lt;<span class="kw">any</span>&gt; { ... }   <span class="cm">// ❌</span>
+<span class="kw">async function</span> <span class="fn">good</span>(): <span class="tp">Promise</span>&lt;<span class="tp">User</span>&gt; { ... }  <span class="cm">// ✅</span>
+
+<span class="cm">// void vs never for functions that never return</span>
+<span class="kw">async function</span> <span class="fn">fireAndForget</span>(): <span class="tp">Promise</span>&lt;<span class="kw">void</span>&gt; { ... }  <span class="cm">// resolves with undefined</span>
+<span class="kw">async function</span> <span class="fn">alwaysThrows</span>(): <span class="tp">Promise</span>&lt;<span class="kw">never</span>&gt; {         <span class="cm">// always rejects</span>
+  <span class="kw">throw new</span> <span class="tp">Error</span>(<span class="str">'always fails'</span>);
+}</code></pre>
+</section>
+
+<!-- ===== 11 ANGULAR ===== -->
+<section id="angular">
+  <div class="sec-header">
+    <span class="sec-num teal">11</span>
+    <div><div class="sec-title">Angular Async Patterns</div><div class="sec-subtitle">HttpClient, async pipe, Signals, and patterns</div></div>
+  </div>
+
+<pre><code class="label">HttpClient — Observable-based, returns cold Observable</code><code><span class="deco">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">export class</span> <span class="tp">UserService</span> {
+  <span class="kw">constructor</span>(<span class="kw">private</span> http: <span class="tp">HttpClient</span>) {}
+
+  <span class="cm">// Returns Observable — nothing happens until subscribed</span>
+  <span class="fn">getUser</span>(id: <span class="tp">string</span>): <span class="tp">Observable</span>&lt;<span class="tp">User</span>&gt; {
+    <span class="kw">return this</span>.http.<span class="fn">get</span>&lt;<span class="tp">User</span>&gt;(<span class="str">`/api/users/<span class="kw">${</span>id<span class="kw">}</span>`</span>);
+  }
+
+  <span class="cm">// Convert to Promise if you need await</span>
+  <span class="kw">async</span> <span class="fn">getUserAsync</span>(id: <span class="tp">string</span>): <span class="tp">Promise</span>&lt;<span class="tp">User</span>&gt; {
+    <span class="kw">return</span> <span class="fn">firstValueFrom</span>(<span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">User</span>&gt;(<span class="str">`/api/users/<span class="kw">${</span>id<span class="kw">}</span>`</span>));
+  }
+}</code></pre>
+
+<pre><code class="label">async pipe — best pattern for templates</code><code"><span class="cm">// Component — expose Observable directly</span>
+<span class="deco">@Component</span>({
+  template: <span class="str">`
+    @if (user$ | async; as user) {
+      &lt;h1&gt;{{ user.name }}&lt;/h1&gt;
+    }
+    @if (loading$ | async) {
+      &lt;spinner /&gt;
+    }
+  `</span>
+})
+<span class="kw">export class</span> <span class="tp">UserComponent</span> {
+  user$ = <span class="kw">this</span>.userService.<span class="fn">getUser</span>(<span class="kw">this</span>.route.snapshot.params['id']);
+  <span class="cm">// ✅ async pipe auto-subscribes AND auto-unsubscribes on destroy
+  // ✅ triggers change detection automatically
+  // ✅ no subscription management in component class</span>
+}</code></pre>
+
+<pre><code class="label">Signal-based async (Angular 17+)</code><code"><span class="kw">import</span> { <span class="fn">toSignal</span>, <span class="fn">toObservable</span> } <span class="kw">from</span> <span class="str">'@angular/core/rxjs-interop'</span>;
+
+<span class="deco">@Component</span>({...})
+<span class="kw">export class</span> <span class="tp">UserComponent</span> {
+  <span class="kw">private</span> userId = <span class="fn">input</span>&lt;<span class="tp">string</span>&gt;();
+  <span class="kw">private</span> userService = <span class="fn">inject</span>(<span class="tp">UserService</span>);
+
+  <span class="cm">// Convert Observable → Signal (auto-unsubscribes)</span>
+  user = <span class="fn">toSignal</span>(
+    <span class="fn">toObservable</span>(<span class="kw">this</span>.userId).pipe(
+      <span class="fn">switchMap</span>(id =&gt; <span class="kw">this</span>.userService.<span class="fn">getUser</span>(id))
+    ),
+    { initialValue: <span class="kw">null</span> }
+  );
+
+  <span class="cm">// resource() — Angular 19+ built-in for async data</span>
+  userResource = <span class="fn">resource</span>({
+    request: () =&gt; ({ id: <span class="kw">this</span>.userId() }),
+    loader: ({ request }) =&gt; <span class="fn">firstValueFrom</span>(<span class="kw">this</span>.userService.<span class="fn">getUser</span>(request.id))
+  });
+  <span class="cm">// userResource.value() — the data
+  // userResource.isLoading() — loading state
+  // userResource.error() — error state</span>
+}</code></pre>
+
+<pre><code class="label">takeUntilDestroyed — manual subscription management</code><code"><span class="kw">import</span> { <span class="fn">takeUntilDestroyed</span> } <span class="kw">from</span> <span class="str">'@angular/core/rxjs-interop'</span>;
+
+<span class="deco">@Component</span>({...})
+<span class="kw">export class</span> <span class="tp">DashboardComponent</span> {
+  <span class="kw">private</span> destroyRef = <span class="fn">inject</span>(<span class="tp">DestroyRef</span>);
+
+  <span class="fn">ngOnInit</span>() {
+    <span class="cm">// ✅ Modern: no manual unsubscription needed</span>
+    <span class="kw">this</span>.userService.<span class="fn">getUser</span>(id).pipe(
+      <span class="fn">takeUntilDestroyed</span>(<span class="kw">this</span>.destroyRef)
+    ).subscribe(user =&gt; <span class="kw">this</span>.user = user);
+  }
+}</code></pre>
+</section>
+
+<!-- ===== 12 OBSERVABLE vs PROMISE ===== -->
+<section id="observable">
+  <div class="sec-header">
+    <span class="sec-num purple">12</span>
+    <div><div class="sec-title">Observable vs Promise</div><div class="sec-subtitle">The Angular architect's most common comparison question</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Feature</th><th>Promise</th><th>Observable (RxJS)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Values</b></td><td>Single value</td><td>Zero to infinite values</td></tr>
+      <tr><td><b>Execution</b></td><td>Eager — starts immediately</td><td>Lazy — starts on subscribe</td></tr>
+      <tr><td><b>Cancellation</b></td><td>Not cancellable</td><td>Unsubscribe cancels it</td></tr>
+      <tr><td><b>Operators</b></td><td>Limited (.then, .catch)</td><td>Rich: map, filter, switchMap, retry...</td></tr>
+      <tr><td><b>Multicast</b></td><td>No (new chain per .then)</td><td>Yes (share, shareReplay)</td></tr>
+      <tr><td><b>Composability</b></td><td>Moderate</td><td>Very high (pipe operators)</td></tr>
+      <tr><td><b>Angular HttpClient</b></td><td>Use firstValueFrom()</td><td>Native return type</td></tr>
+      <tr><td><b>Template use</b></td><td>Needs async/await in component</td><td>async pipe (best practice)</td></tr>
+    </tbody>
+  </table>
+
+<pre><code class="label">When to use each</code><code><span class="cm">// Use Promise when:
+// - One-shot async operation (one result)
+// - Interop with async/await heavy code
+// - No need for cancellation or operators</span>
+<span class="kw">const</span> user = <span class="kw">await</span> <span class="fn">firstValueFrom</span>(userService.<span class="fn">getUser</span>(id));
+
+<span class="cm">// Use Observable when:
+// - Multiple values over time (WebSocket, polling)
+// - Need to cancel (HTTP if component destroyed)
+// - Need RxJS operators (debounce, switchMap, retry)
+// - Stream of DOM events or user inputs</span>
+searchInput.valueChanges.pipe(
+  <span class="fn">debounceTime</span>(<span class="num">300</span>),
+  <span class="fn">distinctUntilChanged</span>(),
+  <span class="fn">switchMap</span>(term =&gt; <span class="kw">this</span>.http.<span class="fn">get</span>(<span class="str">`/search?q=<span class="kw">${</span>term<span class="kw">}</span>`</span>))
+).subscribe(results =&gt; ...);</code></pre>
+
+  <div class="callout teal">
+    <strong>switchMap cancels the previous request</strong> — if user types fast, only the last search runs. Promise.all would run all of them. This is the #1 reason Angular's HttpClient returns Observables instead of Promises.
+  </div>
+</section>
+
+<!-- ===== 13 MISTAKES ===== -->
+<section id="mistakes">
+  <div class="sec-header">
+    <span class="sec-num red">13</span>
+    <div><div class="sec-title">Common Mistakes</div><div class="sec-subtitle">What developers get wrong about async</div></div>
+  </div>
+
+  <div class="mistake-list">
+    <div class="mistake">
+      <div class="mistake-head">❌ Mistake 1 — await in a loop (sequential when parallel possible)</div>
+      <div class="mistake-body">
+        <p>Using await inside a for loop creates sequential requests. For N items each taking 100ms: N×100ms instead of 100ms total.</p>
+        <div class="compare">
+          <div class="compare-box bad"><div class="compare-head">❌ N seconds</div><pre><code><span class="kw">for</span> (<span class="kw">const</span> id <span class="kw">of</span> ids) {
+  users.push(<span class="kw">await</span> <span class="fn">getUser</span>(id)); // sequential!
+}</code></pre></div>
+          <div class="compare-box good"><div class="compare-head">✅ 1 request time</div><pre><code><span class="kw">const</span> users = <span class="kw">await</span> <span class="tp">Promise</span>.<span class="fn">all</span>(
+  ids.<span class="fn">map</span>(id =&gt; <span class="fn">getUser</span>(id)) // parallel!
+);</code></pre></div>
+        </div>
+      </div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ Mistake 2 — async forEach (the await that does nothing)</div>
+      <div class="mistake-body">
+        <p><code>forEach</code> cannot await async callbacks. It fires them all and returns immediately. The outer function doesn't wait.</p>
+<pre><code>ids.<span class="fn">forEach</span>(<span class="kw">async</span> (id) =&gt; {
+  <span class="kw">await</span> <span class="fn">process</span>(id); <span class="cm">// ← forEach doesn't await this</span>
+});
+<span class="cm">// Code here runs BEFORE all process() calls finish!</span>
+<span class="cm">// Fix: for...of loop or Promise.all(ids.map(...))</span></code></pre>
+      </div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ Mistake 3 — Not unsubscribing from Observables</div>
+      <div class="mistake-body">
+        <p>Subscribing in ngOnInit without unsubscribing causes memory leaks — the callback fires even after the component is destroyed.</p>
+<pre><code><span class="cm">// ❌ Memory leak</span>
+<span class="fn">ngOnInit</span>() { <span class="kw">this</span>.service.<span class="fn">data</span>().subscribe(d =&gt; <span class="kw">this</span>.data = d); }
+
+<span class="cm">// ✅ Use async pipe in template (auto-unsubscribes)
+// ✅ or takeUntilDestroyed(this.destroyRef)
+// ✅ or store sub and call this.sub.unsubscribe() in ngOnDestroy</span></code></pre>
+      </div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ Mistake 4 — Treating setTimeout(fn, 0) as "immediate"</div>
+      <div class="mistake-body">
+        <p>setTimeout with 0 delay still goes through the macrotask queue — all sync code and ALL microtasks run first. Never use it to sequence things that need to run "right after" current code — use a microtask (Promise.resolve().then) or queueMicrotask().</p>
+      </div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ Mistake 5 — Promise vs Observable confusion in Angular</div>
+      <div class="mistake-body">
+        <p>HttpClient returns an Observable. Assigning it to a variable without subscribing does NOTHING — the request is never sent.</p>
+<pre><code><span class="cm">// ❌ No HTTP request is made!</span>
+<span class="kw">const</span> user$ = <span class="kw">this</span>.http.<span class="fn">get</span>(<span class="str">'/api/user'</span>);
+
+<span class="cm">// ✅ Subscribe triggers the request</span>
+user$.subscribe(u =&gt; <span class="kw">this</span>.user = u);
+
+<span class="cm">// ✅ Or use async pipe in template
+// ✅ Or use firstValueFrom() to convert to Promise</span></code></pre>
+      </div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ Mistake 6 — Blocking the event loop with heavy sync work</div>
+      <div class="mistake-body">
+        <p>Long-running synchronous code (large JSON.parse, heavy computation, large array sort) blocks the event loop — UI freezes, click handlers don't fire, animations stutter.</p>
+<pre><code><span class="cm">// ❌ Blocks the UI</span>
+<span class="kw">const</span> result = hugeCsvFile.split(<span class="str">'\n'</span>).<span class="fn">map</span>(parse); <span class="cm">// 2s sync work</span>
+
+<span class="cm">// ✅ Chunk with setTimeout (yields to event loop between chunks)
+// ✅ Use Web Worker for CPU-intensive work
+// ✅ Use requestIdleCallback for low-priority work</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEY POINTS ===== -->
+<section id="keypoints">
+  <div class="sec-header">
+    <span class="sec-num green">KP</span>
+    <div><div class="sec-title">50 Key Points</div><div class="sec-subtitle">Everything that matters — fast recall</div></div>
+  </div>
+  <div class="kp-grid">
+    <div class="kp"><span class="kp-num">01</span>JavaScript is single-threaded — only one thing executes at a time</div>
+    <div class="kp"><span class="kp-num">02</span>The Call Stack is LIFO — last in, first out. Each function call = one frame</div>
+    <div class="kp"><span class="kp-num">03</span>Async = offloading to Web APIs. JS continues; callback queued when done</div>
+    <div class="kp"><span class="kp-num">04</span>Event Loop order: sync → microtasks (all) → one macrotask → render → repeat</div>
+    <div class="kp"><span class="kp-num">05</span>Microtasks run to completion before ANY macrotask — they have higher priority</div>
+    <div class="kp"><span class="kp-num">06</span>Promise.then/catch/finally → microtask queue (high priority)</div>
+    <div class="kp"><span class="kp-num">07</span>setTimeout/setInterval/DOM events → macrotask queue (lower priority)</div>
+    <div class="kp"><span class="kp-num">08</span>setTimeout(fn, 0) does NOT run immediately — sync + microtasks run first</div>
+    <div class="kp"><span class="kp-num">09</span>console.log('1'); setTimeout(→'2'); Promise.then(→'3'); log('4') → 1,4,3,2</div>
+    <div class="kp"><span class="kp-num">10</span>Stack overflow = infinite recursion fills the call stack → RangeError</div>
+    <div class="kp"><span class="kp-num">11</span>Promise states: Pending → Fulfilled OR Rejected. Settled = can't change</div>
+    <div class="kp"><span class="kp-num">12</span>Promise is eager — created and starts immediately on construction</div>
+    <div class="kp"><span class="kp-num">13</span>Observable is lazy — nothing happens until .subscribe() is called</div>
+    <div class="kp"><span class="kp-num">14</span>.then() always returns a new Promise — enables chaining</div>
+    <div class="kp"><span class="kp-num">15</span>.catch(e) is shorthand for .then(undefined, e) — catches rejections</div>
+    <div class="kp"><span class="kp-num">16</span>.finally() runs on both fulfilled and rejected — for cleanup only</div>
+    <div class="kp"><span class="kp-num">17</span>async function always returns a Promise, even if you return a plain value</div>
+    <div class="kp"><span class="kp-num">18</span>await pauses the FUNCTION, not the thread — other code still runs</div>
+    <div class="kp"><span class="kp-num">19</span>await is syntactic sugar over .then() — uses microtask queue internally</div>
+    <div class="kp"><span class="kp-num">20</span>Sequential await (3 calls) = 3× slower than Promise.all (parallel)</div>
+    <div class="kp"><span class="kp-num">21</span>forEach + async = the callback runs but forEach doesn't await it</div>
+    <div class="kp"><span class="kp-num">22</span>for...of + await = sequential. Promise.all(arr.map) = parallel</div>
+    <div class="kp"><span class="kp-num">23</span>Promise.all → fail fast on first rejection</div>
+    <div class="kp"><span class="kp-num">24</span>Promise.allSettled → always resolves, gives result per input promise</div>
+    <div class="kp"><span class="kp-num">25</span>Promise.race → first to settle (resolve OR reject) wins</div>
+    <div class="kp"><span class="kp-num">26</span>Promise.any → first to RESOLVE wins. Rejects only if ALL reject</div>
+    <div class="kp"><span class="kp-num">27</span>Promise.race + setTimeout = timeout pattern for slow APIs</div>
+    <div class="kp"><span class="kp-num">28</span>Awaited&lt;T&gt; unwraps nested Promise types — TS 4.5+ utility type</div>
+    <div class="kp"><span class="kp-num">29</span>async function return type should always be Promise&lt;T&gt;, never Promise&lt;any&gt;</div>
+    <div class="kp"><span class="kp-num">30</span>HttpClient returns cold Observable — subscribe or async pipe to trigger request</div>
+    <div class="kp"><span class="kp-num">31</span>async pipe = subscribe + auto-unsubscribe on destroy + CD trigger</div>
+    <div class="kp"><span class="kp-num">32</span>firstValueFrom() converts Observable to Promise (takes first emit)</div>
+    <div class="kp"><span class="kp-num">33</span>lastValueFrom() waits for Observable to complete, takes last value</div>
+    <div class="kp"><span class="kp-num">34</span>takeUntilDestroyed(destroyRef) auto-unsubscribes when component destroys</div>
+    <div class="kp"><span class="kp-num">35</span>switchMap cancels previous Observable on new emission — prevents race conditions</div>
+    <div class="kp"><span class="kp-num">36</span>toSignal() converts Observable → Signal (Angular 17+)</div>
+    <div class="kp"><span class="kp-num">37</span>resource() (Angular 19+) wraps async loading with value/isLoading/error signals</div>
+    <div class="kp"><span class="kp-num">38</span>Not unsubscribing = memory leak — callback fires even after component destroyed</div>
+    <div class="kp"><span class="kp-num">39</span>Heavy sync code blocks the event loop — use Web Workers for CPU-intensive work</div>
+    <div class="kp"><span class="kp-num">40</span>requestAnimationFrame runs before browser render — use for smooth animations</div>
+    <div class="kp"><span class="kp-num">41</span>process.nextTick (Node) runs BEFORE Promise microtasks — highest priority</div>
+    <div class="kp"><span class="kp-num">42</span>queueMicrotask() adds to microtask queue explicitly — runs before macrotasks</div>
+    <div class="kp"><span class="kp-num">43</span>Microtask starvation: infinite Promise chain blocks macrotasks = UI freeze</div>
+    <div class="kp"><span class="kp-num">44</span>Promise creation is sync — the executor function runs immediately</div>
+    <div class="kp"><span class="kp-num">45</span>resolve() called multiple times — only first call counts, rest are ignored</div>
+    <div class="kp"><span class="kp-num">46</span>Callback hell = nested callbacks, hard to read, error handling repeated per level</div>
+    <div class="kp"><span class="kp-num">47</span>Error-first callback: (err, data) — Node.js convention for all async APIs</div>
+    <div class="kp"><span class="kp-num">48</span>Observable emits multiple values; Promise emits exactly one then settles</div>
+    <div class="kp"><span class="kp-num">49</span>debounceTime(300) + switchMap = search-as-you-type pattern — cancels old requests</div>
+    <div class="kp"><span class="kp-num">50</span>Zone.js patches async APIs (setTimeout, Promise, XHR) so Angular detects changes</div>
+  </div>
+</section>
+
+<!-- ===== DIAGNOSTIC ===== -->
+<section id="diagnostic">
+  <div class="sec-header">
+    <span class="sec-num accent">DQ</span>
+    <div><div class="sec-title">Diagnostic Q&amp;A (50)</div><div class="sec-subtitle">Click to reveal — basic to architect level</div></div>
+  </div>
+
+  <div class="qa-item"><div class="qa-q">1. Is JavaScript multi-threaded? Explain. <span class="qa-toggle">▾</span></div><div class="qa-a">No. JavaScript has ONE thread — one call stack, one thing executing at a time. Async doesn't mean threads; it means offloading slow I/O to Web APIs and resuming via the event loop when results are ready.</div></div>
+
+  <div class="qa-item"><div class="qa-q">2. What are the 4 main parts of the JS runtime? <span class="qa-toggle">▾</span></div><div class="qa-a">Call Stack (executes code), Web APIs/Node APIs (handles I/O off-thread), Microtask Queue (Promise.then callbacks), Macrotask Queue (setTimeout, events). Event Loop coordinates them.</div></div>
+
+  <div class="qa-item"><div class="qa-q">3. What is the Event Loop? <span class="qa-toggle">▾</span></div><div class="qa-a">A continuous loop that: (1) waits for call stack to be empty, (2) drains ALL microtasks, (3) runs ONE macrotask, (4) renders if needed, then repeats. It coordinates between synchronous execution and async callbacks.</div></div>
+
+  <div class="qa-item"><div class="qa-q">4. What runs first — Promise.then or setTimeout(fn, 0)? Why? <span class="qa-toggle">▾</span></div><div class="qa-a">Promise.then runs first. It goes in the microtask queue which is drained completely before any macrotask (setTimeout) runs. Even setTimeout(fn, 0) is a macrotask.</div></div>
+
+  <div class="qa-item"><div class="qa-q">5. What is the output? console.log('A'); Promise.resolve().then(()=>console.log('B')); console.log('C'); <span class="qa-toggle">▾</span></div><div class="qa-a">A, C, B. A and C are synchronous — they run first. Promise.then goes to microtask queue — runs after sync code finishes, before any macrotask.</div></div>
+
+  <div class="qa-item"><div class="qa-q">6. What are the three states of a Promise? <span class="qa-toggle">▾</span></div><div class="qa-a">Pending (initial, not settled), Fulfilled (resolved with a value), Rejected (failed with a reason). Once settled (fulfilled or rejected), a Promise can NEVER change state.</div></div>
+
+  <div class="qa-item"><div class="qa-q">7. What does async always return? <span class="qa-toggle">▾</span></div><div class="qa-a">Always a Promise. Even if you write <code>async function f() { return 42; }</code>, calling f() gives Promise&lt;number&gt;, not 42 directly. You must await it or use .then().</div></div>
+
+  <div class="qa-item"><div class="qa-q">8. Does await block the JavaScript thread? <span class="qa-toggle">▾</span></div><div class="qa-a">No. await pauses the async FUNCTION, suspending its execution until the Promise resolves. The JS thread is free to do other work (handle events, run other code) while waiting. That's the whole point.</div></div>
+
+  <div class="qa-item"><div class="qa-q">9. What's wrong with awaiting 3 independent API calls sequentially? <span class="qa-toggle">▾</span></div><div class="qa-a">It's 3x slower. Each await waits for the previous to finish before starting the next. Since they're independent, use Promise.all([a(), b(), c()]) to run all three in parallel — total time = slowest single call, not sum.</div></div>
+
+  <div class="qa-item"><div class="qa-q">10. Why doesn't await work inside forEach? <span class="qa-toggle">▾</span></div><div class="qa-a">forEach passes an async callback but doesn't await it — it fires all callbacks and returns undefined immediately. The outer async function can't wait for them. Use for...of (sequential) or Promise.all(arr.map(...)) instead.</div></div>
+
+  <div class="qa-item"><div class="qa-q">11. Promise.all vs Promise.allSettled — when to use each? <span class="qa-toggle">▾</span></div><div class="qa-a">Promise.all: when all results are required — fails fast if any reject. Use for dashboard loading where every piece is needed. Promise.allSettled: when partial results are acceptable — waits for all, reports success/failure per item. Use for batch operations like sending notifications.</div></div>
+
+  <div class="qa-item"><div class="qa-q">12. How do you implement a timeout for a Promise? <span class="qa-toggle">▾</span></div><div class="qa-a">Promise.race([actualCall(), new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 5000))]). The first to settle wins — if the timeout fires first, the race rejects.</div></div>
+
+  <div class="qa-item"><div class="qa-q">13. What is Awaited&lt;T&gt; in TypeScript? <span class="qa-toggle">▾</span></div><div class="qa-a">A utility type (TS 4.5+) that recursively unwraps Promise types. Awaited&lt;Promise&lt;Promise&lt;string&gt;&gt;&gt; → string. Useful with ReturnType: Awaited&lt;ReturnType&lt;typeof asyncFn&gt;&gt; gives the resolved type.</div></div>
+
+  <div class="qa-item"><div class="qa-q">14. What's the difference between Observable and Promise? <span class="qa-toggle">▾</span></div><div class="qa-a">Promise: single value, eager (starts immediately), not cancellable. Observable: 0-N values over time, lazy (starts on subscribe), cancellable (unsubscribe), rich operator library. Use Observable for streams, multiple values, or when you need operators like switchMap.</div></div>
+
+  <div class="qa-item"><div class="qa-q">15. What does the async pipe do in Angular templates? <span class="qa-toggle">▾</span></div><div class="qa-a">Three things: subscribes to the Observable/Promise, updates the view when new value arrives, and automatically unsubscribes when the component is destroyed. Best practice for template data — eliminates memory leaks and manual subscription management.</div></div>
+
+  <div class="qa-item"><div class="qa-q">16. Why does HttpClient return Observable, not Promise? <span class="qa-toggle">▾</span></div><div class="qa-a">Observables allow: (1) cancellation via unsubscribe — if component destroys, request cancels; (2) operators like retry, switchMap, debounce; (3) lazy execution — nothing until subscribed; (4) multiple emissions (progress events). These are impossible with Promise.</div></div>
+
+  <div class="qa-item"><div class="qa-q">17. What is switchMap and why is it important for HTTP? <span class="qa-toggle">▾</span></div><div class="qa-a">switchMap cancels the previous inner Observable when a new value comes in. For search-as-you-type: if user types fast, previous HTTP requests are cancelled, only the latest fires. Without it, old responses could arrive after newer ones (race condition).</div></div>
+
+  <div class="qa-item"><div class="qa-q">18. What is firstValueFrom() and when do you need it? <span class="qa-toggle">▾</span></div><div class="qa-a">Converts an Observable to a Promise by taking the first emission. Use it when you need to await an HttpClient call in async/await code. Throws if the Observable completes without emitting (use lastValueFrom() for that case).</div></div>
+
+  <div class="qa-item"><div class="qa-q">19. What is takeUntilDestroyed and when was it introduced? <span class="qa-toggle">▾</span></div><div class="qa-a">Angular 16+ operator from @angular/core/rxjs-interop. Automatically unsubscribes from an Observable when the calling component/directive is destroyed. Replaces the manual Subject+takeUntil+ngOnDestroy pattern. Requires being called in injection context.</div></div>
+
+  <div class="qa-item"><div class="qa-q">20. How does Zone.js make Angular change detection work with async? <span class="qa-toggle">▾</span></div><div class="qa-a">Zone.js monkey-patches async APIs (setTimeout, Promise, XHR, etc.) to wrap them in Angular's NgZone. When an async callback completes, Zone.js notifies Angular, triggering change detection. With Signals/zoneless, this is no longer needed.</div></div>
+
+</section>
+
+<!-- ===== QUICK REF ===== -->
+<section id="ref">
+  <div class="sec-header">
+    <span class="sec-num green">QR</span>
+    <div><div class="sec-title">Quick Reference</div><div class="sec-subtitle">Scan-able revision guide</div></div>
+  </div>
+
+  <div class="ref-grid">
+    <div class="ref-card">
+      <h5>Event Loop Order</h5>
+      <ul>
+        <li><b>1st</b>: Synchronous code (call stack)</li>
+        <li><b>2nd</b>: ALL Microtasks (Promise.then)</li>
+        <li><b>3rd</b>: ONE Macrotask (setTimeout)</li>
+        <li><b>4th</b>: Render (browser only)</li>
+        <li><b>Repeat</b> forever</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>Microtask vs Macrotask</h5>
+      <ul>
+        <li><b>Micro</b>: Promise.then, queueMicrotask</li>
+        <li><b>Macro</b>: setTimeout, setInterval, events</li>
+        <li><b>Special</b>: rAF (before render)</li>
+        <li><b>Node</b>: process.nextTick (before micro!)</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>Promise Combinators</h5>
+      <ul>
+        <li><b>all</b>: all succeed or fail fast</li>
+        <li><b>allSettled</b>: all finish, partial OK</li>
+        <li><b>race</b>: first to settle wins</li>
+        <li><b>any</b>: first to RESOLVE wins</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>Angular Async Tools</h5>
+      <ul>
+        <li><b>async pipe</b>: subscribe + auto-unsub</li>
+        <li><b>firstValueFrom</b>: Observable → Promise</li>
+        <li><b>takeUntilDestroyed</b>: auto-unsubscribe</li>
+        <li><b>toSignal</b>: Observable → Signal</li>
+        <li><b>resource()</b>: built-in async state</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>Top Mistakes</h5>
+      <ul>
+        <li>await in loop → sequential (use Promise.all)</li>
+        <li>async forEach → no-op await</li>
+        <li>No unsubscribe → memory leak</li>
+        <li>setTimeout(0) ≠ immediate</li>
+        <li>Heavy sync → blocks event loop</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>30-Second Summary</h5>
+      <ul>
+        <li>JS is single-threaded — async = offloading</li>
+        <li>Microtasks before macrotasks, always</li>
+        <li>Promise = one value, eager, not cancellable</li>
+        <li>Observable = many values, lazy, cancellable</li>
+        <li>async pipe is best practice in Angular templates</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout success" style="margin-top:24px">
+    <strong>2-Minute Explanation:</strong> JS runs on a single thread, so it can't block waiting for I/O. Instead, async operations (fetch, timers, events) are handed to browser/Node APIs. When they complete, callbacks are queued. The Event Loop coordinates: it runs all synchronous code first, then drains all microtasks (Promise.then — highest priority), then processes one macrotask (setTimeout), then renders, then repeats. This means Promise.then always runs before setTimeout(fn,0) even with 0 delay. async/await is just cleaner syntax for Promises — same microtask queue, same rules. In Angular, HttpClient returns Observables (lazy, cancellable, rich operators) rather than Promises. The async pipe in templates is the cleanest pattern: it subscribes, updates the view, and auto-unsubscribes when the component is destroyed. Common mistakes: awaiting independent calls sequentially (use Promise.all), async forEach (use for...of or Promise.all), and not unsubscribing from Observables (use async pipe or takeUntilDestroyed).
+  </div>
+</section>
+
+</main>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  if (html.dataset.theme === 'dark') {
+    html.dataset.theme = 'light';
+    btn.textContent = '🌙 Dark';
+  } else {
+    html.dataset.theme = 'dark';
+    btn.textContent = '☀ Light';
+  }
+}
+document.querySelectorAll('.qa-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

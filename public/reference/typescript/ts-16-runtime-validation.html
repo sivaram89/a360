@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS-16 · Runtime Validation</title>
+<style>
+:root{
+  --bg:#0D1117;--surface:#161B27;--surface2:#1E2535;--border:#252D3D;
+  --text:#E2E8F0;--muted:#8892A4;--accent:#58A6FF;--green:#3FB950;
+  --red:#F85149;--amber:#E3B341;--purple:#BC8CFF;--teal:#2DD4BF;
+  --code-bg:#0B0F18;--code-label-bg:#131923;
+  --kw:#FF7B72;--fn:#D2A8FF;--str:#A5D6FF;--tp:#FFA657;--cm:#5C6A7E;--deco:#7EE787;--num:#79C0FF;
+  --sidebar-w:250px;
+}
+[data-theme="light"]{
+  --bg:#F6F8FA;--surface:#FFFFFF;--surface2:#EFF2F5;--border:#D0D7DE;
+  --text:#1F2328;--muted:#57606A;--accent:#0969DA;--green:#1A7F37;
+  --red:#CF222E;--amber:#9A6700;--purple:#8250DF;--teal:#0E7490;
+  --code-bg:#F0F1F3;--code-label-bg:#E7E9EC;
+  --kw:#CF222E;--fn:#8250DF;--str:#0A3069;--tp:#953800;--cm:#8C959F;--deco:#116329;--num:#0550AE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:15px;line-height:1.6}
+.sidebar{width:var(--sidebar-w);background:var(--surface);border-right:1px solid var(--border);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;padding:0 0 40px;z-index:100;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.sidebar-header{padding:20px 18px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:2}
+.sidebar-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block}
+.sidebar-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.sidebar-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 18px 4px}
+.nav-link{display:block;padding:6px 18px;font-size:13px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;transition:all .15s}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(88,166,255,.07)}
+.theme-toggle{position:fixed;top:14px;right:18px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;z-index:200}
+.main{margin-left:var(--sidebar-w);padding:36px 44px;max-width:980px;width:100%}
+.page-hero{margin-bottom:36px}
+.page-badge{display:inline-block;background:rgba(45,212,191,.12);color:var(--teal);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;border:1px solid rgba(45,212,191,.25);margin-bottom:10px}
+.page-title{font-size:2rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.page-sub{color:var(--muted);font-size:.95rem;max-width:600px}
+section{margin-bottom:40px;scroll-margin-top:24px}
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sec-num{font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:rgba(88,166,255,.1);color:var(--accent);font-family:monospace}
+.sec-num.danger{color:var(--red);background:rgba(248,81,73,.1)}
+.sec-num.success{color:var(--green);background:rgba(63,185,80,.1)}
+.sec-num.warn{color:var(--amber);background:rgba(227,179,65,.1)}
+.sec-num.purple{color:var(--purple);background:rgba(188,140,255,.1)}
+.sec-title{font-size:1.15rem;font-weight:700}
+.sec-subtitle{color:var(--muted);font-size:.82rem;margin-top:3px}
+.why-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:15px 18px;margin-bottom:14px;border-left:4px solid var(--red)}
+.why-box h4{color:var(--red);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.why-box p{color:var(--text);font-size:.87rem;line-height:1.6}
+p.para{color:var(--muted);font-size:.87rem;line-height:1.6;margin:8px 0}
+p.para strong{color:var(--text)}
+h4.sub{margin:16px 0 6px;font-size:.88rem;font-weight:700;color:var(--text)}
+/* SOLUTION LABEL — explicit problem→solution mapping */
+.solution{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin:14px 0;overflow:hidden}
+.solution-head{display:flex;align-items:center;gap:10px;padding:12px 18px;background:rgba(63,185,80,.08);border-bottom:1px solid var(--border)}
+.solution-num{font-size:10.5px;font-weight:800;color:var(--green);background:rgba(63,185,80,.15);padding:3px 9px;border-radius:20px;letter-spacing:.03em}
+.solution-name{font-weight:700;font-size:.92rem;color:var(--text)}
+.solution-body{padding:14px 18px}
+.solution-body p{font-size:.86rem;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.problem-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);background:rgba(248,81,73,.1);padding:2px 8px;border-radius:4px;margin-bottom:10px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;overflow-x:auto;font-size:12.5px;line-height:1.55;margin:10px 0;position:relative}
+pre .label{display:block;background:var(--code-label-bg);padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border);border-radius:8px 8px 0 0}
+pre code{display:block;padding:12px 15px}
+.kw{color:var(--kw)}.fn{color:var(--fn)}.str{color:var(--str)}.tp{color:var(--tp)}.cm{color:var(--cm)}.deco{color:var(--deco)}.num{color:var(--num)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.card h4{font-size:.82rem;font-weight:700;margin-bottom:6px}
+.card p,.card li{font-size:.8rem;color:var(--muted);line-height:1.55}
+.card ul{padding-left:16px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.compare-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.compare-box .compare-head{padding:7px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.compare-box.bad .compare-head{background:rgba(248,81,73,.12);color:var(--red)}
+.compare-box.good .compare-head{background:rgba(63,185,80,.12);color:var(--green)}
+.compare-box pre{margin:0;border:none;border-radius:0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th{background:var(--surface2);color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface)}
+.callout{padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.85rem;border-left:4px solid}
+.callout.info{background:rgba(88,166,255,.08);border-color:var(--accent);color:var(--text)}
+.callout.warn{background:rgba(227,179,65,.08);border-color:var(--amber);color:var(--text)}
+.callout.danger{background:rgba(248,81,73,.08);border-color:var(--red);color:var(--text)}
+.callout.success{background:rgba(63,185,80,.08);border-color:var(--green);color:var(--text)}
+.callout strong{font-weight:700}
+.flow{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 18px;margin:12px 0;font-family:monospace;font-size:12px;line-height:1.85;color:var(--muted)}
+.flow b{color:var(--green)}
+.kp-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+.kp-table th{background:var(--surface2);color:var(--muted);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;text-align:left;border-bottom:2px solid var(--border)}
+.kp-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
+.kp-table tr:hover td{background:var(--surface2)}
+.kp-table td:first-child{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;width:32px}
+.kp-table td:nth-child(2){font-weight:600;color:var(--text)}
+.kp-table td:last-child{color:var(--muted);font-size:12.5px}
+.kp-table .kp-group td{background:var(--surface2);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);padding:7px 12px;border-bottom:1px solid var(--border)}
+.qa-section{margin:12px 0}
+.qa-group-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:14px 0 6px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.qa-item{border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.qa-q{padding:12px 16px;background:var(--surface);font-size:.87rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;gap:14px}
+.qa-q:hover{background:var(--surface2)}
+.qa-a{padding:12px 16px;background:var(--code-bg);font-size:.85rem;color:var(--text);display:none;border-top:1px solid var(--border);line-height:1.65}
+.qa-a code{background:var(--surface2);padding:1px 6px;border-radius:3px;font-size:.83rem}
+.qa-item.open .qa-a{display:block}
+.qa-item.open .qa-q{color:var(--accent)}
+.qa-toggle{font-size:15px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.qa-item.open .qa-toggle{transform:rotate(180deg)}
+.mistake-list{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.mistake{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.mistake-head{background:rgba(248,81,73,.08);padding:10px 16px;font-size:.87rem;font-weight:700;color:var(--red);border-bottom:1px solid var(--border)}
+.mistake-body{padding:11px 16px}
+.mistake-body p{font-size:.85rem;color:var(--muted);margin-bottom:6px;line-height:1.6}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.ref-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:13px 15px}
+.ref-card h5{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:7px}
+.ref-card ul{list-style:none;font-size:12.5px}
+.ref-card li{padding:3px 0;color:var(--muted);border-bottom:1px solid var(--border)}
+.ref-card li:last-child{border:none}
+.ref-card li b{color:var(--text)}
+@media(max-width:700px){
+  .sidebar{display:none}.main{margin-left:0;padding:20px 16px}.compare{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <span class="sidebar-title">TS-16 · Runtime Validation</span>
+    <span class="sidebar-sub">TypeScript + Angular</span>
+  </div>
+  <div class="sidebar-label">The Problem</div>
+  <a class="nav-link active" href="#problem">The Fundamental Problem</a>
+  <a class="nav-link" href="#why">3 Reasons It Bites You</a>
+  <div class="sidebar-label">4 Solutions, In Order</div>
+  <a class="nav-link" href="#sol1">1 — Manual Checks</a>
+  <a class="nav-link" href="#sol2">2 — Type Guards</a>
+  <a class="nav-link" href="#sol3">3 — unknown Pattern</a>
+  <a class="nav-link" href="#sol4">4 — Zod (schema library)</a>
+  <div class="sidebar-label">Angular Usage</div>
+  <a class="nav-link" href="#service">Service Layer Pattern</a>
+  <a class="nav-link" href="#portal">Admin Portal Example</a>
+  <a class="nav-link" href="#boundaries">Validate at Boundaries</a>
+  <div class="sidebar-label">Reference</div>
+  <a class="nav-link" href="#mistakes">Common Mistakes</a>
+  <a class="nav-link" href="#keypoints">Key Points</a>
+  <a class="nav-link" href="#diagnostic">Diagnostic Q&amp;A</a>
+  <a class="nav-link" href="#ref">Quick Reference</a>
+</nav>
+
+<button class="theme-toggle" onclick="toggleTheme()">☀ Light</button>
+
+<main class="main">
+
+<div class="page-hero">
+  <span class="page-badge">TS-16</span>
+  <h1 class="page-title">Runtime Validation</h1>
+  <p class="page-sub">TypeScript checks your code at compile time. Runtime validation checks the actual data while the app is running — and there are 4 escalating ways to do it.</p>
+</div>
+
+<!-- ===== THE PROBLEM ===== -->
+<section id="problem">
+  <div class="sec-header">
+    <span class="sec-num danger">01</span>
+    <div><div class="sec-title">The Fundamental Problem</div><div class="sec-subtitle">Types disappear the moment code runs</div></div>
+  </div>
+
+  <div class="why-box">
+    <h4>Why This Exists</h4>
+    <p>TypeScript types are <b>erased at build time</b> — they produce zero JavaScript. At runtime, nothing checks that the actual data matches the shape you declared.</p>
+  </div>
+
+  <div class="compare">
+    <div class="compare-box bad">
+      <div class="compare-head">TypeScript you write — looks safe</div>
+      <pre><code><span class="kw">interface</span> <span class="tp">UserDto</span> { id: <span class="tp">number</span>; name: <span class="tp">string</span>; }
+<span class="kw">const</span> user: <span class="tp">UserDto</span> = response;   <span class="cm">// ✅ no error</span></code></pre>
+    </div>
+    <div class="compare-box good">
+      <div class="compare-head">What the API can actually send</div>
+      <pre><code>{ <span class="str">"id"</span>: <span class="str">"ABC"</span>, <span class="str">"name"</span>: <span class="kw">null</span> }
+<span class="cm">// TypeScript never stops this</span></code></pre>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th></th><th>Checks</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><b>Compile-time</b></td><td>Your own code, before it runs</td><td><code>const id: number = 'abc'</code> → instant error</td></tr>
+      <tr><td><b>Runtime</b></td><td>Data arriving from outside, while running</td><td>Backend, third-party API, localStorage, URL params, user input</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <strong>Mental model:</strong> TypeScript is a spell-checker while you write code. Runtime validation is a bouncer at the door — it stops bad data that arrives later, from sources you don't control.
+  </div>
+</section>
+
+<!-- ===== 3 REASONS ===== -->
+<section id="why">
+  <div class="sec-header">
+    <span class="sec-num danger">02</span>
+    <div><div class="sec-title">3 Reasons This Actually Bites You</div><div class="sec-subtitle">Real failure modes, not theory</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4 style="color:var(--red)">1 · Backend sends wrong type</h4>
+      <p>Expected <code>{id:1}</code>, gets <code>{id:"1"}</code>. TypeScript already compiled — <code>user.id.toFixed(2)</code> crashes at runtime.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--red)">2 · Third-party API changes shape</h4>
+      <p>External service renames <code>name</code> → <code>username</code> without notice. <code>user.name</code> becomes <code>undefined</code> — UI silently renders blank.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--red)">3 · localStorage holds stale data</h4>
+      <p>Cached data was written by an <b>older version</b> of your app. <code>JSON.parse(localStorage.getItem('user'))</code> could return anything.</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    Same root cause every time: <strong>data crossed a boundary and nobody checked it.</strong> The 4 solutions below fix that, in increasing order of power.
+  </div>
+</section>
+
+<!-- ===== SOLUTION 1 ===== -->
+<section id="sol1">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <div><div class="sec-title">Solutions — Overview</div><div class="sec-subtitle">4 ways to validate, weakest to strongest</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>#</th><th>Approach</th><th>Effort</th><th>Use when</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Manual checks</td><td>Low, but repetitive</td><td>One-off, throwaway script</td></tr>
+      <tr><td>2</td><td>Type guards (<code>value is User</code>)</td><td>Low, reusable</td><td>Small object, 2–4 fields</td></tr>
+      <tr><td>3</td><td><code>unknown</code> + narrowing</td><td>Discipline, not code</td><td>Always — a habit, not a library</td></tr>
+      <tr><td>4</td><td>Schema library (Zod)</td><td>One-time setup</td><td>Real DTOs, production apps</td></tr>
+    </tbody>
+  </table>
+
+  <div class="solution">
+    <div class="solution-head"><span class="solution-num">SOLUTION 1</span><span class="solution-name">Manual Checks</span></div>
+    <div class="solution-body">
+      <p>Write a plain function that inspects the object's fields by hand.</p>
+      <pre><code><span class="kw">function</span> <span class="fn">isUser</span>(value: <span class="tp">unknown</span>): <span class="tp">boolean</span> {
+  <span class="kw">return</span> <span class="kw">typeof</span> value === <span class="str">'object'</span> && value !== <span class="kw">null</span>
+    && <span class="str">'id'</span> <span class="kw">in</span> value && <span class="str">'name'</span> <span class="kw">in</span> value;
+}</code></pre>
+      <p><strong>Limitation:</strong> only checks that keys exist, not their types. Fine for a quick script, not for anything you'll maintain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION 2 ===== -->
+<section id="sol2">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <div><div class="sec-title">Solution 2 — Type Guards</div><div class="sec-subtitle">The built-in TypeScript way</div></div>
+  </div>
+
+  <div class="solution">
+    <div class="solution-head"><span class="solution-num">SOLUTION 2</span><span class="solution-name">Type Guards — <code>value is User</code></span></div>
+    <div class="solution-body">
+      <p>A function whose return type is <code>value is User</code> is a <strong>type predicate</strong>. If it returns true, TypeScript narrows the type from that point on.</p>
+      <pre><code><span class="kw">function</span> <span class="fn">isUser</span>(value: <span class="tp">unknown</span>): value <span class="kw">is</span> <span class="tp">User</span> {
+  <span class="kw">return</span> <span class="kw">typeof</span> value === <span class="str">'object'</span> && value !== <span class="kw">null</span>
+    && <span class="kw">typeof</span> (value <span class="kw">as</span> <span class="tp">User</span>).id   === <span class="str">'number'</span>
+    && <span class="kw">typeof</span> (value <span class="kw">as</span> <span class="tp">User</span>).name === <span class="str">'string'</span>;
+}
+
+<span class="kw">if</span> (<span class="fn">isUser</span>(response)) {
+  console.<span class="fn">log</span>(response.name);   <span class="cm">// ✅ typed as User here</span>
+}</code></pre>
+      <p><strong>Limitation:</strong> the compiler trusts your predicate completely. If you check 2 fields out of 10, TypeScript still believes the whole object is valid. Doesn't scale past small shapes — see Solution 4.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION 3 ===== -->
+<section id="sol3">
+  <div class="sec-header">
+    <span class="sec-num warn">05</span>
+    <div><div class="sec-title">Solution 3 — The <code>unknown</code> Pattern</div><div class="sec-subtitle">A habit, not a library — pairs with every other solution</div></div>
+  </div>
+
+  <div class="solution">
+    <div class="solution-head"><span class="solution-num">SOLUTION 3</span><span class="solution-name"><code>unknown</code> instead of <code>as</code></span></div>
+    <div class="solution-body">
+      <p>How you type incoming data decides whether the compiler helps you or gets out of the way.</p>
+      <div class="compare">
+        <div class="compare-box bad">
+          <div class="compare-head">❌ as — "Trust me bro"</div>
+          <pre><code><span class="kw">const</span> user = apiResult <span class="kw">as</span> <span class="tp">User</span>;
+<span class="cm">// nothing checked</span></code></pre>
+        </div>
+        <div class="compare-box good">
+          <div class="compare-head">✅ unknown — "Prove it"</div>
+          <pre><code><span class="kw">const</span> raw: <span class="tp">unknown</span> = apiResult;
+<span class="kw">if</span> (<span class="fn">isUser</span>(raw)) { <span class="cm">/* safe */</span> }</code></pre>
+        </div>
+      </div>
+      <p>Same idea in Angular: type the HttpClient generic as <code>unknown</code>, not your domain type — it forces validation before any property access.</p>
+      <pre><code><span class="cm">// ❌ false security — Angular just does JSON.parse + cast</span>
+<span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">User</span>&gt;(url)
+
+<span class="cm">// ✅ honest — forces you to validate</span>
+<span class="kw">this</span>.http.<span class="fn">get</span>&lt;<span class="tp">unknown</span>&gt;(url)</code></pre>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong>Interview line:</strong> "The <code>&lt;T&gt;</code> in <code>http.get&lt;T&gt;()</code> is a compile-time convenience for autocomplete, not a runtime guarantee."
+  </div>
+</section>
+
+<!-- ===== SOLUTION 4 — ZOD ===== -->
+<section id="sol4">
+  <div class="sec-header">
+    <span class="sec-num success">06</span>
+    <div><div class="sec-title">Solution 4 — Validation Libraries (Zod)</div><div class="sec-subtitle">What to reach for once manual checks get painful</div></div>
+  </div>
+
+  <div class="solution">
+    <div class="solution-head"><span class="solution-num">SOLUTION 4</span><span class="solution-name">Zod — schema-based validation</span></div>
+    <div class="solution-body">
+      <p>Describe the shape once as a <strong>schema</strong>. Zod gives you a runtime validator, and — via <code>z.infer</code> — the TypeScript type derived from that same schema. One definition, not two that can drift.</p>
+
+      <pre><span class="label">Define → validate → derive the type</span><code><span class="kw">import</span> { z } <span class="kw">from</span> <span class="str">'zod'</span>;
+
+<span class="kw">const</span> UserSchema = z.<span class="fn">object</span>({
+  id:   z.<span class="fn">number</span>(),
+  name: z.<span class="fn">string</span>(),
+});
+
+<span class="kw">type</span> <span class="tp">User</span> = z.<span class="fn">infer</span>&lt;<span class="kw">typeof</span> UserSchema&gt;;   <span class="cm">// type comes FROM the schema</span>
+
+UserSchema.<span class="fn">parse</span>(response);       <span class="cm">// throws ZodError if invalid</span>
+UserSchema.<span class="fn">safeParse</span>(response);   <span class="cm">// { success, data } — never throws</span></code></pre>
+
+      <table>
+        <thead><tr><th>Method</th><th>Behaviour</th><th>Use when</th></tr></thead>
+        <tbody>
+          <tr><td><code>.parse()</code></td><td>Throws <code>ZodError</code></td><td>Unrecoverable — startup config, or inside RxJS <code>map()</code></td></tr>
+          <tr><td><code>.safeParse()</code></td><td>Returns <code>{success, data|error}</code></td><td>Recoverable — localStorage, form input</td></tr>
+        </tbody>
+      </table>
+
+      <h4 class="sub">Small extras worth knowing</h4>
+      <pre><code>z.<span class="fn">array</span>(UserSchema)              <span class="cm">// validate a list</span>
+z.<span class="fn">string</span>().<span class="fn">optional</span>()          <span class="cm">// key may be ABSENT</span>
+z.<span class="fn">string</span>().<span class="fn">nullable</span>()          <span class="cm">// key present, value NULL</span>
+z.<span class="fn">string</span>().<span class="fn">transform</span>(s =&gt; <span class="kw">new</span> <span class="tp">Date</span>(s))  <span class="cm">// validate + reshape together</span></code></pre>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <strong>Why this beats Solutions 1–2:</strong> checks every field against a real rule (not just "does the key exist"), gives you a precise error naming the exact field, and the type is generated — impossible to forget updating it.
+  </div>
+</section>
+
+<!-- ===== SERVICE LAYER ===== -->
+<section id="service">
+  <div class="sec-header">
+    <span class="sec-num purple">07</span>
+    <div><div class="sec-title">Applying It in Angular — Service Layer</div><div class="sec-subtitle">Where validation should live</div></div>
+  </div>
+
+  <p class="para">Validate in the <strong>service</strong>, never in components. Services own the boundary to the outside world; components should only ever receive already-valid, already-typed data.</p>
+
+  <pre><span class="label">user.service.ts</span><code><span class="deco">@Injectable</span>({ providedIn: <span class="str">'root'</span> })
+<span class="kw">export class</span> <span class="tp">UserService</span> {
+  <span class="kw">private</span> http = <span class="fn">inject</span>(<span class="tp">HttpClient</span>);
+
+  <span class="fn">getUser</span>(id: <span class="tp">number</span>): <span class="tp">Observable</span>&lt;<span class="tp">User</span>&gt; {
+    <span class="kw">return</span> <span class="kw">this</span>.http
+      .<span class="fn">get</span>&lt;<span class="tp">unknown</span>&gt;(<span class="str">`/api/users/${id}`</span>)   <span class="cm">// Solution 3: unknown</span>
+      .<span class="fn">pipe</span>(<span class="fn">map</span>(raw =&gt; UserSchema.<span class="fn">parse</span>(raw)));    <span class="cm">// Solution 4: Zod</span>
+  }
+}</code></pre>
+
+  <p class="para">Solutions 3 and 4 combine here: <code>unknown</code> forces validation to happen; <code>parse()</code> is the validation itself. A thrown <code>ZodError</code> becomes a stream error inside <code>map()</code>, so it flows straight into your existing <code>catchError</code> / <code>GlobalErrorHandler</code> — no new error path needed.</p>
+</section>
+
+<!-- ===== PORTAL PORTAL ===== -->
+<section id="portal">
+  <div class="sec-header">
+    <span class="sec-num purple">08</span>
+    <div><div class="sec-title">Admin Portal Example</div><div class="sec-subtitle">Same pattern, a project you know</div></div>
+  </div>
+
+  <pre><span class="label">promotion.schema.ts</span><code><span class="kw">const</span> PromotionSchema = z.<span class="fn">object</span>({
+  id:            z.<span class="fn">number</span>(),
+  promotionName: z.<span class="fn">string</span>(),
+  active:        z.<span class="fn">boolean</span>(),
+});
+<span class="kw">type</span> <span class="tp">Promotion</span> = z.<span class="fn">infer</span>&lt;<span class="kw">typeof</span> PromotionSchema&gt;;</code></pre>
+
+  <p class="para">Now say a deploy accidentally renames <code>id</code> → <code>promotionId</code>:</p>
+
+  <div class="compare">
+    <div class="compare-box bad">
+      <div class="compare-head">❌ Without validation</div>
+      <pre><code>Grid renders blank rows.
+Edit dialog opens with no data.
+Crash happens 3 components later —
+nobody knows the actual cause.</code></pre>
+    </div>
+    <div class="compare-box good">
+      <div class="compare-head">✅ With Zod at the boundary</div>
+      <pre><code>ZodError, immediately:
+"id — Required"
+Logged at the API call.
+Cause is obvious in seconds.</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOUNDARIES ===== -->
+<section id="boundaries">
+  <div class="sec-header">
+    <span class="sec-num purple">09</span>
+    <div><div class="sec-title">Validate at Boundaries</div><div class="sec-subtitle">The architect rule that ties it together</div></div>
+  </div>
+
+  <p class="para">One rule covers this whole topic: <strong>validate where data enters your app, not wherever it happens to be used.</strong></p>
+
+  <div class="flow">
+API response   →  <b>Validate</b>  →  App<br>
+User input     →  <b>Validate</b>  →  App<br>
+localStorage    →  <b>Validate</b>  →  App<br>
+Env config      →  <b>Validate</b>  →  App
+  </div>
+
+  <p class="para">Not: <code>API → Entire App → <span style="color:var(--red)">random crash, 3 layers deep</span></code>.</p>
+
+  <div class="callout danger">
+    <strong>Frontend validation is UX. Backend validation is security.</strong> Anyone can bypass a Zod schema in the browser using curl or Postman — the backend must always validate independently.
+  </div>
+
+  <p class="para"><strong>class-validator</strong> (decorator-based) is the Angular/NestJS alternative to Zod — worth it only if you share DTO classes with a NestJS backend. It needs <code>plainToInstance()</code> before <code>validate()</code>, or it silently returns zero errors.</p>
+</section>
+
+<!-- ===== MISTAKES ===== -->
+<section id="mistakes">
+  <div class="sec-header">
+    <span class="sec-num danger">10</span>
+    <div><div class="sec-title">Common Mistakes</div><div class="sec-subtitle">What goes wrong in real code</div></div>
+  </div>
+
+  <div class="mistake-list">
+    <div class="mistake">
+      <div class="mistake-head">❌ 1 — Using <code>as Type</code> on API responses</div>
+      <div class="mistake-body"><p>The most common mistake — see Solution 3. It disables checking instead of performing one.</p></div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ 2 — Treating frontend validation as security</div>
+      <div class="mistake-body"><p>Zod in the browser is UX only. The backend must validate independently, always.</p></div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ 3 — Keeping an interface AND a schema for the same shape</div>
+      <div class="mistake-body"><p>They silently drift — use <code>z.infer</code> so the schema is the only definition.</p></div>
+    </div>
+    <div class="mistake">
+      <div class="mistake-head">❌ 4 — Swallowing ZodError without logging</div>
+      <div class="mistake-body"><p>A failed parse is your earliest warning an API contract broke. Log <code>error.issues</code>; show the user a generic message.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEY POINTS ===== -->
+<section id="keypoints">
+  <div class="sec-header">
+    <span class="sec-num">11</span>
+    <div><div class="sec-title">Key Points</div><div class="sec-subtitle">Condensed, grouped by the 4 solutions</div></div>
+  </div>
+
+  <table class="kp-table">
+    <thead><tr><th>#</th><th>Key Point</th><th>Why / How</th></tr></thead>
+    <tbody>
+      <tr class="kp-group"><td colspan="3">Foundational</td></tr>
+      <tr><td>01</td><td>Types are erased at build time</td><td>Interfaces emit zero JavaScript</td></tr>
+      <tr><td>02</td><td>Compile-time = your code; runtime = external data</td><td>Two different jobs — need both</td></tr>
+
+      <tr class="kp-group"><td colspan="3">Solution 1 &amp; 2 — Manual / Type Guards</td></tr>
+      <tr><td>03</td><td>Manual checks only confirm keys exist</td><td>No type checking — fine for throwaway scripts only</td></tr>
+      <tr><td>04</td><td>A type guard returns <code>value is User</code></td><td>Narrows the type inside the if-block</td></tr>
+      <tr><td>05</td><td>A guard is a promise TypeScript can't verify</td><td>Incomplete check → compiler still believes you</td></tr>
+
+      <tr class="kp-group"><td colspan="3">Solution 3 — unknown</td></tr>
+      <tr><td>06</td><td><code>as Type</code> disables checking; <code>unknown</code> forces it</td><td>"Trust me" vs "prove it"</td></tr>
+      <tr><td>07</td><td><code>http.get&lt;User&gt;()</code> does not validate</td><td>Just JSON.parse + cast — type <code>&lt;unknown&gt;</code> instead</td></tr>
+
+      <tr class="kp-group"><td colspan="3">Solution 4 — Zod</td></tr>
+      <tr><td>08</td><td><code>z.infer&lt;typeof S&gt;</code> derives the type from the schema</td><td>Single source of truth — no drift possible</td></tr>
+      <tr><td>09</td><td><code>.parse()</code> throws; <code>.safeParse()</code> returns a result</td><td>parse = unrecoverable; safeParse = graceful fallback</td></tr>
+      <tr><td>10</td><td><code>optional()</code> ≠ <code>nullable()</code></td><td>absent key vs present-but-null</td></tr>
+
+      <tr class="kp-group"><td colspan="3">Angular &amp; Judgement</td></tr>
+      <tr><td>11</td><td>Validate in services, never components</td><td>One place to change when the API changes</td></tr>
+      <tr><td>12</td><td>Validate at boundaries, not point of use</td><td>Precise error where data enters, not a crash later</td></tr>
+      <tr><td>13</td><td>Frontend = UX; backend = security</td><td>Client checks are trivially bypassed with curl</td></tr>
+      <tr><td>14</td><td>Zod by default; class-validator only for shared NestJS DTOs</td><td>class-validator needs plainToInstance() first</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== DIAGNOSTIC ===== -->
+<section id="diagnostic">
+  <div class="sec-header">
+    <span class="sec-num warn">12</span>
+    <div><div class="sec-title">Diagnostic Q&amp;A</div><div class="sec-subtitle">Click a question to reveal the answer</div></div>
+  </div>
+
+  <div class="qa-section">
+    <div class="qa-group-label">Foundational</div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q1 — Why doesn't TypeScript catch a malformed API response?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">Types are erased at build time — interfaces emit no JavaScript. At runtime nothing checks the JSON against your interface.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q2 — Name the 4 solutions in order of increasing power.</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">1) Manual checks (key existence only). 2) Type guards (<code>value is User</code>, still unverified by the compiler). 3) The <code>unknown</code> pattern (a habit, forces validation before use). 4) A schema library like Zod (real per-field validation + a derived type).</div>
+    </div>
+
+    <div class="qa-group-label">Solutions 1–3</div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q3 — What's the weakness of a hand-written type guard?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">The predicate is a promise TypeScript cannot verify. Check 2 fields out of 10 and the compiler still believes the whole shape is valid.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q4 — What's wrong with <code>res.json() as User</code>?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">The cast disables checking instead of performing one. Use <code>unknown</code> + a real check (guard or Zod) instead.</div>
+    </div>
+
+    <div class="qa-group-label">Solution 4 — Zod</div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q5 — <code>parse()</code> vs <code>safeParse()</code>?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a"><strong>parse()</strong> throws — unrecoverable cases like startup config, or inside RxJS <code>map()</code>. <strong>safeParse()</strong> returns a result object — for recoverable cases like localStorage.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q6 — What problem does <code>z.infer</code> solve?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">A separate interface and schema silently drift — TypeScript can't warn you since they're unrelated. <code>z.infer</code> derives the type from the schema, so drift is impossible.</div>
+    </div>
+
+    <div class="qa-group-label">Angular &amp; Architecture</div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q7 — Where should validation live, and why?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">The service layer — services own the boundary, so components only ever see valid domain objects.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q8 — In the Admin Portal example, what does validation buy you?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">A renamed field surfaces as <code>"id — Required"</code> right at the API boundary, instead of a blank grid and a crash three components away with no obvious cause.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q9 — Is frontend validation enough for security?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">Never. It's UX only — trivially bypassed with curl or Postman. The backend must always validate independently.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span>Q10 — Zod vs class-validator?</span><span class="qa-toggle">⌄</span></div>
+      <div class="qa-a">Zod by default — better inference, no decorator metadata needed. class-validator only if you share a decorated DTO class with a NestJS backend.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUICK REF ===== -->
+<section id="ref">
+  <div class="sec-header">
+    <span class="sec-num success">13</span>
+    <div><div class="sec-title">Quick Reference</div><div class="sec-subtitle">For future revision</div></div>
+  </div>
+
+  <div class="ref-grid">
+    <div class="ref-card">
+      <h5>4 Solutions, In Order</h5>
+      <ul>
+        <li><b>1. Manual checks</b> — keys only</li>
+        <li><b>2. Type guards</b> — <code>value is T</code></li>
+        <li><b>3. unknown</b> — forces validation</li>
+        <li><b>4. Zod</b> — real validation + type</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>Zod Cheat Sheet</h5>
+      <ul>
+        <li><b>z.object({})</b> — define shape</li>
+        <li><b>z.infer&lt;typeof S&gt;</b> — derive type</li>
+        <li><b>S.parse(x)</b> — throws</li>
+        <li><b>S.safeParse(x)</b> — returns result</li>
+      </ul>
+    </div>
+    <div class="ref-card">
+      <h5>Angular Pattern</h5>
+      <pre style="margin:0;font-size:11px"><code>getUser(id) {
+  return this.http
+    .get&lt;unknown&gt;(url)
+    .pipe(map(r =&gt;
+      Schema.parse(r)
+    ));
+}</code></pre>
+    </div>
+    <div class="ref-card">
+      <h5>Decision Rules</h5>
+      <ul>
+        <li><b>Default</b> — Zod</li>
+        <li><b>NestJS shared DTO</b> — class-validator</li>
+        <li><b>Frontend</b> — UX only</li>
+        <li><b>Backend</b> — real security</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4 class="sub">One-Line Definition</h4>
+  <div class="callout info"><strong>Runtime validation</strong> = checking, while the app runs, that external data matches the shape your types claim.</div>
+
+  <h4 class="sub">30-Second Explanation</h4>
+  <div class="callout success">TypeScript types are erased at build time, so anything from an API, localStorage or config can be any shape at runtime. There are 4 escalating fixes: manual key checks, type guards, the <code>unknown</code> habit, and — for real DTOs — Zod, which validates every field and derives the TypeScript type via <code>z.infer</code> so they can't drift. In Angular: type HttpClient as <code>unknown</code>, validate in the service inside <code>map()</code>. Frontend validation is UX — the backend is the real security boundary.</div>
+
+  <h4 class="sub">Most Important Interview Answer</h4>
+  <div class="callout warn"><strong>"TypeScript is compile-time only, so data crossing an app boundary is unverified at runtime."</strong> I validate at the boundary with Zod — schema once, type derived via <code>z.infer</code>, validation in the service layer — so components only ever see valid data.</div>
+</section>
+
+</main>
+
+<script>
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.querySelector('.theme-toggle');
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  btn.textContent = html.dataset.theme === 'dark' ? '☀ Light' : '🌙 Dark';
+}
+document.querySelectorAll('.qa-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
