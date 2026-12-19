@@ -26,23 +26,24 @@
 <figure><img loading="lazy" src="img/ts26/image2.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <p>“This function never gives back a value”</p>
 <p class="li l1">1: Used in exhaustive checking</p>
-<p class="li l2">Like : const x: never = value;</p>
+<pre class="l2"><code>Like : const x: never = value;</code></pre>
 <figure><img loading="lazy" src="img/ts26/image3.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <h4 id="index-signature">index signature</h4>
 <p class="li l0">When to use: I don’t know all the keys beforehand, but I know the type of keys and type of values</p>
 <p class="li l0">Example: type Scores = { [key: string]: number; }</p>
 <p class="li l0">Interview:</p>
-<p class="li l1">// ❌ Bad<br>type Bad = { [key: string]: string; age: number; // conflict };</p>
+<pre class="l1"><code>// ❌ Bad
+type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l1">Index signature forces all values same type</p>
 <figure><img loading="lazy" src="img/ts26/image4.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <figure><img loading="lazy" src="img/ts26/image5.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <p class="li l0">Index vs Record</p>
 <p class="li l1">Step 1:</p>
-<p class="li l2">type Scores = { [key: string]: number;};</p>
+<pre class="l2"><code>type Scores = { [key: string]: number;};</code></pre>
 <p class="li l2">👉 Meaning:  “Any key → value must be number”</p>
 <p class="li l1">Step 2: Now slightly improve thinking</p>
 <p class="li l2">“Not ANY key… only THESE keys”</p>
-<p class="li l3">type Students = "ravi" | "priya";</p>
+<pre class="l3"><code>type Students = "ravi" | "priya";</code></pre>
 <p class="li l2">With index signature:</p>
 <figure><img loading="lazy" src="img/ts26/image6.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <figure><img loading="lazy" src="img/ts26/image7.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
@@ -198,7 +199,7 @@
 <h5 id="example">Example:</h5>
 <figure><img loading="lazy" src="img/ts26/image58.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <figure><img loading="lazy" src="img/ts26/image59.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<p class="li l0">type ColumnKey = typeof COLUMN_KEYS[number];</p>
+<pre><code>type ColumnKey = typeof COLUMN_KEYS[number];</code></pre>
 <p class="li l1">Means:“Give me the type of any value inside this array”</p>
 <p class="li l1">array[number] = union of all elements</p>
 <h5 id="non-null-assertion">Non-null assertion</h5>

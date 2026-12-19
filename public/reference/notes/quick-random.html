@@ -38,17 +38,17 @@
 <p class="li l2">Push new value : this.currentUserSubject.next(user);</p>
 <p class="li l2">Observable:</p>
 <p class="li l3">It describes a stream</p>
-<p class="li l3">public get currentUser(): Observable&lt;User | null&gt; {</p>
-<p>    return this.currentUserSubject.asObservable();</p>
-<p>  }</p>
+<pre class="l3"><code>public get currentUser(): Observable&lt;User | null&gt; {
+    return this.currentUserSubject.asObservable();
+  }</code></pre>
 <p class="li l2">Subscribe: </p>
 <p class="li l3">subscribe() is the <b>action</b> that starts the observable and consumes its values</p>
-<p class="li l3">this.authService.currentUser.subscribe(user =&gt; { </p>
-<p>  console.log('Current user:', user);</p>
-<p>});</p>
+<pre class="l3"><code>this.authService.currentUser.subscribe(user =&gt; {
+  console.log('Current user:', user);
+});</code></pre>
 <p class="li l3">fd</p>
-<p class="li l0">@Input()</p>
-<p class="li l0">@Output()</p>
+<pre><code>@Input()
+@Output()</code></pre>
 <p class="li l0">Provider</p>
 <p class="li l1">global availability of service, routes</p>
 <p class="li l0">property binding</p>
@@ -60,12 +60,12 @@
 <p class="li l0">Constructor </p>
 <p class="li l1">Private – to avoid outside clss</p>
 <p class="li l1">Constructor (private http: HttpClient) – here both declare and assignment happens</p>
-<p>class MyClass {</p>
-<p>  private http: HttpClient;</p>
-<p>  constructor(http: HttpClient) {</p>
-<p>    this.http = http;  // assign the incoming value to the class property</p>
-<p>  }</p>
-<p>}</p>
+<pre><code>class MyClass {
+  private http: HttpClient;
+  constructor(http: HttpClient) {
+    this.http = http;  // assign the incoming value to the class property
+  }
+}</code></pre>
 <p class="li l0">Forms:</p>
 <p class="li l1">this.formBuilder.group - <b>container</b> that holds multiple form fields</p>
 <p class="li l1">validator: </p>
@@ -88,7 +88,7 @@
 <p class="li l1">Objects</p>
 <p class="li l0">Variable</p>
 <p class="li l1">!, , ?</p>
-<p class="li l0">@Injectable({ providedIn: 'root' }))</p>
+<pre><code>@Injectable({ providedIn: 'root' }))</code></pre>
 <p class="li l1">Provides “singleton instance” - <b>one instance</b> during the lifetime of the application</p>
 <p class="li l1">Useful for <b>shared state</b>, <b>caching</b>, or <b>global services</b> (auth, config, logging, etc.)</p>
 <p class="li l1">Best Use Cases for Singleton Services</p>
@@ -98,13 +98,13 @@
 <p class="li l2">Config services (API URLs, environment settings)</p>
 <p class="li l1">created once, shared everywhere, destroyed only when the app itself is destroyed</p>
 <p class="li l0">Bootstrapping :</p>
-<p class="li l1">bootstrapApplication(AppComponent, appConfig).catch((err) =&gt; console.error(err));</p>
+<pre class="l1"><code>bootstrapApplication(AppComponent, appConfig).catch((err) =&gt; console.error(err));</code></pre>
 <p class="li l1">Bootstrapping = starting the Angular app</p>
 <p class="li l2">Loads the <b>root component</b> (the entry point of your app)</p>
 <p class="li l2">Sets up the <b>dependency injection system</b></p>
 <p class="li l2">Connects Angular’s change detection, rendering, and event handling to the DOM</p>
 <p class="li l0">Routes:</p>
-<p class="li l1">export const appRoutes: Route[] = [</p>
+<pre class="l1"><code>export const appRoutes: Route[] = [</code></pre>
 <p class="li l1">const ensures routes cannot be reassigned</p>
 <p class="li l1">Use let only when you truly need reassignment</p>
 <p class="li l1">pathMatch: 'full', pathMatch: ‘prefix’</p>
@@ -196,9 +196,9 @@
 <p class="li l0">Angular decorators</p>
 <p>TypeScript feature that is a special kind of declaration, preceded by an @ symbol, that attaches metadata to classes</p>
 <p class="li l1">@component ()</p>
-<p class="li l1">@Directive()</p>
-<p class="li l1">@Injectable()</p>
-<p class="li l1">@Input(), @Output()</p>
+<pre class="l1"><code>@Directive()
+@Injectable()
+@Input(), @Output()</code></pre>
 <footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
 </main>
 </body>

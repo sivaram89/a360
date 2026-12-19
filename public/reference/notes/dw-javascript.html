@@ -233,7 +233,7 @@ Rxjs:</code></pre>
 <p class="li l3">They don't have their own this — they use the surrounding context's this</p>
 <figure><img loading="lazy" src="img/datewise/image37.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <p class="li l2">Workaround for regular functions (old way):</p>
-<p class="li l3">Passing like : const self = this;  </p>
+<pre class="l3"><code>Passing like : const self = this;</code></pre>
 <h3 id="when-to-use-regular-functions">When to use regular functions:</h3>
 <p class="li l2">1) Class methods:</p>
 <figure><img loading="lazy" src="img/datewise/image38.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
@@ -269,16 +269,16 @@ Rxjs:</code></pre>
 <p>browser issues</p>
 <p>third-party libs</p>
 <p><b>Example:</b></p>
-<p>try {</p>
-<p>  JSON.parse(data);</p>
-<p>} catch {</p>
+<pre><code>try {
+  JSON.parse(data);
+} catch {</code></pre>
 <p class="li l1">Do we need try/catch everywhere?</p>
 <p class="li l2">try/catch is NOT for normal logic</p>
 <p class="li l2">try/catch is only for risky code</p>
 <p class="li l2">Simple decision rule (IMPORTANT)</p>
 <p class="li l3">1. Do I <b>know the condition?</b></p>
 <p class="li l4">Use if </p>
-<p class="li l5">vv if (!user) return;</p>
+<pre class="l5"><code>vv if (!user) return;</code></pre>
 <p class="li l3">2. Can it <b>fail unexpectedly? Or unpredictable</b></p>
 <p class="li l4">👉 Use try/catch</p>
 <figure><img loading="lazy" src="img/datewise/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
@@ -422,12 +422,12 @@ Rxjs:</code></pre>
 <p><b>✅ Concept</b></p>
 <p class="li l0">Objects are <b>passed by reference</b></p>
 <p class="li l0">Multiple variables can point to the <b>same object</b></p>
-<p>TypeScript</p>
-<p>let a = { val: 1 };</p>
-<p>let b = a;</p>
-<p>b.val = 2;</p>
-<p>console.log(a.val); // 2 ✅ (same object)</p>
-<p>Show more lines</p>
+<pre><code>let a = { val: 1 };
+let b = a;
+
+b.val = 2;
+
+console.log(a.val); // 2 ✅ (same object)</code></pre>
 <p><b>❌ Problem</b></p>
 <p class="li l0">Changing one variable affects others unexpectedly</p>
 <p>👉 Common bugs:</p>
@@ -439,31 +439,25 @@ Rxjs:</code></pre>
 <p class="li l0">Restore using <b>assign</b></p>
 <p><b>✅ 2. Spread Operator {...obj}</b></p>
 <p><b>✅ What it does</b></p>
-<p>TypeScript</p>
-<p>const copy = { ...obj };</p>
-<p>Show more lines</p>
+<pre><code>const copy = { ...obj };</code></pre>
 <p>👉 Creates a <b>new object (clone)</b></p>
 <p><b>✅ Use cases</b></p>
 <p class="li l0">Backup before edit</p>
 <p class="li l0">Avoid modifying original</p>
 <p class="li l0">Update safely</p>
-<p>TypeScript</p>
-<p>const updated = { ...user, name: 'new' };</p>
-<p>Show more lines</p>
+<pre><code>const updated = { ...user, name: 'new' };</code></pre>
 <p><b>⚠️ Important (VERY IMPORTANT)</b></p>
 <p>👉 Spread is <b>shallow copy</b></p>
-<p>TypeScript</p>
-<p>const a = { x: { val: 1 } };</p>
-<p>const b = { ...a };</p>
-<p>b.x.val = 2;</p>
-<p>console.log(a.x.val); // 2 ❌</p>
-<p>Show more lines</p>
+<pre><code>const a = { x: { val: 1 } };
+const b = { ...a };
+
+b.x.val = 2;
+
+console.log(a.x.val); // 2 ❌</code></pre>
 <p>👉 Nested objects are still shared</p>
 <p><b>✅ 3. Replace vs Clone vs Assign</b></p>
 <p><b>🔹 1. Replace (=)</b></p>
-<p>TypeScript</p>
-<p>row = newRow;</p>
-<p>Show more lines</p>
+<pre><code>row = newRow;</code></pre>
 <p><b>✅ Meaning</b></p>
 <p class="li l0">New object created</p>
 <p class="li l0">Old reference lost</p>
@@ -473,9 +467,7 @@ Rxjs:</code></pre>
 <p><b>❌ Problem</b></p>
 <p class="li l0">Breaks UI tracking (PrimeNG, Angular)</p>
 <p><b>🔹 2. Clone ({...obj})</b></p>
-<p>TypeScript</p>
-<p>const copy = { ...row };</p>
-<p>Show more lines</p>
+<pre><code>const copy = { ...row };</code></pre>
 <p><b>✅ Meaning</b></p>
 <p class="li l0">New separate object</p>
 <p><b>✅ Use when</b></p>
@@ -483,9 +475,7 @@ Rxjs:</code></pre>
 <p class="li l0">Safe editing</p>
 <p class="li l0">Avoid side effects</p>
 <p><b>🔹 3. Assign (Object.assign)</b></p>
-<p>TypeScript</p>
-<p>Object.assign(row, clone);</p>
-<p>Show more lines</p>
+<pre><code>Object.assign(row, clone);</code></pre>
 <p><b>✅ Meaning</b></p>
 <p class="li l0">Updates SAME object</p>
 <p class="li l0">Keeps reference intact</p>
@@ -497,32 +487,24 @@ Rxjs:</code></pre>
 <div class="table"><table><thead><tr><th><b>Operation</b></th><th><b>Code</b></th><th><b>Creates New Object</b></th><th><b>Keeps Same Reference</b></th><th><b>Use Case</b></th></tr></thead><tbody><tr><td>Replace</td><td>row = newRow</td><td>✅</td><td>❌</td><td>New state</td></tr><tr><td>Clone</td><td>{...row}</td><td>✅</td><td>❌</td><td>Backup</td></tr><tr><td>Assign</td><td>Object.assign(row, clone)</td><td>❌</td><td>✅</td><td>Restore/update</td></tr></tbody></table></div>
 <p><b>✅ 5. Replace + Clone? (Common confusion)</b></p>
 <p><b>❌ This DOES NOT work for UI</b></p>
-<p>TypeScript</p>
-<p>row = { ...clone };</p>
+<pre><code>row = { ...clone };</code></pre>
 <p>``</p>
-<p>Show more lines</p>
 <p>👉 Problem:</p>
 <p class="li l0">New object created</p>
 <p class="li l0">UI still pointing old object</p>
 <p><b>✅ Correct approach</b></p>
-<p>TypeScript</p>
-<p>Object.assign(row, clone);</p>
-<p>Show more lines</p>
+<pre><code>Object.assign(row, clone);</code></pre>
 <p>👉 Updates same object → UI updates correctly</p>
 <p><b>✅ 6. Array Update Issue (UI problems)</b></p>
 <p><b>❌ Problem</b></p>
-<p>TypeScript</p>
-<p>this.data[index] = newRow;</p>
-<p>Show more lines</p>
+<pre><code>this.data[index] = newRow;</code></pre>
 <p>👉 Replaces object → UI tracking breaks</p>
 <p>Symptoms:</p>
 <p class="li l0">Edit mode not closing</p>
 <p class="li l0">UI inconsistency</p>
 <p class="li l0">Change detection issues</p>
 <p><b>✅ Fix</b></p>
-<p>TypeScript</p>
-<p>Object.assign(this.data[index], newRow);</p>
-<p>Show more lines</p>
+<pre><code>Object.assign(this.data[index], newRow);</code></pre>
 <p>👉 Keeps same object → UI works correctly</p>
 <p><b>✅ 7. Real-World Mapping (Your case)</b></p>
 <div class="table"><table><thead><tr><th><b>Step</b></th><th><b>What happens</b></th><th><b>What to use</b></th></tr></thead><tbody><tr><td>Start edit</td><td>need backup</td><td>{...row}</td></tr><tr><td>User typing</td><td>modifies original</td><td>ngModel</td></tr><tr><td>Cancel/invalid</td><td>restore original</td><td>Object.assign(row, clone)</td></tr><tr><td>Outside click</td><td>same restore + close edit</td><td>assign + cancelRowEdit</td></tr><tr><td>Replace row</td><td>❌ avoid</td><td></td></tr></tbody></table></div>
@@ -545,12 +527,12 @@ Rxjs:</code></pre>
 <p><b>✅ Key Point</b></p>
 <p>Spread (...obj) = shallow copy</p>
 <p><b>❌ Problem</b></p>
-<p>TypeScript</p>
-<p>const a = { x: { val: 1 } };</p>
-<p>const b = { ...a };</p>
-<p>b.x.val = 2;</p>
-<p>console.log(a.x.val); // 2 ❌</p>
-<p>Show more lines</p>
+<pre><code>const a = { x: { val: 1 } };
+const b = { ...a };
+
+b.x.val = 2;
+
+console.log(a.x.val); // 2 ❌</code></pre>
 <p>👉 Nested object is still <b>shared</b></p>
 <p><b>✅ Why</b></p>
 <p>Top level → copied ✅</p>
@@ -563,11 +545,9 @@ Rxjs:</code></pre>
 <p><b>✅ Deep clone (safe)</b></p>
 <p>TypeScript</p>
 <p>structuredClone(obj)</p>
-<p>Show more lines</p>
 <p><b>✅ or</b></p>
 <p>TypeScript</p>
 <p>JSON.parse(JSON.stringify(obj))</p>
-<p>Show more lines</p>
 <p><b>✅ Rule to remember</b></p>
 <p>Flat object → {...obj} ✅</p>
 <p>Nested object → use deep clone ✅</p>

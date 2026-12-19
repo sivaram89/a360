@@ -194,7 +194,7 @@
 <p>Example:</p>
 <p>x =&gt; x + 1</p>
 <p><b>Impure</b></p>
-<p>let count = 0;</p>
+<pre><code>let count = 0;</code></pre>
 <p>++count</p>
 <p>External state modified.</p>
 <p><b>RxJS Version</b></p>
@@ -234,7 +234,7 @@
 <p>Save</p>
 <p>Load Config</p>
 <p>Read File</p>
-<p>await getUser()</p>
+<pre><code>await getUser()</code></pre>
 <p><b>Use RxJS</b></p>
 <p>Stream of values.</p>
 <p>Typing</p>
@@ -413,19 +413,19 @@
 <p class="li l1">Example:</p>
 <p>Imagine a live dashboard.</p>
 <p>Service starts first:</p>
-<p>constructor() {</p>
-<p>websocket.connect();</p>
-<p>}</p>
+<pre><code>constructor() {
+websocket.connect();
+}</code></pre>
 <p>Server sends:</p>
 <p>APP_CONFIG</p>
 <p>Service receives it:</p>
-<p>itemsSubject.next(items);</p>
+<pre><code>itemsSubject.next(items);</code></pre>
 <p>Now user navigates.</p>
 <p>Component created later:</p>
-<p>ngOnInit() {</p>
-<p>this.items$</p>
-<p>.subscribe(...);</p>
-<p>}</p>
+<pre><code>ngOnInit() {
+this.items$
+.subscribe(...);
+}</code></pre>
 <p>Problem:</p>
 <p>APP_CONFIG already happened.</p>
 <p>Component gets nothing.</p>

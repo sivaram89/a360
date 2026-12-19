@@ -27,7 +27,7 @@
 <p class="li l1">Easy to use but less performant for large applications.</p>
 <p class="li l0"><b>OnPush Change Detection</b></p>
 <p class="li l1">Angular checks component only when:</p>
-<p class="li l1">@Input() reference changes</p>
+<pre class="l1"><code>@Input() reference changes</code></pre>
 <p class="li l1">Event occurs inside component</p>
 <p class="li l1">AsyncPipe emits</p>
 <p class="li l1">Signal updates</p>
@@ -44,17 +44,17 @@
 <p class="li l1">Avoids checking large component trees unnecessarily.</p>
 <p class="li l1">Works well with immutable state management (NgRx, Signals).</p>
 <p class="li l1">Example:</p>
-<p class="li l1">customers = response; // New reference</p>
+<pre class="l1"><code>customers = response; // New reference</code></pre>
 <p class="li l1">OnPush detects change and updates child component.</p>
 <p class="li l0"><b>3. Input Reference Change</b></p>
 <p class="li l1">Angular OnPush compares references, not object contents.</p>
 <p class="li l0"><b>Works</b></p>
-<p class="li l1">customers = response;</p>
+<pre class="l1"><code>customers = response;</code></pre>
 <p class="li l1">or</p>
-<p class="li l1">customers = [...customers, newCustomer];</p>
+<pre class="l1"><code>customers = [...customers, newCustomer];</code></pre>
 <p class="li l1">Reference changed.</p>
 <p class="li l0"><b>Doesn't Work</b></p>
-<p class="li l1">customers.push(newCustomer);</p>
+<pre class="l1"><code>customers.push(newCustomer);</code></pre>
 <p class="li l1">Same reference.</p>
 <p class="li l1">Angular sees:</p>
 <p class="li l1">oldRef === newRef</p>
@@ -62,34 +62,36 @@
 <p class="li l0"><b>4. Mutation vs Immutable Update</b></p>
 <p class="li l0"><b>Mutation</b></p>
 <p class="li l1">Changing existing object/array.</p>
-<p class="li l1">user.name = 'John';</p>
-<p class="li l1">customers.push(newCustomer);</p>
+<pre class="l1"><code>user.name = 'John';
+
+customers.push(newCustomer);</code></pre>
 <p class="li l1">Same reference.</p>
 <p class="li l0"><b>Immutable Update</b></p>
 <p class="li l1">Creating a new object/array.</p>
-<p class="li l1">user = {</p>
-<p class="li l1">  ...user,</p>
-<p class="li l1">  name: 'John'</p>
-<p class="li l1">};</p>
-<p class="li l1">customers = [</p>
-<p class="li l1">  ...customers,</p>
-<p class="li l1">  newCustomer</p>
-<p class="li l1">];</p>
+<pre class="l1"><code>user = {
+  ...user,
+  name: 'John'
+};
+
+customers = [
+  ...customers,
+  newCustomer
+];</code></pre>
 <p class="li l1">New reference.</p>
 <p class="li l0"><b>5. When Do I Need Spread (...)?</b></p>
 <p class="li l0"><b>No Spread Needed</b></p>
 <p class="li l1">When API already returns a new object/array.</p>
-<p class="li l1">customers = response;</p>
-<p class="li l1">user = apiUser;</p>
+<pre class="l1"><code>customers = response;
+user = apiUser;</code></pre>
 <p class="li l1">Already new reference.</p>
 <p class="li l0"><b>Spread Needed</b></p>
 <p class="li l1">When modifying existing data.</p>
-<p class="li l1">customers.push(newCustomer);</p>
+<pre class="l1"><code>customers.push(newCustomer);</code></pre>
 <p class="li l1">Replace with:</p>
-<p class="li l1">customers = [...customers, newCustomer];</p>
+<pre class="l1"><code>customers = [...customers, newCustomer];</code></pre>
 <p class="li l0"><b>6. Real Enterprise Example</b></p>
 <p class="li l0"><b>Bad</b></p>
-<p class="li l1">customers[5].status = 'Approved';</p>
+<pre class="l1"><code>customers[5].status = 'Approved';</code></pre>
 <p class="li l1">Mutation.</p>
 <p class="li l1">May not update OnPush child.</p>
 <p class="li l0"><b>Good</b></p>
@@ -113,34 +115,36 @@
 <p class="li l1">This is why OnPush is performant.</p>
 <p class="li l0"><b>8. When Does OnPush Commonly Fail?</b></p>
 <p class="li l0"><b>Object Mutation</b></p>
-<p class="li l1">user.name = 'John';</p>
+<pre class="l1"><code>user.name = 'John';</code></pre>
 <p class="li l0"><b>Array Mutation</b></p>
-<p class="li l1">users.push(user);</p>
+<pre class="l1"><code>users.push(user);</code></pre>
 <p class="li l0"><b>Third-Party Library Callback</b></p>
-<p class="li l1">chartLibrary.onData(data =&gt; {</p>
-<p class="li l1">  this.users = data;</p>
-<p class="li l1">});</p>
+<pre class="l1"><code>chartLibrary.onData(data =&gt; {
+  this.users = data;
+});</code></pre>
 <p class="li l1">May need:</p>
-<p class="li l1">this.cdr.markForCheck();</p>
+<pre class="l1"><code>this.cdr.markForCheck();</code></pre>
 <p class="li l0"><b>9. markForCheck() vs detectChanges()</b></p>
 <p class="li l0"><b>markForCheck()</b></p>
-<p class="li l1">this.cdr.markForCheck();</p>
+<pre class="l1"><code>this.cdr.markForCheck();</code></pre>
 <p class="li l1">Schedule check in next cycle.</p>
 <p class="li l1">Preferred approach.</p>
 <p class="li l0"><b>detectChanges()</b></p>
-<p class="li l1">this.cdr.detectChanges();</p>
+<pre class="l1"><code>this.cdr.detectChanges();</code></pre>
 <p class="li l1">Run change detection immediately.</p>
 <p class="li l1">Use only when instant refresh is required.</p>
 <p class="li l0"><b>10. Signals Use Cases</b></p>
 <p class="li l1">Best for UI state.</p>
 <p class="li l1">Examples:</p>
-<p class="li l1">loading = signal(false);</p>
-<p class="li l1">selectedUser = signal(null);</p>
-<p class="li l1">sidebarOpen = signal(false);</p>
+<pre class="l1"><code>loading = signal(false);
+
+selectedUser = signal(null);
+
+sidebarOpen = signal(false);</code></pre>
 <p class="li l1">Update:</p>
-<p class="li l1">loading.set(true);</p>
-<p class="li l0">selectedUser.set(user);</p>
-<p class="li l0">sidebarOpen.update(v =&gt; !v);</p>
+<pre class="l1"><code>loading.set(true);
+selectedUser.set(user);
+sidebarOpen.update(v =&gt; !v);</code></pre>
 <p class="li l0"><b>11. Signals vs RxJS</b></p>
 <p class="li l0"><b>RxJS</b></p>
 <p class="li l1">Best for:</p>

@@ -179,7 +179,7 @@ function para(x, rels) {
   }
   html = html.replace(/<\/b><b>/g, '').replace(/\n/g, '<br>');
   const h = style.match(/^Heading(\d)$/);
-  return { kind: 'p', style, level: h ? Number(h[1]) : 0, ilvl, html: html.trim() ? html : '', text: text.trim(), imgs };
+  return { kind: 'p', style, level: h ? Number(h[1]) : 0, ilvl, html: html.trim() ? html : '', text: text.trim(), raw: text, imgs };
 }
 
 function section(doc, part) {
@@ -207,7 +207,7 @@ function section(doc, part) {
 // ---------------------------------------------------------------- text file → blocks
 function textBlocks(part) {
   const lines = fs.readFileSync(path.join(SRC, part.txt), 'utf8').replace(/\r/g, '').split('\n');
-  const p = (o) => ({ kind: 'p', style: '', level: 0, ilvl: -1, imgs: [], html: esc(o.text || ''), ...o });
+  const p = (o) => ({ kind: 'p', style: '', level: 0, ilvl: -1, imgs: [], html: esc(o.text || ''), ...o, raw: o.outlineItem ? undefined : o.text });
   const out = [];
   if (part.heading) out.push(p({ level: 1, text: part.heading }));
   let pre = [];
@@ -221,9 +221,63 @@ function textBlocks(part) {
     if (part.outline && /^\d+\.\s.+\|\s*P\d/.test(line)) out.push(p({ level: 1, text: line }));
     else if (/^[A-Za-z].*:$/.test(line) || LABELS.test(line.trim())) out.push(p({ level: 2, text: line.replace(/:$/, '') }));
     else if (/^\s*[-•]\s+/.test(line)) out.push(p({ ilvl: 0, text: line.replace(/^\s*[-•]\s+/, '') }));
-    else out.push(p({ ilvl: part.outline && line.length < 90 ? 0 : -1, text: line }));
+    else out.push(p({ ilvl: part.outline && line.length < 90 ? 0 : -1, text: line, outlineItem: part.outline }));
   }
   flush();
+  return out;
+}
+
+// ---------------------------------------------------------------- code detection
+//- The notes hold code as ordinary paragraphs or bullets, one line each. A run of lines that
+//- look like code becomes one <pre> block, so it is not drawn as a list of bullets.
+const KEYWORD = /^\s*((const|let|var)\s+[\w$[{]|import\s+[{*'"\w]|export\s+(const|class|function|interface|type|default|enum|abstract|async|\{)|function\s*[\w$]*\(|(interface|enum|class)\s+[A-Z]\w*\s*(\{|extends|implements|<)|type\s+[A-Z]\w*(<[^>]*>)?\s*=|return\b.*;$|if\s*\(|for\s*\(|while\s*\(|switch\s*\(|try\s*\{|await\s|async\s|throw\s|constructor\(|@[A-Z][A-Za-z]+\(|describe\(|it\(|expect\(|beforeEach\(|console\.)/;
+//- Inside an unclosed bracket anything continues the snippet, except a line that is clearly a sentence.
+const prose = (t) => !codey(t) && (/^\s*\d+\.\s/.test(t) || /\?\s*$/.test(t) || /^\s*[^\w\s<@.}\])'"`\/$\[({*-]/.test(t) || (t.trim().split(/\s+/).length >= 5 && !/[=(){};<>[\]]/.test(t)));
+function codey(t) {
+  const line = t.replace(/\s*\/\/.*$/, '').trimEnd();
+  if (/^\s*\/\//.test(t)) return true; //- comment line
+  if (!line.trim()) return false;
+  if (/;$/.test(line) && !/^[A-Z][a-z]+ [a-z]+ [a-z]+/.test(line.trim())) return true;
+  if (/(\{|\[|\(|=>)$/.test(line) && /[=(:.@]|^\s*[\w$]+\s*\{$/.test(line)) return true;
+  if (/^\s*[}\])]+[;,)]*$/.test(line)) return true; //- only closing brackets
+  if (KEYWORD.test(line) && /[=({:<;]/.test(line)) return true;
+  if (/^\s*<\/?[a-zA-Z][\w-]*(\s[^>]*)?\/?>/.test(line) && />$/.test(line)) return true; //- html tag line
+  if (/^\s*@(if|for|else|switch|case|empty|defer|let)\b/.test(line)) return true; //- template control flow
+  if (/^\s*(this|[\w$]+)(\.[\w$]+)+(\(.*\))?$/.test(line) && /^\s*this\.|\(.*\)$/.test(line)) return true;
+  if (/^\s*\.[\w$]+\(.*\)?$/.test(line)) return true; //- chained call: .pipe(...)
+  return false;
+}
+const strong = (t) => (KEYWORD.test(t) && /[=({:<;]/.test(t)) || (/;\s*(\/\/.*)?$/.test(t) && /[=(]/.test(t)) || /^\s*<[a-zA-Z][\w-]*(\s[^>]*)?>.*<\/[\w-]+>$/.test(t.trim());
+const depthOf = (t) => (t.match(/[{[(]/g) || []).length - (t.match(/[}\])]/g) || []).length;
+const LANG_LABEL = /^(typescript|javascript|html|css|scss|json|bash|shell|ts|js|sql|yaml|dockerfile|copy code|code)$/i;
+
+function groupCode(blocks) {
+  const isLine = (x) => x && x.kind === 'p' && !x.level && x.style !== 'HTMLPreformatted' && !x.imgs.length && x.raw !== undefined && x.raw.trim();
+  const isBlank = (x) => x && x.kind === 'p' && !x.level && !x.imgs.length && x.raw !== undefined && !x.raw.trim();
+  const out = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const x = blocks[i];
+    if (x.kind === 'p' && /^show (more|less) lines$/i.test(x.text || '')) continue; //- copy-paste leftover
+    if (!isLine(x) || !codey(x.raw)) { out.push(x); continue; }
+    const run = [];
+    let depth = 0;
+    let j = i;
+    for (; j < blocks.length && run.length < 80; j++) {
+      const y = blocks[j];
+      //- an empty paragraph between two code lines is a blank line of the same snippet
+      if (isBlank(y) && run.length && isLine(blocks[j + 1]) && (depth > 0 || codey(blocks[j + 1].raw))) { run.push({ ...y, raw: '', blank: true }); continue; }
+      if (!isLine(y)) break;
+      if (depth <= 0 ? !codey(y.raw) : prose(y.raw)) break;
+      run.push(y);
+      depth += depthOf(y.raw.replace(/\/\/.*$/, '').replace(/'[^']*'|"[^"]*"|`[^`]*`/g, ''));
+    }
+    if (depth > 2 || !(run.filter((y) => !y.blank).length > 1 ? run.some((y) => codey(y.raw)) : strong(run[0].raw)) || (run.length > 1 && !run.some((y) => strong(y.raw) || /[{}[\]]/.test(y.raw)))) { out.push(x); continue; }
+    const prev = out[out.length - 1];
+    if (prev && prev.kind === 'p' && LANG_LABEL.test(prev.text || '')) out.pop(); //- "TypeScript" label above a snippet
+    const base = Math.min(...run.filter((y) => !y.blank).map((y) => y.raw.match(/^[ \t]*/)[0].length));
+    out.push({ kind: 'pre', ilvl: run[0].ilvl, lines: run.map((y) => y.raw.slice(base).trimEnd().replace(/\t/g, '  ')) });
+    i = j - 1;
+  }
   return out;
 }
 
@@ -236,8 +290,8 @@ function render(page, blocks, imgBase, usedImgs) {
   const body = [];
   let pre = null;
   const closePre = () => { if (pre) body.push(`<pre><code>${pre.join('\n')}</code></pre>`); pre = null; };
-  for (const x of blocks) {
-    if (x.kind === 'pre') { closePre(); body.push(`<pre><code>${esc(x.lines.join('\n'))}</code></pre>`); continue; }
+  for (const x of groupCode(blocks)) {
+    if (x.kind === 'pre') { closePre(); body.push(`<pre${x.ilvl > 0 ? ` class="l${Math.min(x.ilvl, 6)}"` : ''}><code>${esc(x.lines.join('\n'))}</code></pre>`); continue; }
     if (x.kind === 'table') {
       closePre();
       if (!x.rows.length) continue;

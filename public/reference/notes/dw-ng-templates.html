@@ -26,8 +26,8 @@
 <p class="li l3">@if (a &gt; b) {}</p>
 <p class="li l2">vv <a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">Referencing the conditional expression's result</a></p>
 <p class="li l3">The @if conditional supports saving the result of the conditional expression into a variable for reuse inside of the block</p>
-<p class="li l3">@if (user.profile.settings.startDate; as startDate) {  {{ startDate }}}</p>
-<p class="li l1">@for:</p>
+<pre class="l3"><code>@if (user.profile.settings.startDate; as startDate) {  {{ startDate }}}
+@for:</code></pre>
 <p class="li l2">Use <b>track</b> to avoid unnecessary rerenders when items change</p>
 <p class="li l2">Unlike JavaScript loops, Angular’s @for does <b>not support flowcontrol statements</b> like break or continue</p>
 <p class="li l2">Track:</p>
@@ -127,7 +127,7 @@
 <p class="li l1">Implement “PipeTransform”</p>
 <p class="li l1">Note:	</p>
 <p class="li l2"> cameCase for name </p>
-<p class="li l3">@Pipe({ name: 'myCustom' })</p>
+<pre class="l3"><code>@Pipe({ name: 'myCustom' })</code></pre>
 <p class="li l3">PascalCase for method:</p>
 <pre><code>export class MyCustomPipe implements PipeTransform { ... }</code></pre>
 <p class="li l3">Can be customized for accepting parameters</p>
@@ -139,7 +139,7 @@
 <p class="li l3">For primitives (string, number, boolean, symbol) → value comparison.</p>
 <p class="li l3">For objects/arrays → reference comparison (===).</p>
 <p class="li l3"><b>Mutation problem</b>: If you mutate an object or array (change its contents but keep the same reference), Angular does not re-run the pipe.</p>
-<p class="li l4">arr.push(3); // same reference, mutated</p>
+<pre class="l4"><code>arr.push(3); // same reference, mutated</code></pre>
 <p>→ Pipe won’t re-execute.</p>
 <p class="li l1">Impure Pipe:</p>
 <p class="li l2"><b>Execution rule</b>: Impure pipes run <b>on every change detection cycle</b>, regardless of whether the input reference changed.</p>
@@ -165,20 +165,20 @@
 <p class="li l2">Without ng-template: Angular renders immediately.</p>
 <p class="li l2">With this: Angular keeps it hidden until someone says: "Render this template now."</p>
 <p class="li l1"><b>1. Create Fragment</b></p>
-<p>&lt;ng-template #message&gt;</p>
-<p>&lt;p&gt;Hello User&lt;/p&gt;</p>
-<p>&lt;/ng-template&gt;</p>
+<pre><code>&lt;ng-template #message&gt;
+&lt;p&gt;Hello User&lt;/p&gt;
+&lt;/ng-template&gt;</code></pre>
 <p>Nothing appears on screen yet.</p>
 <p class="li l1"><b>2. Get TemplateRef</b></p>
 <p class="li l2">Option A: Template Reference Variable (Simplest)</p>
-<p>&lt;ng-template #message&gt;</p>
-<p>&lt;p&gt;Hello User&lt;/p&gt;</p>
-<p>&lt;/ng-template&gt;</p>
+<pre><code>&lt;ng-template #message&gt;
+&lt;p&gt;Hello User&lt;/p&gt;
+&lt;/ng-template&gt;</code></pre>
 <p>			&lt;!-- Reference it elsewhere in the template --&gt;</p>
 <p class="li l2">Option B: Using viewChild Query</p>
-<p>message = viewChild&lt;TemplateRef&lt;unknown&gt;&gt;('message');</p>
+<pre><code>message = viewChild&lt;TemplateRef&lt;unknown&gt;&gt;('message');</code></pre>
 <p class="li l2">Option C: Injecting in a directive</p>
-<p>templateRef = inject(TemplateRef);</p>
+<pre><code>templateRef = inject(TemplateRef);</code></pre>
 <p class="li l1">Structural directive:</p>
 <p class="li l2"><b>Structural Directives</b>: Control <b>what renders</b> in the DOM (condition, loops, etc.)</p>
 <p class="li l2"><b>Syntax</b>: *</p>
@@ -186,7 +186,7 @@
 <p class="li l3">*ngIf - Conditional Rendering</p>
 <p class="li l3">*ngFor</p>
 <p class="li l3">*ngSwitch - Multiple Conditions</p>
-<p>&lt;p *ngIf="isVisible"&gt;This shows when condition is true&lt;/p&gt;</p>
+<pre><code>&lt;p *ngIf="isVisible"&gt;This shows when condition is true&lt;/p&gt;</code></pre>
 <h2 id="grouping-elements-with-ng-container">Grouping elements with ng-container</h2>
 <footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
 </main>

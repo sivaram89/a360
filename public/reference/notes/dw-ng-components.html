@@ -37,15 +37,15 @@
 <p class="li l0">Syntax:</p>
 <p class="li l1">Input</p>
 <p class="li l2">Old: Decorator based input</p>
-<p class="li l3">@Input() name = 0;</p>
-<p class="li l3">Like @input hidemenu = false;</p>
+<pre class="l3"><code>@Input() name = 0;
+Like @input hidemenu = false;</code></pre>
 <p class="li l2">Signal based</p>
 <p class="li l3">name = input(“value”)</p>
 <p class="li l3">Why signal<b>: </b></p>
 <p class="li l4"><b>Reactive by default</b>: Inputs are signals, so you can plug them directly into computed or effect. </p>
 <p class="li l4">So No need for manual change detection or ngOnChanges</p>
 <p class="li l4">Transforms Builtin. Example</p>
-<p class="li l5">Vv widthPx = input('', { transform: (v: number) =&gt; `${v}px` });</p>
+<pre class="l5"><code>Vv widthPx = input('', { transform: (v: number) =&gt; `${v}px` });</code></pre>
 <p class="li l1">Model Inputs</p>
 <p class="li l2">Define with model() instead of input(): Angular auto-creates an output</p>
 <p class="li l1">Output</p>
@@ -100,9 +100,9 @@ export class ProfilePhoto {
 <p class="li l1">Rules:</p>
 <p class="li l2"> Note:</p>
 <p class="li l3">What is static:</p>
-<p class="li l4">&lt;profile-photo role="group" id="fixedId"&gt;&lt;/profile-photo&gt;</p>
+<pre class="l4"><code>&lt;profile-photo role="group" id="fixedId"&gt;&lt;/profile-photo&gt;</code></pre>
 <p class="li l3">Dynamic:</p>
-<p class="li l4">&lt;profile-photo [id]="otherId"&gt;&lt;/profile-photo&gt;</p>
+<pre class="l4"><code>&lt;profile-photo [id]="otherId"&gt;&lt;/profile-photo&gt;</code></pre>
 <p class="li l2">both <b>static</b> -  the parent wins.</p>
 <p class="li l3">&lt;profile-photo role="group"&gt; → role = "group".</p>
 <p class="li l2">Static vs <b>dynamic</b> - dynamic wins.</p>
@@ -148,17 +148,16 @@ export class ProfilePhoto {
 <p class="li l0">Example:</p>
 <p>With id:The problem: You're getting the DOM element, not the Angular form object</p>
 <p>Form Validation: Why Query Is Required</p>
-<p>typescript</p>
-<p>// ❌ DOESN'T WORK (won't give you what you expect)</p>
-<p>@Component({</p>
-<p>  template: `&lt;form id="myForm"&gt;&lt;input type="email" /&gt;&lt;/form&gt;`</p>
-<p>})</p>
-<p>export class LoginComponent {</p>
-<p>  submit() {</p>
-<p>    const form = document.getElementById('myForm'); // Gets HTMLElement</p>
-<p>    console.log(form.valid);  // ❌ ERROR! HTMLElement has no .valid property</p>
-<p>  }</p>
-<p>}</p>
+<pre><code>// ❌ DOESN'T WORK (won't give you what you expect)
+@Component({
+  template: `&lt;form id="myForm"&gt;&lt;input type="email" /&gt;&lt;/form&gt;`
+})
+export class LoginComponent {
+  submit() {
+    const form = document.getElementById('myForm'); // Gets HTMLElement
+    console.log(form.valid);  // ❌ ERROR! HTMLElement has no .valid property
+  }
+}</code></pre>
 <p class="li l0"> Types</p>
 <p class="li l1"><b>View queries</b> → your own template children.</p>
 <p class="li l2">Target elements inside the component’s <b>own template</b>.</p>
@@ -181,7 +180,7 @@ export class ProfilePhoto {
 <p>&lt;input [value]="name" (click)="onClick()" /&gt;</p>
 <p><b>Why:</b> Angular automatically updates DOM. No manual manipulation.</p>
 <p class="li l0">Queries (good) - (When You Need to Control Children)</p>
-<p>@ViewChild('input') input!: ElementRef;</p>
+<pre><code>@ViewChild('input') input!: ElementRef;</code></pre>
 <p><b>Why:</b> Scoped, type-safe, Angular manages lifecycle.</p>
 <p class="li l0">DOM APIs (necessary evil) -  Rare</p>
 <p>ElementRef, Renderer2, afterEveryRender</p>
@@ -192,43 +191,40 @@ export class ProfilePhoto {
 <p class="li l0">Reading text content</p>
 <p class="li l0">Setting up observers (MutationObserver, ResizeObserver)</p>
 <p><b>3A. ElementRef (Access host element)</b></p>
-<p>typescript</p>
-<p>// Access THIS component's host element</p>
-<p>@Component({</p>
-<p>  selector: 'app-profile',</p>
-<p>  template: `&lt;div&gt;Profile&lt;/div&gt;`</p>
-<p>})</p>
-<p>export class ProfileComponent {</p>
-<p>  constructor() {</p>
-<p>    const elementRef = inject(ElementRef);</p>
-<p>    console.log(elementRef.nativeElement);  // The &lt;app-profile&gt; element</p>
-<p>  }</p>
-<p>}</p>
+<pre><code>// Access THIS component's host element
+@Component({
+  selector: 'app-profile',
+  template: `&lt;div&gt;Profile&lt;/div&gt;`
+})
+export class ProfileComponent {
+  constructor() {
+    const elementRef = inject(ElementRef);
+    console.log(elementRef.nativeElement);  // The &lt;app-profile&gt; element
+  }
+}</code></pre>
 <p><b>3B. afterEveryRender / afterNextRender (Safe timing)</b></p>
-<p>typescript</p>
-<p>// ✅ SAFE - Runs after DOM fully renders</p>
-<p>@Component({</p>
-<p>  template: `&lt;input /&gt;`</p>
-<p>})</p>
-<p>export class SearchComponent {</p>
-<p>  constructor() {</p>
-<p>    afterNextRender(() =&gt; {</p>
-<p>      // DOM is guaranteed to exist here</p>
-<p>      document.querySelector('input')?.focus();</p>
-<p>    });</p>
-<p>  }</p>
-<p>}</p>
+<pre><code>// ✅ SAFE - Runs after DOM fully renders
+@Component({
+  template: `&lt;input /&gt;`
+})
+export class SearchComponent {
+  constructor() {
+    afterNextRender(() =&gt; {
+      // DOM is guaranteed to exist here
+      document.querySelector('input')?.focus();
+    });
+  }
+}</code></pre>
 <p><b>Why:</b> Angular guarantees DOM is ready. Lifecycle hooks don't guarantee this.</p>
 <p><b>3C. Renderer2 (Style encapsulation + animations)</b></p>
-<p>typescript</p>
-<p>// For operations that need Angular integration</p>
-<p>@Component({...})</p>
-<p>export class MyComponent {</p>
-<p>  constructor(private renderer: Renderer2) {</p>
-<p>    // Renderer2 respects style encapsulation</p>
-<p>    // Integrates with Angular animations</p>
-<p>  }</p>
-<p>}</p>
+<pre><code>// For operations that need Angular integration
+@Component({...})
+export class MyComponent {
+  constructor(private renderer: Renderer2) {
+    // Renderer2 respects style encapsulation
+    // Integrates with Angular animations
+  }
+}</code></pre>
 <p><b>When to use:</b> Rarely. Only when you need Angular's style/animation integration.</p>
 <p class="li l0">Direct DOM (never) - Never</p>
 <p>document.getElementById, innerHTML</p>
@@ -242,29 +238,24 @@ export class ProfilePhoto {
 <p class="li l0">Common mistakes:</p>
 <p><b>Common Mistakes</b></p>
 <p>❌ <b>Accessing DOM in ngOnInit</b></p>
-<p>typescript</p>
-<p>ngOnInit() {</p>
-<p>  this.input.nativeElement.focus();  // ❌ DOM not ready</p>
-<p>}</p>
+<pre><code>ngOnInit() {
+  this.input.nativeElement.focus();  // ❌ DOM not ready
+}</code></pre>
 <p>✅ <b>Use afterNextRender instead</b></p>
-<p>typescript</p>
-<p>constructor() {</p>
-<p>  afterNextRender(() =&gt; {</p>
-<p>    this.input.nativeElement.focus();  // ✅ DOM guaranteed</p>
-<p>  });</p>
-<p>}</p>
+<pre><code>constructor() {
+  afterNextRender(() =&gt; {
+    this.input.nativeElement.focus();  // ✅ DOM guaranteed
+  });
+}</code></pre>
 <p>❌ <b>Setting innerHTML</b></p>
-<p>typescript</p>
-<p>this.container.nativeElement.innerHTML = userInput;  // ❌ XSS!</p>
+<pre><code>this.container.nativeElement.innerHTML = userInput;  // ❌ XSS!</code></pre>
 <p>✅ <b>Use binding instead</b></p>
 <p>typescript</p>
 <p>template: `&lt;div [innerHTML]="userInput"&gt;&lt;/div&gt;`  // ✅ Angular sanitizes</p>
 <p>❌ <b>Directly modifying child state</b></p>
-<p>typescript</p>
-<p>this.child.value = 'new';  // ❌ Breaks change detection</p>
+<pre><code>this.child.value = 'new';  // ❌ Breaks change detection</code></pre>
 <p>✅ <b>Call public method instead</b></p>
-<p>typescript</p>
-<p>this.child.setValue('new');  // ✅ Clean</p>
+<pre><code>this.child.setValue('new');  // ✅ Clean</code></pre>
 <p class="li l0">Avoid:</p>
 <p class="li l1"><b>Avoid direct DOM manipulation whenever possible.</b> Always prefer expressing your DOM's structure in component templates and updating that DOM with bindings.</p>
 <p class="li l1"><b>Render callbacks never run during server-side rendering or build-time pre-rendering.</b></p>

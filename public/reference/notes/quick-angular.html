@@ -77,7 +77,7 @@
 @Input('product-name') productName: string;</code></pre>
 <p class="li l1"><a href="https://angular.dev/guide/components/inputs" target="_blank" rel="noopener">Inputs with getters and setters</a></p>
 <p class="li l0"><b>Custom events with outputs</b></p>
-<p class="li l1">@<a href="https://angular.dev/api/core/Output" target="_blank" rel="noopener">Output</a>() panelClosed = new <a href="https://angular.dev/api/core/EventEmitter" target="_blank" rel="noopener">EventEmitter</a>&lt;void&gt;();</p>
+<pre class="l1"><code>@Output() panelClosed = new EventEmitter&lt;void&gt;();</code></pre>
 <p class="li l0"><b>Content projection with ng-content</b></p>
 <p class="li l1">You can use the &lt;ng-content&gt; element as a placeholder</p>
 <p class="li l0"><b>Host elements</b></p>
@@ -237,7 +237,7 @@
 <figure><img loading="lazy" src="img/quick/image43.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <p class="li l2"><b>What $event actually is</b></p>
 <p class="li l3">Whenever you handle a DOM or Angular event in your template like:</p>
-<p>&lt;button (click)="onClick($event)"&gt;Click&lt;/button&gt;</p>
+<pre><code>&lt;button (click)="onClick($event)"&gt;Click&lt;/button&gt;</code></pre>
 <p>Angular passes a special object called <b>$event</b> — it represents the <b>event payload</b> from the browser (or from a custom @Output() emitter).</p>
 <p class="li l2">Other</p>
 <figure><img loading="lazy" src="img/quick/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
@@ -256,10 +256,10 @@
 <figure><img loading="lazy" src="img/quick/image50.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <figure><img loading="lazy" src="img/quick/image51.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <p class="li l0">Alternate safe version (without casting)</p>
-<p class="li l1">&lt;input #txt (input)="onChange(txt.value)"&gt;</p>
-<p>onChange(value: string) {</p>
-<p>  console.log(value);</p>
-<p>}</p>
+<pre class="l1"><code>&lt;input #txt (input)="onChange(txt.value)"&gt;
+onChange(value: string) {
+  console.log(value);
+}</code></pre>
 <p class="li l0">Summary :when you’ll see this error</p>
 <p class="li l1">.value, .checked, .files, etc.</p>
 <figure><img loading="lazy" src="img/quick/image52.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
@@ -281,7 +281,7 @@
 <figure><img loading="lazy" src="img/quick/image56.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
 <p class="li l3"><b>Keyboard</b> <b>handling</b></p>
 <p class="li l4">Prevent default behavior of keys (space/arrow on slider, Enter on form) when substituting custom actions</p>
-<p>&lt;div (keydown.arrowUp)="onUp($event)"&gt;&lt;/div&gt;</p>
+<pre><code>&lt;div (keydown.arrowUp)="onUp($event)"&gt;&lt;/div&gt;</code></pre>
 <p>onUp(e: KeyboardEvent){ e.preventDefault(); doCustomScroll(); }</p>
 <p class="li l2"><b>Common mistakes &amp; gotchas</b> </p>
 <p class="li l3">Using href="#" + preventDefault</p>
