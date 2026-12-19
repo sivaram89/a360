@@ -18,16 +18,16 @@
 <h4 id="any-vs-unknown">Any vs unknown:</h4>
 <p class="li l0">Use unknown instead of any &amp; narrow it </p>
 <p class="li l0">any → disables type checking, unknown → forces type checking before usage</p>
-<figure><img loading="lazy" src="img/ts26/image1.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image1.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image1.png" width="222" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="never">Never</h4>
 <p class="li l0">“This value will NEVER exist”</p>
 <p class="li l0">Use cases</p>
 <p class="li l1">1: Function that never returns any value</p>
-<figure><img loading="lazy" src="img/ts26/image2.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image2.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image2.png" width="176" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>“This function never gives back a value”</p>
 <p class="li l1">1: Used in exhaustive checking</p>
 <pre class="l2"><code>Like : const x: never = value;</code></pre>
-<figure><img loading="lazy" src="img/ts26/image3.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image3.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image3.png" width="193" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="index-signature">index signature</h4>
 <p class="li l0">When to use: I don’t know all the keys beforehand, but I know the type of keys and type of values</p>
 <p class="li l0">Example: type Scores = { [key: string]: number; }</p>
@@ -35,8 +35,8 @@
 <pre class="l1"><code>// ❌ Bad
 type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l1">Index signature forces all values same type</p>
-<figure><img loading="lazy" src="img/ts26/image4.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image5.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image4.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image4.png" width="328" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image5.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image5.png" width="323" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Index vs Record</p>
 <p class="li l1">Step 1:</p>
 <pre class="l2"><code>type Scores = { [key: string]: number;};</code></pre>
@@ -45,42 +45,42 @@ type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l2">“Not ANY key… only THESE keys”</p>
 <pre class="l3"><code>type Students = "ravi" | "priya";</code></pre>
 <p class="li l2">With index signature:</p>
-<figure><img loading="lazy" src="img/ts26/image6.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image7.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image8.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image9.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/ts26/image6.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image6.png" width="275" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/ts26/image7.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image7.png" width="270" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/ts26/image8.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image8.png" width="174" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/ts26/image9.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image9.png" width="298" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="common-errors">Common Errors:</h4>
 <p class="li l0">Type 'undefined' is not assignable</p>
 <p class="li l0">Problem:</p>
-<figure><img loading="lazy" src="img/ts26/image10.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image10.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image10.png" width="382" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Fix:</p>
-<figure><img loading="lazy" src="img/ts26/image11.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image11.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image11.png" width="217" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Object is possibly null</p>
-<figure><img loading="lazy" src="img/ts26/image12.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image13.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image14.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image12.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image12.png" width="273" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image13.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image13.png" width="177" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image14.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image14.png" width="203" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Property does not exist</p>
-<figure><img loading="lazy" src="img/ts26/image15.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image16.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image15.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image15.png" width="188" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image16.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image16.png" width="194" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Type mismatch</p>
 <p class="li l0">Runtime error (TS can't save you)</p>
-<figure><img loading="lazy" src="img/ts26/image17.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image17.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image17.png" width="260" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="using">using “?",   “!”  , “??” </h4>
 <p class="li l0">?. Optional Chaining</p>
 <p class="li l1">Use only if exists</p>
-<figure><img loading="lazy" src="img/ts26/image18.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image18.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image18.png" width="181" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">?? Nullish Coalescing</p>
 <p class="li l1">Give default if null/undefined : “If missing → use fallback”</p>
-<figure><img loading="lazy" src="img/ts26/image19.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image19.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image19.png" width="221" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Non-null Assertion	</p>
 <p class="li l1">“I guarantee it exists”</p>
 <p class="li l1">Example:</p>
-<figure><img loading="lazy" src="img/ts26/image20.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image21.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image22.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image20.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image20.png" width="392" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image21.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image21.png" width="165" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image22.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image22.png" width="199" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Interview Questions:</p>
 <p class="li l2">When will ?? trigger?</p>
-<figure><img loading="lazy" src="img/ts26/image23.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/ts26/image23.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image23.png" width="203" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Why is ! dangerous? </p>
 <p class="li l3">Because:</p>
 <p class="li l4">It removes TypeScript safety </p>
@@ -88,40 +88,40 @@ type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l2">But if ! risk means why using it</p>
 <p class="li l3">Not recommended, avoid and use ?? or not null check, etc</p>
 <p class="li l0">Comparison:</p>
-<figure><img loading="lazy" src="img/ts26/image24.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image24.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image24.png" width="345" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="enum-vs-interface">Enum vs interface </h4>
 <h5 id="core-difference-remember-this-line">🔥 Core difference (remember this line)</h5>
 <p class="li l1">enum = set of fixed values (constants)</p>
 <p class="li l1"> interface = shape of an object</p>
 <h5 id="enum-vs-union">Enum vs Union:</h5>
-<figure><img loading="lazy" src="img/ts26/image25.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image26.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image25.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image25.png" width="316" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image26.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image26.png" width="166" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Modern TS prefers:<b> Union types instead of enum</b></p>
 <p class="li l2">No runtime code </p>
 <p class="li l2">Simpler</p>
 <h5 id="combine-enum-union">Combine ENUM &amp; UNION:</h5>
-<figure><img loading="lazy" src="img/ts26/image27.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image27.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image27.png" width="237" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h5 id="interview">Interview </h5>
-<figure><img loading="lazy" src="img/ts26/image28.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image29.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image28.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image28.png" width="227" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image29.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image29.png" width="314" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="tuple">Tuple</h4>
 <p class="li l1">Function return </p>
 <p class="li l2">For small internal functions → tuple is OK</p>
 <p class="li l2">For real-world models → object is better</p>
-<figure><img loading="lazy" src="img/ts26/image30.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image31.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/ts26/image30.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image30.png" width="250" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/ts26/image31.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image31.png" width="269" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="utility-types">Utility Types</h3>
 <h4 id="record">Record </h4>
 <p class="li l0">Record = don’t repeat keys, reuse keys</p>
 <p class="li l0">Record vs Index vs normal object:</p>
-<figure><img loading="lazy" src="img/ts26/image32.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image32.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image32.png" width="319" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Unknown Keys:</p>
 <p class="li l2">Use Index signature</p>
-<figure><img loading="lazy" src="img/ts26/image33.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/ts26/image33.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image33.png" width="328" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Manual keys:</p>
-<figure><img loading="lazy" src="img/ts26/image34.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image34.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image34.png" width="209" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Keys from type:</p>
-<figure><img loading="lazy" src="img/ts26/image35.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image35.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image35.png" width="301" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">When to use?</p>
 <p class="li l1">When we have fixed keys</p>
 <p class="li l1">What is record:</p>
@@ -131,30 +131,30 @@ type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l1">Interface vs Record </p>
 <p class="li l2">Same:</p>
 <p class="li l3">Gives error for missing property or extra property</p>
-<figure><img loading="lazy" src="img/ts26/image36.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image37.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/ts26/image36.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image36.png" width="251" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/ts26/image37.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image37.png" width="241" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Difference</p>
 <p class="li l3">Supports dynamic keys:</p>
-<figure><img loading="lazy" src="img/ts26/image38.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image39.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image40.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/ts26/image38.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image38.png" width="436" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/ts26/image39.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image39.png" width="255" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/ts26/image40.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image40.png" width="387" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h2 id="assertions">Assertions</h2>
 <h5 id="as">As</h5>
 <p class="li l1">Assertion = <b>“Trust me TypeScript, I know better”</b></p>
 <p class="li l1">What is this:</p>
 <p class="li l2">It overrides TypeScript’s inferred type without runtime checks. It should be used only when the developer has more knowledge than the compiler</p>
 <p class="li l1">Basic usage:</p>
-<figure><img loading="lazy" src="img/ts26/image41.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image42.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image41.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image41.png" width="268" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image42.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image42.png" width="253" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">When to use</p>
 <p class="li l1">When TS doesn’t know type but YOU know </p>
 <p class="li l1">API responses (loosely typed) </p>
 <p class="li l1">DOM access</p>
 <p class="li l1">Example:</p>
-<figure><img loading="lazy" src="img/ts26/image43.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image43.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image43.png" width="567" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Without As:</p>
-<figure><img loading="lazy" src="img/ts26/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image45.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image44.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image44.png" width="306" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image45.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image45.png" width="254" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">That means:</p>
 <p class="li l3">Could be &lt;div&gt; </p>
 <p class="li l3">Could be &lt;span&gt; </p>
@@ -162,21 +162,21 @@ type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l3">Could be null </p>
 <p class="li l2">👉 And HTMLElement does NOT have .value</p>
 <p class="li l1">With HTMLInputElement</p>
-<figure><img loading="lazy" src="img/ts26/image46.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image47.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image46.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image46.png" width="476" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image47.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image47.png" width="223" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h5 id="risks-but-there-are-2-hidden-risks">Risks: But there are 2 hidden risks</h5>
 <p class="li l0">Run time error: Element might NOT be input</p>
-<figure><img loading="lazy" src="img/ts26/image48.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image49.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image48.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image48.png" width="266" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image49.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image49.png" width="540" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Element might be null</p>
-<figure><img loading="lazy" src="img/ts26/image50.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image50.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image50.png" width="565" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h5 id="safer-alternatives-very-important">Safer alternatives (VERY IMPORTANT)</h5>
 <p class="li l1">Option 1: Type narrowing (BEST)</p>
-<figure><img loading="lazy" src="img/ts26/image51.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image51.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image51.png" width="381" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Option 2: Combine with null check</p>
-<figure><img loading="lazy" src="img/ts26/image52.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image52.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image52.png" width="581" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Option 3: Non-null assertion (shortcut)	</p>
-<figure><img loading="lazy" src="img/ts26/image53.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image53.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image53.png" width="565" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h5 id="as-any">As any</h5>
 <p class="li l0">migrating legacy code, not used often</p>
 <p class="li l0">When to use:</p>
@@ -189,16 +189,16 @@ type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l1">Why?</p>
 <p class="li l2">It prevents type widening by converting values to literal types and makes properties readonly. This helps in creating safer, more predictable code, especially for configs and union type derivation.</p>
 <p class="li l1">Freezes values → makes them <b>readonly + literal types</b></p>
-<figure><img loading="lazy" src="img/ts26/image54.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image55.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image54.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image54.png" width="243" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image55.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image55.png" width="235" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Real word example </p>
-<figure><img loading="lazy" src="img/ts26/image56.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image57.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/ts26/image56.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image56.png" width="275" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/ts26/image57.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image57.png" width="296" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h5 id="what-is-the-purpose-of-making-readonly-and-literal">What is the purpose of making readonly and literal with as const</h5>
 <p class="li l2">Prevent accidental changes	</p>
 <h5 id="example">Example:</h5>
-<figure><img loading="lazy" src="img/ts26/image58.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/ts26/image59.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image58.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image58.png" width="406" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/ts26/image59.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image59.png" width="262" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <pre><code>type ColumnKey = typeof COLUMN_KEYS[number];</code></pre>
 <p class="li l1">Means:“Give me the type of any value inside this array”</p>
 <p class="li l1">array[number] = union of all elements</p>
@@ -219,7 +219,7 @@ type Bad = { [key: string]: string; age: number; // conflict };</code></pre>
 <p class="li l1">const → variable cannot be reassigned </p>
 <p class="li l1">as const → makes value deeply immutable + literal type</p>
 <h2 id="type-guards-narrowing">Type Guards, Narrowing</h2>
-<figure><img loading="lazy" src="img/ts26/image60.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/ts26/image60.png" target="_blank" title="Open full size"><img loading="lazy" src="img/ts26/image60.png" width="123" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="instance-of">Instance of</h3>
 <h3 id="typeof">Typeof</h3>
 <p class="li l1"><b>Difference between type and interface?</b></p>

@@ -66,6 +66,9 @@ footer { margin-top: 3rem; color: var(--muted); font-size: 0.78rem; }
 .notes pre.l1 { margin-left: 1.4rem; } .notes pre.l2 { margin-left: 2.8rem; } .notes pre.l3 { margin-left: 4.2rem; }
 .notes pre.l4 { margin-left: 5.6rem; } .notes pre.l5 { margin-left: 7rem; } .notes pre.l6 { margin-left: 8.4rem; }
 .notes figure { margin: 0.6rem 0; }
-.notes figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.notes figure.l1 { margin-left: 1.4rem; } .notes figure.l2 { margin-left: 2.8rem; } .notes figure.l3 { margin-left: 4.2rem; }
+.notes figure.l4, .notes figure.l5, .notes figure.l6 { margin-left: 5.6rem; }
+.notes figure a { display: inline-block; max-width: 100%; cursor: zoom-in; }
+.notes figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .notes figure.noimg::after { content: "Screenshot — kept in the local copy only"; display: inline-block; padding: 0.15rem 0.6rem; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 760px) { .notes p.l1, .notes p.l2, .notes p.l3, .notes p.l4, .notes p.l5, .notes p.l6, .notes pre[class] { margin-left: 1rem; } }

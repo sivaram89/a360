@@ -51,19 +51,19 @@
 <p class="li l3">$last</p>
 <div class="table"><table><thead><tr><th>$even: Whether the current row index is even<br>$odd<br>Above can be used with <b>let</b> also<br><a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">@for</a> with @empty<br>@empty block displays when there are no items</th><th></th></tr></thead><tbody></tbody></table></div>
 <p class="li l1">@Switch:</p>
-<figure><img loading="lazy" src="img/datewise/image103.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image103.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image103.png" width="195" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2"><b>No fallthrough</b></p>
 <p class="li l3">In JS, if you forget <b>break</b>, execution “falls through” to the next case.</p>
 <p class="li l3">In Angular’s <b>@switch</b>, <b>each case is isolated</b> — no need for break or return.</p>
 <p class="li l2">Note: it uses === compare </p>
 <p class="li l2">Exhaustive type checking</p>
-<figure><img loading="lazy" src="img/datewise/image104.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image105.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image104.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image104.png" width="376" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/datewise/image105.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image105.png" width="536" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">If later you extend Status with 'pending', Angular will throw a template type error until you add a matching @case.</p>
 <p class="li l3">👉 This prevents runtime surprises and enforces futureproof safety.</p>
 <p class="li l2">Note:</p>
 <p class="li l3">Type Narrowing Works Only on Variables</p>
-<figure><img loading="lazy" src="img/datewise/image106.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image106.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image106.png" width="478" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">But <b>Workaround with @let</b></p>
 <p class="li l4">Assign the function/signal result to a variable first:</p>
 <p class="li l2"><b>Why This Matters</b></p>
@@ -75,24 +75,24 @@
 <p class="li l3">How track helps:</p>
 <p class="li l4">Angular uses item.id to map data &amp; DOM node</p>
 <p class="li l4">Without track : </p>
-<figure><img loading="lazy" src="img/datewise/image107.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image107.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image107.png" width="225" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l5">If you reorder items, Angular may throw away all &lt;input&gt; elements and recreate them</p>
 <p class="li l4">With track item.id</p>
-<figure><img loading="lazy" src="img/datewise/image108.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image108.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image108.png" width="259" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l5">Angular knows which &lt;input&gt; belongs to which item</p>
 <p class="li l5">Vv Reordering keeps the DOM nodes intact</p>
 <p class="li l1">Other relevant concept:</p>
 <p class="li l2"><b>What “Mutating” Means</b></p>
 <p class="li l3">Mutation means changing the inside of an object while keeping the same reference.</p>
 <p class="li l3"><b>Mutation</b> = changing the contents of an object <b>without changing its reference</b>.</p>
-<figure><img loading="lazy" src="img/datewise/image109.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image110.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image109.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image109.png" width="471" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/datewise/image110.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image110.png" width="504" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Mutation more:</p>
 <p class="li l3"><b>🟢 Mutation &amp; Memory</b></p>
 <p class="li l4">In JavaScript, every object lives at a <b>memory address</b>.</p>
 <p class="li l4">A variable points to that address (the reference).</p>
 <p class="li l4"><b>Mutation</b> means: you change the contents of the object at that address, but the reference stays the same.</p>
-<figure><img loading="lazy" src="img/datewise/image111.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image111.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image111.png" width="361" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l4">Angular sees the same reference → DOM node is reused, only bindings update.</p>
 <p class="li l3">if item is muted, i.e, new value entered then with item.id it is still same refence right then how angular identify?</p>
 <p class="li l4">vv <b>🟢 DOM Node Reuse vs Binding Update</b></p>
@@ -121,7 +121,7 @@
 <p class="li l2">The pipe operator has higher precedence than the conditional (ternary) operator.</p>
 <p class="li l1">Change detection with pipes:</p>
 <p class="li l2">Pure Pipes (Default)</p>
-<figure><img loading="lazy" src="img/datewise/image112.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image112.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image112.png" width="599" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Creating Custom pipes: </p>
 <p class="li l1">Using @Pipe decorator. Name and method is required</p>
 <p class="li l1">Implement “PipeTransform”</p>

@@ -42,7 +42,7 @@
 <p class="li l1">One Component = One Responsibility<b> (Single Responsibility Principle).</b></p>
 <p class="li l1">Keep templates simple<b> → push heavy logic into services.</b></p>
 <p class="li l0"><b>Component Selectors</b></p>
-<figure><img loading="lazy" src="img/quick/image26.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image26.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image26.png" width="580" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Styling components</b></p>
 <p class="li l1">Style scoping: </p>
 <p class="li l2">This controls how Angular <b>applies component styles</b> (CSS/SCSS) so that they don’t “leak” outside or get overridden</p>
@@ -111,7 +111,7 @@
 <p class="li l2">ngAfterViewInit → Fires <b>after Angular initializes this component’s own view</b> (its template + child components).</p>
 <p class="li l0"><b>Referencing component children with queries</b></p>
 <p class="li l1">Queries let you reach into your template or projected content and grab DOM elements or child components in a safe Angular way.</p>
-<figure><img loading="lazy" src="img/quick/image27.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image27.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image27.png" width="662" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Safe alternative to document.querySelector in Angular world.</p>
 <p class="li l1">@ViewChild </p>
 <p class="li l2">The <b>first matching element/component</b> inside this component’s <b>own template</b></p>
@@ -164,18 +164,18 @@
 <p class="li l1"><a href="https://angular.dev/guide/components/programmatic-rendering" target="_blank" rel="noopener">Using NgComponentOutlet</a></p>
 <p class="li l2"><b>What it is:</b> A structural directive you can place in a template to render a component type stored in a variable. Good when you want <b>declarative dynamic insertion</b>.</p>
 <p class="li l2"><b>When to use:</b> You want a runtime-chosen component type, but want to keep it in template rather than in code. Simpler lifecycle; Angular manages creation</p>
-<figure><img loading="lazy" src="img/quick/image28.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image29.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image28.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image28.png" width="559" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image29.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image29.png" width="497" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/guide/components/programmatic-rendering" target="_blank" rel="noopener">Using ViewContainerRef</a></p>
 <p class="li l2"><b>What it is:</b> The most powerful and common API. You grab a ViewContainerRef (usually via @ViewChild('placeholder', { read: ViewContainerRef })) and call createComponent() to insert an instance, get a ComponentRef, set inputs, subscribe to outputs, and destroy later.</p>
 <p class="li l2"><b>When to use:</b> You need to pass inputs/outputs dynamically, hold references to created components, or manage lifecycle manually (modals, dynamic lists, plugin frameworks</p>
-<figure><img loading="lazy" src="img/quick/image30.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image31.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image30.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image30.png" width="464" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image31.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image31.png" width="497" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/guide/components/programmatic-rendering" target="_blank" rel="noopener">Lazy-loading components</a></p>
 <p class="li l2"><b>What it is:</b> Use dynamic import() to fetch a component chunk only when needed. Angular supports standalone components and loadComponent patterns.</p>
 <p class="li l2"><b>When to use:</b> To reduce main bundle size — lazy load rarely-used widgets, modals, or admin panels.</p>
-<figure><img loading="lazy" src="img/quick/image32.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image33.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image32.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image32.png" width="299" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image33.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image33.png" width="599" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><b>Note:</b></p>
 <p class="li l2">@ViewChild doesn’t itself manipulate the DOM —<br>it only gives you a reference to something in the DOM (via ElementRef or component instance).</p>
 <p class="li l2">Viewchild vs viewcontainer:	</p>
@@ -184,7 +184,7 @@
 <p class="li l1">@defer (Angular template deferral)</p>
 <p class="li l2">What it is: Declarative template syntax to defer rendering parts of template until triggers (viewport, interaction, idle, timer)</p>
 <p class="li l2"><b>When to use:</b> When your need is <b>only</b> to delay when a section is rendered for performance (LCP improvement), but <b>not</b> to pick component types at runtime</p>
-<figure><img loading="lazy" src="img/quick/image34.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image34.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image34.png" width="680" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Advanced configuration</b></p>
 <p class="li l1">Changedetectionstrategy: to stop all the time change detection</p>
 <p class="li l1">Preservewhitespaces: to preserve whitespaces</p>
@@ -214,47 +214,47 @@
 <p class="li l2">Note: [class] </p>
 <p class="li l3">It uses === to compare the object reference, not the internal keys or values.</p>
 <p class="li l3">So Angular will only reapply the classes if the reference changes. <b>To fix, use ngClass</b></p>
-<figure><img loading="lazy" src="img/quick/image35.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image35.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image35.png" width="587" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">[class] vs [ngClass]</p>
 <p class="li l3"><b>Mutation problem with [class]:</b></p>
 <p class="li l4">If you mutate the same object, Angular won’t detect changes at [class]</p>
-<figure><img loading="lazy" src="img/quick/image36.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image37.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/quick/image36.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image36.png" width="469" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l4"><a href="img/quick/image37.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image37.png" width="412" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3"><b>Solved Mutation problem with [ngClass]</b></p>
-<figure><img loading="lazy" src="img/quick/image38.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image38.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image38.png" width="482" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Rule of thumb:</p>
 <p class="li l4">Use [class] for simple, one-shot, or signal-driven bindings<br>Use [ngClass] for frequent updates, complex logic, or mutated objects</p>
 <p class="li l3">Use cases:</p>
-<figure><img loading="lazy" src="img/quick/image39.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image40.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image41.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image39.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image39.png" width="486" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/quick/image40.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image40.png" width="533" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/quick/image41.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image41.png" width="485" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Adding event listeners</b></p>
 <p class="li l1"><a href="https://angular.dev/guide/templates/event-listeners" target="_blank" rel="noopener">Listening to native events</a></p>
 <p class="li l2">Example:     &lt;<a href="https://angular.dev/api/core/input" target="_blank" rel="noopener">input</a> type="text" (keyup)="updateField()" /&gt;</p>
 <p class="li l1"><a href="https://angular.dev/guide/templates/event-listeners" target="_blank" rel="noopener">Accessing the event argument</a></p>
 <p class="li l2">Example:</p>
-<figure><img loading="lazy" src="img/quick/image42.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image43.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image42.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image42.png" width="435" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image43.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image43.png" width="488" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2"><b>What $event actually is</b></p>
 <p class="li l3">Whenever you handle a DOM or Angular event in your template like:</p>
 <pre><code>&lt;button (click)="onClick($event)"&gt;Click&lt;/button&gt;</code></pre>
 <p>Angular passes a special object called <b>$event</b> — it represents the <b>event payload</b> from the browser (or from a custom @Output() emitter).</p>
 <p class="li l2">Other</p>
-<figure><img loading="lazy" src="img/quick/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image45.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image46.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image44.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image44.png" width="278" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image45.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image45.png" width="443" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image46.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image46.png" width="365" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>Cleaner and faster — no DOM casting needed.</p>
 <p class="li l2">Alternatives </p>
-<figure><img loading="lazy" src="img/quick/image47.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image47.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image47.png" width="614" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Common mistakes </p>
-<figure><img loading="lazy" src="img/quick/image48.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image48.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image48.png" width="469" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Why this happens technically</p>
 <p class="li l1">But EventTarget is extremely generic — it’s just “something that fired the event”.</p>
-<figure><img loading="lazy" src="img/quick/image49.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image49.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image49.png" width="510" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Correct fix : narrow the type</p>
 <p class="li l1">If you know the event came from an &lt;input&gt;, cast the target properly:</p>
-<figure><img loading="lazy" src="img/quick/image50.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image51.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image50.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image50.png" width="493" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image51.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image51.png" width="374" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Alternate safe version (without casting)</p>
 <pre class="l1"><code>&lt;input #txt (input)="onChange(txt.value)"&gt;
 onChange(value: string) {
@@ -262,14 +262,14 @@ onChange(value: string) {
 }</code></pre>
 <p class="li l0">Summary :when you’ll see this error</p>
 <p class="li l1">.value, .checked, .files, etc.</p>
-<figure><img loading="lazy" src="img/quick/image52.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image52.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image52.png" width="439" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/guide/templates/event-listeners" target="_blank" rel="noopener">Using key modifiers</a></p>
 <p class="li l2">When you want to capture specific keyboard events for a specific key, you might write some code like the following</p>
-<figure><img loading="lazy" src="img/quick/image53.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image53.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image53.png" width="461" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">However, since this is a common scenario, Angular lets you filter the events by specifying a specific key using the period</p>
-<figure><img loading="lazy" src="img/quick/image54.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image54.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image54.png" width="491" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Additionally </p>
-<figure><img loading="lazy" src="img/quick/image55.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image55.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image55.png" width="541" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Here Angular supports the modifiers alt, control, meta, and  shift</p>
 <p class="li l1"><a href="https://angular.dev/guide/templates/event-listeners" target="_blank" rel="noopener">Preventing event default behavior</a></p>
 <p class="li l1">preventDefault() tells the browser: <b>don’t perform the element’s native action</b> for this event (e.g., don’t follow an &lt;a&gt; link, don’t submit a &lt;form&gt;, don’t scroll on touch, don’t run browser key behavior)</p>
@@ -278,7 +278,7 @@ onChange(value: string) {
 <p class="li l2">Use cases:</p>
 <p class="li l3"><b>Custom form handling</b></p>
 <p class="li l4">Prevent browser submit to run client-side validation or AJAX submit.</p>
-<figure><img loading="lazy" src="img/quick/image56.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/quick/image56.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image56.png" width="504" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3"><b>Keyboard</b> <b>handling</b></p>
 <p class="li l4">Prevent default behavior of keys (space/arrow on slider, Enter on form) when substituting custom actions</p>
 <pre><code>&lt;div (keydown.arrowUp)="onUp($event)"&gt;&lt;/div&gt;</code></pre>
@@ -316,37 +316,37 @@ onChange(value: string) {
 <p class="li l0">conditionally-display-content-with-if-else-if-and-else</p>
 <p class="li l0">referencing-the-conditional-expressions-result:</p>
 <p class="li l1">The @if conditional supports saving the result of the conditional expression into a variable for reuse inside of the block</p>
-<figure><img loading="lazy" src="img/quick/image57.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image57.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image57.png" width="458" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>@for:</b></p>
-<figure><img loading="lazy" src="img/quick/image58.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image58.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image58.png" width="319" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><b>Need</b> of tracking</p>
 <p class="li l2">This allows Angular to optimize performance by executing the minimum necessary DOM operations when the data changes.</p>
 <p class="li l2">For static collections that never change, you can use $index</p>
 <p class="li l2">If no other option is available, you can specify identity</p>
 <p class="li l1">Contextual variable inside @for:</p>
-<figure><img loading="lazy" src="img/quick/image59.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image60.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image59.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image59.png" width="542" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image60.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image60.png" width="539" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Use cases</p>
 <p class="li l3">Display Index or Position Numbers</p>
-<figure><img loading="lazy" src="img/quick/image61.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image61.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image61.png" width="321" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p><b>Use case:</b> numbering table rows, leaderboard ranks, serial numbers</p>
 <p class="li l3">Conditional Styling Based on Even/Odd</p>
-<figure><img loading="lazy" src="img/quick/image62.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image62.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image62.png" width="465" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Highlight First and Last Items</p>
-<figure><img loading="lazy" src="img/quick/image63.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image63.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image63.png" width="456" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p><b>Use case:</b></p>
 <p class="li l0">Display banners before/after first or last item.</p>
 <p class="li l0">Add spacing or different CSS at list edges</p>
 <p class="li l3">Display Total Count or Progress</p>
-<figure><img loading="lazy" src="img/quick/image64.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image64.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image64.png" width="458" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Dynamic Row Styling by Index</p>
-<figure><img loading="lazy" src="img/quick/image65.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image65.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image65.png" width="385" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Use $count for Conditional Rendering<br></p>
-<figure><img loading="lazy" src="img/quick/image66.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image66.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image66.png" width="504" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Fallback when @empty</p>
-<figure><img loading="lazy" src="img/quick/image67.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image67.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image67.png" width="436" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">@switch</p>
-<figure><img loading="lazy" src="img/quick/image68.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image68.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image68.png" width="232" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Note :</p>
 <p class="li l2">@switch<b> does not have a fallthrough</b>, so you do not need an equivalent to a break or return statement in the block</p>
 <p><b>Pipes</b></p>
@@ -371,28 +371,28 @@ onChange(value: string) {
 <p class="li l0"><b>Overview:</b></p>
 <p class="li l1">Pipes are a special operator in Angular template expressions that allows you to transform data declaratively in your template</p>
 <p class="li l1">Built in pipes</p>
-<figure><img loading="lazy" src="img/quick/image69.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image69.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image69.png" width="650" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Using pipes</p>
 <p class="li l1">Multiple pipe operators can be used together </p>
-<figure><img loading="lazy" src="img/quick/image70.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image70.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image70.png" width="573" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/guide/templates/pipes" target="_blank" rel="noopener">Passing parameters to pipes</a></p>
 <p class="li l2">For example, the DatePipe is able to take parameters to format the date in a specific way</p>
-<figure><img loading="lazy" src="img/quick/image71.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image72.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image71.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image71.png" width="559" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image72.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image72.png" width="589" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">How pipes work</p>
 <p class="li l1">Conceptually, pipes are functions that accept an input value and return a transformed value.</p>
 <p class="li l1">Pipe operator precedence:</p>
 <p class="li l2">The pipe operator has lower precedence than other binary operators, including +, -, *, /, %, &amp;&amp;, ||, and ?? But</p>
-<figure><img loading="lazy" src="img/quick/image73.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image73.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image73.png" width="608" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">The pipe operator has higher precedence than the conditional (ternary) operator.</p>
-<figure><img loading="lazy" src="img/quick/image74.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image74.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image74.png" width="552" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Always use parentheses in your expressions when operator precedence may be ambiguous</p>
 <p class="li l1">Change detection with pipes:</p>
 <p class="li l2">By default, all pipes are considered pure, which means that it only executes when a primitive input value (such as a String, Number, Boolean, or Symbol) or a object reference (such as Array, Object, Function, or Date) is changed. Pure pipes offer a performance advantage because Angular can avoid calling the transformation function if the passed value has not changed.</p>
 <p class="li l2">But, As a result, this means that mutations to object properties or array items are not detected unless the entire object or array reference is replaced with a different instance</p>
 <p class="li l0">Custom pipes</p>
 <p class="li l1">Example:</p>
-<figure><img loading="lazy" src="img/quick/image75.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image75.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image75.png" width="419" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Naming conventions:</p>
 <p class="li l2">camelCase is recommended</p>
 <p class="li l1">Ways to implement</p>
@@ -404,114 +404,114 @@ onChange(value: string) {
 <p class="li l1">detect changes within arrays or objects:</p>
 <p class="li l2">by passing the pure flag with a value of false</p>
 <p class="li l2">Angular developers often adopt the convention of including Impure in the pipe name and class name to indicate the potential performance pitfall to other developers</p>
-<figure><img loading="lazy" src="img/quick/image76.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image76.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image76.png" width="514" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><b>Slotting child content with ng-content: </b>Render templates from a parent component with <a href="https://angular.dev/api/core/ng-content" target="_blank" rel="noopener">ng-content</a></p>
 <p class="li l0">Overview: What ng-content Does</p>
 <p class="li l1">ng-content is Angular’s <b>content projection mechanism</b>, allowing a <b>parent component</b> to <b>project custom HTML or templates</b> into a <b>child component’s </b>layout</p>
 <p class="li l0">Basic example </p>
-<figure><img loading="lazy" src="img/quick/image77.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image78.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image79.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image77.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image77.png" width="388" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image78.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image78.png" width="395" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image79.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image79.png" width="384" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Multiple Content Slots (Named Projection)</p>
-<figure><img loading="lazy" src="img/quick/image80.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image81.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image80.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image80.png" width="341" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image81.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image81.png" width="462" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Use case</p>
 <p class="li l1">Modal/Dialog	</p>
 <p class="li l1">Alerts</p>
-<figure><img loading="lazy" src="img/quick/image82.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image82.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image82.png" width="433" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Create template fragments with ng-template</b></p>
 <p><b>From GPT:</b></p>
 <p class="li l0">Concept:</p>
 <p class="li l1">It’s like a container for <b>deferred</b> or <b>conditional</b> DOM content</p>
 <p class="li l1">Think of it like: “Here’s a hidden HTML layout — I’ll decide later when and how to show it.”</p>
 <p class="li l0">Example:</p>
-<figure><img loading="lazy" src="img/quick/image83.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image83.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image83.png" width="539" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>How works?:</p>
-<figure><img loading="lazy" src="img/quick/image84.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image84.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image84.png" width="424" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Real-life use cases</p>
-<figure><img loading="lazy" src="img/quick/image85.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image85.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image85.png" width="575" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Basic use</p>
-<figure><img loading="lazy" src="img/quick/image86.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image87.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image86.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image86.png" width="388" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image87.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image87.png" width="346" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><b>From Angular Website</b>:</p>
 <p class="li l1">Fdfsd</p>
 <p class="li l1">ttetw</p>
 <p class="li l0">Overview:</p>
 <p class="li l1">&lt;ng-template&gt; element lets you declare a <b>template fragment</b> – a section of content that you can dynamically or programmatically render.</p>
 <p class="li l0"><a href="https://angular.dev/guide/templates/ng-template" target="_blank" rel="noopener">Creating a template fragment</a></p>
-<figure><img loading="lazy" src="img/quick/image88.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image88.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image88.png" width="329" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">When the above is rendered, the content of the &lt;ng-template&gt; element is not rendered on the page. Instead, you can get a reference to the template fragment and write code to dynamically render it</p>
 <p class="li l0"><a href="https://angular.dev/guide/templates/ng-template" target="_blank" rel="noopener">Getting a reference to a template fragment</a></p>
 <p class="li l1">Template references</p>
-<figure><img loading="lazy" src="img/quick/image89.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image89.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image89.png" width="330" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Viewchild</p>
-<figure><img loading="lazy" src="img/quick/image90.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image90.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image90.png" width="486" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><a href="https://angular.dev/guide/templates/ng-template" target="_blank" rel="noopener">Rendering a template fragment</a></p>
 <p class="li l1">Note: Once you have a reference to a template fragment's TemplateRef object, you can render a fragment in one of two ways: <a href="https://angular.dev/api/common/NgTemplateOutlet" target="_blank" rel="noopener">NgTemplateOutlet</a> directive or in code with ViewContainerRef</p>
 <p class="li l1"><a href="https://angular.dev/guide/templates/ng-template" target="_blank" rel="noopener">Using NgTemplateOutlet</a></p>
-<figure><img loading="lazy" src="img/quick/image91.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image91.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image91.png" width="583" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>Use Case:</p>
 <p class="li l0">Insert reusable UI blocks in different places.</p>
 <p class="li l0">Great for custom table rows, modal content, and layout injection.</p>
 <p class="li l1"><a href="https://angular.dev/guide/templates/ng-template" target="_blank" rel="noopener">Using ViewContainerRef</a></p>
-<figure><img loading="lazy" src="img/quick/image92.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image93.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image92.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image92.png" width="533" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image93.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image93.png" width="436" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>Use Case:</p>
 <p class="li l0">Render content on demand (e.g., modals, tooltips, load-on-click sections).</p>
 <p class="li l0">Real-World Use Cases (Quick Memory Hooks)</p>
-<figure><img loading="lazy" src="img/quick/image94.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image94.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image94.png" width="680" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Summary</p>
-<figure><img loading="lazy" src="img/quick/image95.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image95.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image95.png" width="680" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Grouping elements with ng-container</b></p>
 <p class="li l0">1️⃣ What &lt;ng-container&gt; really is</p>
 <p class="li l1"><b>&lt;ng-container&gt;</b> is an invisible Angular-only grouping element</p>
 <p class="li l1">&lt;ng-container&gt; is an <b>Angular-only grouping element</b> —it <b>doesn’t render anything in the DOM</b>, but helps you:Group multiple elements together logically</p>
 <p class="li l1">Apply (*ngIf, *ngFor, etc.) to multiple child elements <b>without adding extra HTML wrappers</b></p>
-<figure><img loading="lazy" src="img/quick/image96.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image96.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image96.png" width="416" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Fdfsd</p>
 <p class="li l1">ttetw</p>
 <p class="li l0">Why it exists (real problem solved)</p>
 <p class="li l1">Normally, if you want to apply an *ngIf or *ngFor to multiple elements, you’d need to wrap them in a real container (like a &lt;div&gt;).This adds an <b>extra &lt;div&gt;</b> to the DOM that can break your layout or CSS grid</p>
 <p class="li l0"><a href="https://angular.dev/guide/templates/ng-container" target="_blank" rel="noopener">Using &lt;ng-container&gt; to display dynamic contents</a></p>
 <p class="li l1">&lt;ng-container&gt; can act as a placeholder for rendering dynamic content</p>
-<figure><img loading="lazy" src="img/quick/image97.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image97.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image97.png" width="555" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">With structural directive</p>
-<figure><img loading="lazy" src="img/quick/image98.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image98.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image98.png" width="445" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Common mistakes </p>
 <p class="li l0">Rule of thumb</p>
-<figure><img loading="lazy" src="img/quick/image99.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image100.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image99.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image99.png" width="655" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image100.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image100.png" width="643" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Other:</p>
-<figure><img loading="lazy" src="img/quick/image101.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image101.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image101.png" width="651" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Variables in templates</b></p>
 <p class="li l0"><a href="https://angular.dev/guide/templates/variables" target="_blank" rel="noopener">Local template variables with @let</a></p>
 <p class="li l1">@let lets you <b>define a variable directly in the template</b> — like let in JS, but <b>reactive</b>.</p>
-<figure><img loading="lazy" src="img/quick/image102.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image102.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image102.png" width="301" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Note:</p>
 <p class="li l2">Important Rule — Not Assignable: Unlike JS let, you <b>cannot reassign</b> an @let variable manually.</p>
-<figure><img loading="lazy" src="img/quick/image103.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image103.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image103.png" width="435" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/guide/templates/variables" target="_blank" rel="noopener">Template reference variables</a></p>
 <p class="li l1">Fdfsd</p>
 <p class="li l1">ttetw</p>
 <p class="li l1">What?</p>
 <p class="li l2">A way to <b>reference a specific element</b>, <b>component</b>, or <b>directive</b> instance in the same template.</p>
 <p class="li l2">They begin with a <b>hash (#)</b> and are <b>assigned automatically</b> by Angular</p>
-<figure><img loading="lazy" src="img/quick/image104.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image105.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image106.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image107.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image104.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image104.png" width="482" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image105.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image105.png" width="578" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image106.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image106.png" width="505" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image107.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image107.png" width="448" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Use cases</p>
-<figure><img loading="lazy" src="img/quick/image108.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image108.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image108.png" width="527" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Other </p>
 <p class="li l1">Reactive means — your code automatically responds to data changes instead of you manually updating things</p>
-<figure><img loading="lazy" src="img/quick/image109.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image109.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image109.png" width="544" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Deferred loading with @defer</b></p>
 <p class="li l0">Overview</p>
 <p class="li l1">Deferrable views, also known as @defer blocks, reduce the initial bundle size of your application by deferring the loading of code that is not strictly necessary for the initial rendering of a page. This often results in a faster initial load and improvement in Core Web Vitals (CWV), primarily Largest Contentful Paint (LCP) and Time to First Byte (TTFB)</p>
 <p class="li l1">@defer = Angular’s smart, declarative lazy-loading system for templates.<br>Use it to delay rendering of non-critical or heavy UI parts until user interaction, viewport visibility, or idle time — for massive performance boosts with minimal code</p>
 <p class="li l1">How to use:</p>
 <p class="li l2">To use this feature, you can declaratively wrap a section of your template in a @defer block</p>
-<figure><img loading="lazy" src="img/quick/image110.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image110.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image110.png" width="163" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">“Render this block later, only when it’s needed</p>
 <p class="li l1">Fdfsd</p>
 <p class="li l1">ttetw</p>
@@ -520,11 +520,11 @@ onChange(value: string) {
 <p class="li l2">it becomes visible in viewport,</p>
 <p class="li l2">or a specific interaction occurs</p>
 <p class="li l0">Example:</p>
-<figure><img loading="lazy" src="img/quick/image111.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image112.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image113.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image114.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image115.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image111.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image111.png" width="314" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image112.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image112.png" width="545" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image113.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image113.png" width="671" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image114.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image114.png" width="680" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image115.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image115.png" width="543" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>What it’s solving (the real problem)</b></p>
 <p>Before @defer, Angular apps often had:</p>
 <p class="li l0">Long initial bundle load time (because all components loaded at once)</p>
@@ -537,15 +537,15 @@ onChange(value: string) {
 <p class="li l1">Angular disallows some JavaScript operations inside template expressions</p>
 <p class="li l1">Example:</p>
 <p class="li l1">ttetw</p>
-<figure><img loading="lazy" src="img/quick/image116.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image117.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image116.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image116.png" width="219" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image117.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image117.png" width="356" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><b>Whitespace in templates</b></p>
 <p class="li l0">Preserving the whitespace as written in the template would result in many unnecessary <a href="https://developer.mozilla.org/en-US/docs/Web/API/Text" target="_blank" rel="noopener">text nodes</a>.So by default it ignore, to preserve use preserveWhitespaces: true</p>
 <h3 id="directives">Directives</h3>
 <h4 id="overview"><a href="https://angular.dev/guide/directives" target="_blank" rel="noopener">Overview</a></h4>
 <p class="li l0">Directives are classes that add additional behavior to elements in your Angular applications</p>
 <p class="li l0">Type:</p>
-<figure><img loading="lazy" src="img/quick/image118.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image118.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image118.png" width="585" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Common directives : NgClass, NgStyle, NgModel</p>
 <p class="li l0">Rules of thumb:</p>
 <p class="li l1">Use <b>[class.x]</b> for single toggles.</p>
@@ -554,73 +554,73 @@ onChange(value: string) {
 <p class="li l1">[ngStyle]<b> (Multiple inline style binding)</b></p>
 <p class="li l2">Useful for styles that are <b>data-driven or numeric</b>, like: Width, height, color, or transform</p>
 <p class="li l1">[style.property] – Single inline style binding </p>
-<figure><img loading="lazy" src="img/quick/image119.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image120.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image119.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image119.png" width="412" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image120.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image120.png" width="411" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="attribute-directives"><a href="https://angular.dev/guide/directives/attribute-directives" target="_blank" rel="noopener">Attribute directives</a></h4>
 <p class="li l0"><a href="https://angular.dev/guide/directives/attribute-directives" target="_blank" rel="noopener">Building an attribute directive</a></p>
 <p class="li l1">Use @directive</p>
 <p class="li l1">Import <a href="https://angular.dev/api/core/ElementRef" target="_blank" rel="noopener">ElementRef</a> grants direct access to the host DOM element through its nativeElement property</p>
 <p class="li l1">Add ElementRef in the directive's constructor() to <a href="https://angular.dev/guide/di" target="_blank" rel="noopener">inject</a> a reference to the host DOM element, the element to which you apply appHighlight.</p>
 <p class="li l1">Add logic to the HighlightDirective class that sets the background to yellow</p>
-<figure><img loading="lazy" src="img/quick/image121.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image122.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image121.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image121.png" width="447" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image122.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image122.png" width="293" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><a href="https://angular.dev/guide/directives/attribute-directives" target="_blank" rel="noopener">Handling user events</a>: via @hostListener</p>
-<figure><img loading="lazy" src="img/quick/image123.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image123.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image123.png" width="391" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Passing attributes</p>
-<figure><img loading="lazy" src="img/quick/image124.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image125.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image126.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image127.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image124.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image124.png" width="379" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image125.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image125.png" width="248" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image126.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image126.png" width="245" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image127.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image127.png" width="617" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0"><a href="https://angular.dev/guide/directives/attribute-directives" target="_blank" rel="noopener">Binding to a second property</a></p>
 <p class="li l0">Use case</p>
-<figure><img loading="lazy" src="img/quick/image128.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image128.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image128.png" width="602" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Summary:</p>
-<figure><img loading="lazy" src="img/quick/image129.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image129.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image129.png" width="619" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Deactivating binding: <b>ngNonBindable</b></p>
 <p class="li l1">Not to process or evaluate any bindings, expressions, or directives inside this element.</p>
-<figure><img loading="lazy" src="img/quick/image130.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image131.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image130.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image130.png" width="446" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image131.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image131.png" width="448" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="structural-directives"><a href="https://angular.dev/guide/directives/structural-directives" target="_blank" rel="noopener">Structural directives</a></h4>
 <h4 id="directive-composition-api"><a href="https://angular.dev/guide/directives/directive-composition-api" target="_blank" rel="noopener">Directive composition API</a></h4>
 <h4 id="optimizing-images-with-ngoptimizedimage"><a href="https://angular.dev/guide/image-optimization" target="_blank" rel="noopener">Optimizing images with NgOptimizedImage</a></h4>
 <h3 id="forms">Forms</h3>
 <h4 id="overview-2"><a href="https://angular.dev/guide/forms" target="_blank" rel="noopener">Overview</a></h4>
 <p class="li l0">Angular forms</p>
-<figure><img loading="lazy" src="img/quick/image132.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image132.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image132.png" width="649" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Difference:</p>
 <p class="li l2">Reactive : Provide direct, explicit access to the underlying form's object model. Compared to template-driven forms, they are more robust: they're more scalable, reusable, and testable</p>
 <p class="li l2">Template driven: Rely on directives in the template to create and manipulate the underlying object model. They are useful for adding a simple form to an app, such as an email list signup form.</p>
-<figure><img loading="lazy" src="img/quick/image133.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image133.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image133.png" width="587" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">TEMPLATE-DRIVEN FORMS</p>
 <p class="li l1">Setup of form model</p>
-<figure><img loading="lazy" src="img/quick/image134.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image134.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image134.png" width="517" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Form model is the FormGroup / FormControl instances.	</p>
 <p class="li l1">Data model	</p>
-<figure><img loading="lazy" src="img/quick/image135.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image135.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image135.png" width="528" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Data flow	</p>
-<figure><img loading="lazy" src="img/quick/image136.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image136.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image136.png" width="425" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Form validation</p>
-<figure><img loading="lazy" src="img/quick/image137.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image137.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image137.png" width="641" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Reactive forms</p>
 <p class="li l1">Setup of form model</p>
-<figure><img loading="lazy" src="img/quick/image138.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image138.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image138.png" width="581" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Data model	</p>
-<figure><img loading="lazy" src="img/quick/image139.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image139.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image139.png" width="481" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Data flow	</p>
 <p class="li l2">One way data flow	</p>
 <p class="li l1">Form validation</p>
-<figure><img loading="lazy" src="img/quick/image140.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image140.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image140.png" width="557" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Common mistakes</p>
 <p class="li l1"><b>Forgetting name on template-driven controls</b> → control not registered (error).<br>Fix: add name="...".</p>
 <p class="li l1"><b>Not unsubscribing</b> from valueChanges → memory leaks.<br>Fix: takeUntil(destroy$) or use async pipe where possible</p>
 <p class="li l1"><b>Relying on setValue shape mismatch</b> → runtime error.<br>Fix: use patchValue for partial updates</p>
 <p class="li l1"><b>Expecting immediate model→view update in template-driven tests without tick/detectChanges</b>.<br>Fix: call fixture.detectChanges() and tick() as required</p>
 <p class="li l0">Use cases:</p>
-<figure><img loading="lazy" src="img/quick/image141.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image141.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image141.png" width="513" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">CheatSheet</p>
-<figure><img loading="lazy" src="img/quick/image142.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image143.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image144.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/quick/image142.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image142.png" width="513" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image143.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image143.png" width="581" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/quick/image144.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image144.png" width="570" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h4 id="reactive-forms"><a href="https://angular.dev/guide/forms/reactive-forms" target="_blank" rel="noopener">Reactive forms</a></h4>
 <h4 id="strictly-typed-reactive-forms"><a href="https://angular.dev/guide/forms/typed-forms" target="_blank" rel="noopener">Strictly typed reactive forms</a></h4>
 <h4 id="template-driven-forms"><a href="https://angular.dev/guide/forms/template-driven-forms" target="_blank" rel="noopener">Template-driven forms</a></h4>
@@ -639,7 +639,7 @@ onChange(value: string) {
 <p class="li l2">** is used to catch all routes for a specific path</p>
 <p class="li l1">Order:</p>
 <p class="li l2">always put more specific routes before less specific routes</p>
-<figure><img loading="lazy" src="img/quick/image145.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image145.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image145.png" width="510" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Loading strategy </p>
 <p class="li l2"><b>Eagerly loaded</b></p>
 <p class="li l2"><b>Lazily loaded</b> : Via loadComponent</p>
@@ -654,46 +654,46 @@ onChange(value: string) {
 <p class="li l0">Showing route with &lt;router-outlet&gt;</p>
 <p class="li l1">Via router outlet directive</p>
 <p class="li l1">Named outlet</p>
-<figure><img loading="lazy" src="img/quick/image146.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image146.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image146.png" width="300" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Use case: When we want to control 2 outlet at a time with different view, like sidebar</p>
 <p class="li l1">Outlet lifecycle events:</p>
 <p class="li l2">4 for: Component initiation, destroyed, attach, detachment</p>
 <p class="li l2">Use cases: Loading animation before route load, freeing memory heavy DOM</p>
-<figure><img loading="lazy" src="img/quick/image147.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image147.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image147.png" width="510" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Passing contextual data via <a href="https://angular.dev/api/router/ROUTER_OUTLET_DATA" target="_blank" rel="noopener">ROUTER_OUTLET_DATA</a></p>
 <p class="li l2">This one is just to pass metadata via outlet. Note: passed via route also. But here need is route level same but outlet level different rendering, like full view, half view</p>
 <p class="li l1">Navigation:</p>
 <p class="li l1">Declarative approach</p>
 <p class="li l2">For simple static: </p>
-<figure><img loading="lazy" src="img/quick/image148.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image148.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image148.png" width="337" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">For dynamic data:</p>
-<figure><img loading="lazy" src="img/quick/image149.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image149.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image149.png" width="424" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/guide/routing/navigate-to-routes" target="_blank" rel="noopener">Programmatic</a> Approach</p>
-<figure><img loading="lazy" src="img/quick/image150.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image150.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image150.png" width="333" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Using relativeTo</p>
 <p class="li l3">By default navigation url will take from rout to avoid this is used.</p>
 <p class="li l3">Example 1: if inside “user/12” and simple [‘edit’] will assume /edit. So relativeTo: this.route will navigate to user/12/edit</p>
-<figure><img loading="lazy" src="img/quick/image151.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image151.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image151.png" width="398" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">router.navigateByUrl():</p>
 <p class="li l2">Just to go straight without angular building, useful when full url is known, anyway navigate also works</p>
-<figure><img loading="lazy" src="img/quick/image152.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image152.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image152.png" width="524" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Reading route State:</p>
 <p class="li l1"><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" rel="noopener">ActivatedRoute</a> is a service provide all info associates with current route</p>
-<figure><img loading="lazy" src="img/quick/image153.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image153.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image153.png" width="605" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">ActivatedRouteSnapshot</p>
 <p class="li l2">Route snapshots contain essential information about the route, including its parameters, data, and child routes</p>
-<figure><img loading="lazy" src="img/quick/image154.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image155.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image154.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image154.png" width="365" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/quick/image155.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image155.png" width="438" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" rel="noopener">ActivatedRoute</a> vs ActivatedRouteSnapshot</p>
-<figure><img loading="lazy" src="img/quick/image156.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image156.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image156.png" width="490" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">ActivatedRoute:</p>
 <p class="li l3">ActivatedRoute requires that you subscribe as it exposes them as observables</p>
 <p class="li l3">A <b>live, reactive object</b> representing the <b>current active route</b> in the outlet. So inside component if any data changes it will catch and pass</p>
-<figure><img loading="lazy" src="img/quick/image157.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/quick/image157.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image157.png" width="533" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">ActivatedRouteSnapshot</p>
-<figure><img loading="lazy" src="img/quick/image158.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image158.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image158.png" width="496" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">When to use / need:</p>
-<figure><img loading="lazy" src="img/quick/image159.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/quick/image159.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image159.png" width="534" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><a href="https://angular.dev/api/router/RouterLinkActive" target="_blank" rel="noopener">RouterLinkActive</a> </p>
 <p class="li l2">directive to dynamically style navigation elements based on the current active route</p>
 <p class="li l2">it will match parent also, like “users/1, /users” both are same</p>
@@ -717,10 +717,10 @@ onChange(value: string) {
 <p class="li l2">Prevent + stops loading modules. </p>
 <p class="li l2">CanActivate loades modules while checking route</p>
 <p class="li l1">Applying:</p>
-<figure><img loading="lazy" src="img/quick/image160.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image161.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image162.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/quick/image163.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/quick/image160.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image160.png" width="249" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image161.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image161.png" width="420" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image162.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image162.png" width="439" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/quick/image163.png" target="_blank" title="Open full size"><img loading="lazy" src="img/quick/image163.png" width="326" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Data Resolvers</p>
 <p class="li l1">Need: </p>
 <p class="li l2">Data resolvers allow you to fetch data before navigating to a route, ensuring that your components receive the data they need before rendering. </p>

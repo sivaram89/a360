@@ -19,8 +19,8 @@
 <p class="li l0">JS uses "Reachability" — if no one can reach an object, it's garbage → freed.</p>
 <p class="li l0">// / Primitives — stored in STACK (small, fast, auto-cleaned)</p>
 <p class="li l0">// Objects — stored in HEAP (bigger, needs garbage collection)</p>
-<figure><img loading="lazy" src="img/datewise/image11.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image12.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/datewise/image11.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image11.png" width="571" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/datewise/image12.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image12.png" width="567" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">To keep in mind</p>
 <p class="li l1">Unsubscribe Every Subscription (Angular's #1 Leak)</p>
 <p class="li l1">Clear Timers &amp; Listeners on Destroy</p>
@@ -28,9 +28,9 @@
 <p class="li l1">Primitives (string, number, boolean)  →  STACK  →  auto-cleaned ✅</p>
 <p class="li l1">Objects, Arrays, Functions             →  HEAP   →  needs GC</p>
 <p class="li l1">Heap objects stay alive as long as something references them</p>
-<figure><img loading="lazy" src="img/datewise/image13.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image14.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image15.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image13.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image13.png" width="422" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/datewise/image14.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image14.png" width="405" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/datewise/image15.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image15.png" width="406" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="how-to-detect-leaks-chrome-devtools">How to Detect Leaks (Chrome DevTools)</h3>
 <h2 id="detect-changes-vs-markforcheck">Detect changes vs markforcheck</h2>
 <p class="li l0">When to use?</p>
@@ -44,14 +44,14 @@
 <p class="li l2">👉 Use when you use:ChangeDetectionStrategy.OnPush</p>
 <p class="li l2">Use Case 1: API response in OnPush component</p>
 <p class="li l2">Use Case 2: State updated but no input change</p>
-<figure><img loading="lazy" src="img/datewise/image16.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image16.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image16.png" width="268" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1"><b>🧠 One-line memory</b></p>
 <p><b>Angular already updates UI — only use detectChanges when Angular doesn’t know about the change</b></p>
 <h2 id="cache">Cache</h2>
 <p>June-18-6-26</p>
 <p class="li l0">Cache = store response → reuse → faster → fewer server calls</p>
-<figure><img loading="lazy" src="img/datewise/image17.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image18.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/datewise/image17.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image17.png" width="339" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure><a href="img/datewise/image18.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image18.png" width="203" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Hash Versioning (VERY IMPORTANT)</p>
 <p class="li l1">content change → filename change → browser downloads new file</p>
 <p class="li l0">Summary:</p>
@@ -74,7 +74,7 @@
 <p class="li l2">Asynchronous JavaScript is a programming approach that enables the non-blocking execution of tasks, allowing concurrent operations, improved responsiveness, and efficient handling of time-consuming operations in web applications, JavaScript is a single-threaded and synchronous language. The code is executed in order one at a time</p>
 <p class="li l1">Async Patterns (Evolution)</p>
 <p class="li l2">Callback → Promise → Async/Await</p>
-<figure><img loading="lazy" src="img/datewise/image19.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image19.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image19.png" width="313" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">C. Execution Order</p>
 <p class="li l2">Sync → Microtask (Promise) → Macrotask (setTimeout)</p>
 <p class="li l1">D.Parallel vs Sequential</p>
@@ -95,18 +95,18 @@
 <p class="li l4">debounce / throttle</p>
 <p class="li l1">Angular side:</p>
 <p class="li l2">ENTER RXJS (WHY ANGULAR USES IT)</p>
-<figure><img loading="lazy" src="img/datewise/image20.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image21.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image22.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image20.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image20.png" width="276" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/datewise/image21.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image21.png" width="296" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l2"><a href="img/datewise/image22.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image22.png" width="240" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">DOUBTS:</p>
 <h3 id="why-it-is-event-driven">Why it is event driven? </h3>
 <p class="li l3">Event-driven = code runs based on events</p>
-<figure><img loading="lazy" src="img/datewise/image23.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image23.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image23.png" width="204" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">WHY JavaScript is designed this way</p>
 <p class="li l4">✅ Reason 1: UI is event-based </p>
 <p class="li l5">JS must <b>react</b>, not control </p>
 <p class="li l4">✅ Reason 2: Non-blocking behavior</p>
-<figure><img loading="lazy" src="img/datewise/image24.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image24.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image24.png" width="266" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l4">✅  Reason 3: Loose coupling (important for architecture)</p>
 <p class="li l5">No direct dependency</p>
 <p class="li l5">Scalable design</p>
@@ -132,7 +132,7 @@
 <p class="li l6">APIs</p>
 <p class="li l6">DB calls</p>
 <p class="li l6">authentication</p>
-<figure><img loading="lazy" src="img/datewise/image25.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l6"><a href="img/datewise/image25.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image25.png" width="284" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l5">3. Event-driven (react to events)</p>
 <p class="li l6">How it works</p>
 <p class="li l6">Something happens → react</p>
@@ -143,7 +143,7 @@
 <p class="li l6">✔ Non-blocking</p>
 <p class="li l6">✔ Asynchronous</p>
 <p class="li l6">✔ Decoupled</p>
-<figure><img loading="lazy" src="img/datewise/image26.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l6"><a href="img/datewise/image26.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image26.png" width="265" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="what-problem-rxjs-solves-over-promise-need-more-in">What problem rxjs solves over promise? Need more info to understand</h3>
 <p class="li l3">First… what is the limitation of Promise? </p>
 <p class="li l4">Problem 1: Handles Only ONE value</p>
@@ -166,9 +166,9 @@
 debounce
 combine multiple sources
 Rxjs:</code></pre>
-<figure><img loading="lazy" src="img/datewise/image27.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l5"><a href="img/datewise/image27.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image27.png" width="281" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <pre><code></code></pre>
-<figure><img loading="lazy" src="img/datewise/image28.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l5"><a href="img/datewise/image28.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image28.png" width="365" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Callback</p>
 <p class="li l1">Callbacks are functions passed as arguments to be executed after an asynchronous operation completes</p>
 <p class="li l1"><b>When to Use and Avoid Callbacks</b></p>
@@ -186,7 +186,7 @@ Rxjs:</code></pre>
 <p class="li l1">Event Loop = JavaScript’s scheduler</p>
 <p class="li l1">How it works: </p>
 <p class="li l2">Run sync code → then run Promise (microtask) → then run setTimeout (macrotask)</p>
-<figure><img loading="lazy" src="img/datewise/image29.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image29.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image29.png" width="264" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Common Issues Related to the Event Loop</p>
 <p class="li l2">1. <b>Blocking the Main Thread</b></p>
 <p class="li l3">Heavy computations block the event loop, making the app unresponsive</p>
@@ -195,7 +195,7 @@ Rxjs:</code></pre>
 <p class="li l3">A blocking loop keeps the Call Stack busy, delaying setTimeout execution</p>
 <p class="li l2">3. <b>Priority of Microtasks Over Callbacks</b></p>
 <p class="li l3">Microtasks run before setTimeout, even setTimeout is set with 0ms delay</p>
-<figure><img loading="lazy" src="img/datewise/image30.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image30.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image30.png" width="497" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Other</p>
 <h3 id="how-to-handle-race-conditions">How to handle Race conditions</h3>
 <p class="li l2">Example:</p>
@@ -203,7 +203,7 @@ Rxjs:</code></pre>
 <p class="li l2">Method 1: Cancel previous request using AbortController</p>
 <p class="li l2">Method 2: Serving the latest request</p>
 <p class="li l2">Method 2: Use Debounce for typing – waiting before sending</p>
-<figure><img loading="lazy" src="img/datewise/image31.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image31.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image31.png" width="293" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Using promise.all – for sequential processing </p>
 <p class="li l2">Using throttle – processing with settimeout for buttons</p>
 <h2 id="closure">Closure</h2>
@@ -214,54 +214,54 @@ Rxjs:</code></pre>
 <p class="li l3">mm Makes async code work (timers, promises, events). </p>
 <p class="li l3">Like setTimeout(() =&gt; this.foo())</p>
 <p class="li l2">mm Why does JS allow this?</p>
-<figure><img loading="lazy" src="img/datewise/image32.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image32.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image32.png" width="522" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">mm WITHOUT closure — variables die when function ends</p>
-<figure><img loading="lazy" src="img/datewise/image33.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image33.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image33.png" width="229" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">WITH closure — variables survive</p>
-<figure><img loading="lazy" src="img/datewise/image34.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image34.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image34.png" width="305" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="arrow-vs-regular">Arrow vs regular:</h3>
 <p class="li l3">Arrow captures this, regular doesn't</p>
-<figure><img loading="lazy" src="img/datewise/image35.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image35.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image35.png" width="489" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="closure-used-in-angular">Closure used in angular </h3>
 <p class="li l2">1. RxJS subscriptions (closure captures this), event listeners, etc</p>
-<figure><img loading="lazy" src="img/datewise/image36.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image36.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image36.png" width="497" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h3 id="this">this:	</h3>
 <p class="li l2">Regular function</p>
 <p class="li l3">In a regular function, this depends on <b>HOW it's called</b></p>
 <p class="li l2">Arrow</p>
 <p class="li l3">Arrow functions <b>inherit this from where they were created</b>.</p>
 <p class="li l3">They don't have their own this — they use the surrounding context's this</p>
-<figure><img loading="lazy" src="img/datewise/image37.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image37.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image37.png" width="364" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Workaround for regular functions (old way):</p>
 <pre class="l3"><code>Passing like : const self = this;</code></pre>
 <h3 id="when-to-use-regular-functions">When to use regular functions:</h3>
 <p class="li l2">1) Class methods:</p>
-<figure><img loading="lazy" src="img/datewise/image38.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image38.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image38.png" width="481" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Class methods MUST be regular functions for these reasons:</p>
 <p class="li l3">Each instance shares the same method (memory efficient)</p>
 <p class="li l3">Can be inherited/overridden by subclasses</p>
 <p class="li l3">Works with super.method() calls</p>
 <p class="li l2">2) Object methods:</p>
 <p class="li l3"><b>Object methods need this from CALLER (the object).</b> Arrow functions can't do that.</p>
-<figure><img loading="lazy" src="img/datewise/image39.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image39.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image39.png" width="365" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">3) Constructor functions</p>
 <p class="li l3">mm <b>Arrow functions can NEVER be constructors.</b> They don't have this of their own.</p>
 <h3 id="when-arrow-functions-are-correct">When ARROW functions are CORRECT</h3>
 <p class="li l2">Case 1: Callbacks that use this</p>
 <p class="li l3">mm In callbacks where you need this of outer context → arrow function.</p>
-<figure><img loading="lazy" src="img/datewise/image40.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image40.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image40.png" width="413" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">mm Case 2: Array methods </p>
 <p class="li l3">mm For short transformations → arrow function is cleaner</p>
-<figure><img loading="lazy" src="img/datewise/image41.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image41.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image41.png" width="292" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Case 3: Event handlers in classes</p>
-<figure><img loading="lazy" src="img/datewise/image42.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image42.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image42.png" width="433" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h2 id="debugging">DEBUGGING</h2>
 <h3 id="debugger">debugger 	</h3>
 <h2 id="error-and-exception-handling">Error and Exception handling</h2>
 <p class="li l1">Uses try and catch to detect and handle runtime errors safely.</p>
 <p class="li l1">throw allows creating custom error messages for better clarity.</p>
 <p class="li l1">finally runs cleanup code regardless of whether an error occurs.</p>
-<figure><img loading="lazy" src="img/datewise/image43.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image43.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image43.png" width="592" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">When to use throw:</p>
 <p>For custom logic, bcz Js hadles already for </p>
 <p>API failure</p>
@@ -281,33 +281,33 @@ Rxjs:</code></pre>
 <pre class="l5"><code>vv if (!user) return;</code></pre>
 <p class="li l3">2. Can it <b>fail unexpectedly? Or unpredictable</b></p>
 <p class="li l4">👉 Use try/catch</p>
-<figure><img loading="lazy" src="img/datewise/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image44.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image44.png" width="175" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Use cases for Try catch</p>
 <p class="li l1">Example:</p>
-<figure><img loading="lazy" src="img/datewise/image45.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image45.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image45.png" width="541" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Can we use if here?</p>
-<figure><img loading="lazy" src="img/datewise/image46.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image46.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image46.png" width="419" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">👉 <b>Usually NO ❌</b></p>
 <p class="li l2"><b>Why? </b>Because you don’t know what happens inside: “registerIframe()”</p>
 <p class="li l1">vv Can we replace try with if?</p>
-<figure><img loading="lazy" src="img/datewise/image47.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image48.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image49.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image50.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image47.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image47.png" width="295" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/datewise/image48.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image48.png" width="205" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/datewise/image49.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image49.png" width="294" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l1"><a href="img/datewise/image50.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image50.png" width="227" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Custom error:</p>
 <p class="li l2">What’s the difference between new Error() and custom error? Both have message only right?</p>
-<figure><img loading="lazy" src="img/datewise/image51.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image51.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image51.png" width="461" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Example</p>
-<figure><img loading="lazy" src="img/datewise/image52.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image52.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image52.png" width="351" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Without custom error</p>
-<figure><img loading="lazy" src="img/datewise/image53.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image53.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image53.png" width="361" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">With custom error</p>
-<figure><img loading="lazy" src="img/datewise/image54.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l2"><a href="img/datewise/image54.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image54.png" width="417" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <h2 id="functions-objects">FUNCTIONS &amp; OBJECTS</h2>
 <p class="li l1">Why function:</p>
 <p class="li l2">They allow you to organize, reuse, and modularize code. They can take inputs, perform actions, and return outputs</p>
 <p class="li l1">Argument:</p>
-<figure><img loading="lazy" src="img/datewise/image55.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image55.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image55.png" width="345" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Return</p>
 <p class="li l2">vv The return statement is used to send a result back from a function.</p>
 <p class="li l2">When return executes, the function stops running at that point</p>
@@ -320,14 +320,14 @@ Rxjs:</code></pre>
 <p class="li l3">Only for ‘this’ it works fine</p>
 <p class="li l3">But for every object creation ‘Arrow’ function’ creates new instance so more <b>memory</b> it takes </p>
 <p class="li l3">Regular:</p>
-<figure><img loading="lazy" src="img/datewise/image56.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image56.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image56.png" width="209" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Arrow:</p>
-<figure><img loading="lazy" src="img/datewise/image57.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image57.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image57.png" width="185" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Callback:</p>
-<figure><img loading="lazy" src="img/datewise/image58.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l1"><a href="img/datewise/image58.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image58.png" width="221" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l0">Here<b> () =&gt;</b> <b>{} </b>is callback</p>
 <p class="li l0">Other callback Examples:</p>
-<figure><img loading="lazy" src="img/datewise/image59.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/datewise/image59.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image59.png" width="231" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Why callback: </p>
 <p class="li l3">Vv in <b>Event-driven</b> programming to run “Later”</p>
 <p class="li l1">Higher Order Function</p>
@@ -340,7 +340,7 @@ Rxjs:</code></pre>
 <p class="li l4">Example: .map(), .filter()</p>
 <p class="li l2">Without HOF:</p>
 <p class="li l3">vv Is it impossible without HOF? No, But code becomes</p>
-<figure><img loading="lazy" src="img/datewise/image60.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image60.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image60.png" width="183" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">Vv HOF is a design pattern, not a necessity.</p>
 <p class="li l2">callback vs Higher order function</p>
 <p class="li l2">Callback vs higher Order Function:</p>
@@ -355,9 +355,9 @@ Rxjs:</code></pre>
 <p class="li l3">Now solved with let, const</p>
 <p class="li l3">But with IIFE earlier After execution, Not accessible so scope is protected</p>
 <p class="li l3">Before IIFE: Accessible </p>
-<figure><img loading="lazy" src="img/datewise/image61.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image61.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image61.png" width="187" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">With IIFE below is not accessible:</p>
-<figure><img loading="lazy" src="img/datewise/image62.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image62.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image62.png" width="195" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">Function Expression:</p>
 <p class="li l2">vv Why function Expression, difference with classic function:</p>
 <p class="li l3">Frequently used in <a href="https://www.geeksforgeeks.org/javascript/javascript-callbacks/" target="_blank" rel="noopener">callbacks</a>, <a href="https://www.geeksforgeeks.org/javascript/closure-in-javascript/" target="_blank" rel="noopener">closures</a>, and dynamic function</p>
@@ -365,49 +365,49 @@ Rxjs:</code></pre>
 <p class="li l3">They are not <a href="https://www.geeksforgeeks.org/javascript/javascript-hoisting/" target="_blank" rel="noopener">hoisted</a>, meaning they are accessible only after their definition</p>
 <p class="li l2">Use Cases :</p>
 <p class="li l3">vv  Can be used as callbacks, event handlers</p>
-<figure><img loading="lazy" src="img/datewise/image63.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image64.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image63.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image63.png" width="467" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/datewise/image64.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image64.png" width="495" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">creation</p>
 <p class="li l3">With hosing: </p>
-<figure><img loading="lazy" src="img/datewise/image65.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image66.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image65.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image65.png" width="199" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/datewise/image66.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image66.png" width="202" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Why fucntion Expression is useful, when, how to use? /</p>
 <p class="li l3">Vv First: When do I NOT need Function Expression?</p>
-<figure><img loading="lazy" src="img/datewise/image67.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image67.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image67.png" width="215" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>No use above Just because it's possible.</p>
 <p class="li l3">Real reason Function Expressions exist</p>
 <p class="li l4">Note :</p>
 <p class="li l5">Variable holding data changes data</p>
 <p class="li l5">Variable holding function changes Behavior based on need dynamically</p>
 <p class="li l4">Example on Angular</p>
-<figure><img loading="lazy" src="img/datewise/image68.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image68.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image68.png" width="185" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>Stores Behavior:</p>
-<figure><img loading="lazy" src="img/datewise/image69.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/datewise/image69.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image69.png" width="226" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l4">Js Example </p>
-<figure><img loading="lazy" src="img/datewise/image70.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image71.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image72.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image73.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image70.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image70.png" width="379" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l4"><a href="img/datewise/image71.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image71.png" width="329" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l4"><a href="img/datewise/image72.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image72.png" width="331" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l4"><a href="img/datewise/image73.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image73.png" width="273" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l1">IMP: Function Expression VS HOF</p>
 <p class="li l2">Vv Why HOF was invented?</p>
 <p class="li l3">To avoid repetition </p>
-<figure><img loading="lazy" src="img/datewise/image74.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image75.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image74.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image74.png" width="234" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/datewise/image75.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image75.png" width="277" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l2">Why Function Expression?</p>
 <p class="li l3">stores different functions.You're changing behavior at runtime</p>
-<figure><img loading="lazy" src="img/datewise/image76.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image77.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l3"><a href="img/datewise/image76.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image76.png" width="306" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l3"><a href="img/datewise/image77.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image77.png" width="221" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">What problems FE solved:</p>
 <p class="li l4">Store behavior in variable</p>
-<figure><img loading="lazy" src="img/datewise/image78.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image79.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
-<figure><img loading="lazy" src="img/datewise/image80.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image78.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image78.png" width="298" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l4"><a href="img/datewise/image79.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image79.png" width="349" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
+<figure class="l4"><a href="img/datewise/image80.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image80.png" width="345" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l3">HOF:</p>
 <p>Problem solved: You are repeating same process.</p>
 <p class="li l4">Without HOF</p>
-<figure><img loading="lazy" src="img/datewise/image81.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image81.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image81.png" width="271" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p class="li l4">With HOF:</p>
-<figure><img loading="lazy" src="img/datewise/image82.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure class="l4"><a href="img/datewise/image82.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image82.png" width="384" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p>Solving: Reuse common process.</p>
 <p class="li l1">Vv</p>
 <p class="li l1">vv</p>
@@ -523,7 +523,7 @@ console.log(a.x.val); // 2 ❌</code></pre>
 <p>Assign → for restore</p>
 <p>Replace → for new state</p>
 <p><b>10 .✅ Nested Reference Issue (Short)</b></p>
-<figure><img loading="lazy" src="img/datewise/image83.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><a href="img/datewise/image83.png" target="_blank" title="Open full size"><img loading="lazy" src="img/datewise/image83.png" width="624" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>
 <p><b>✅ Key Point</b></p>
 <p>Spread (...obj) = shallow copy</p>
 <p><b>❌ Problem</b></p>

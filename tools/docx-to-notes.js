@@ -149,6 +149,7 @@ function para(x, rels) {
   let html = '';
   let text = '';
   const imgs = [];
+  const imgW = {};
   let link = null;
   const re = /<w:hyperlink [^>]*>|<\/w:hyperlink>|<w:r[ >][\s\S]*?<\/w:r>/g;
   let m;
@@ -171,7 +172,13 @@ function para(x, rels) {
       if (txt !== undefined) run += unxml(txt);
       else if (mm === '<w:tab/>') run += '\t';
       else if (mm === '<w:br/>') run += '\n';
-      else if (rels[e1 || e2]) imgs.push(path.posix.basename(rels[e1 || e2]));
+      else if (rels[e1 || e2]) {
+        const name = path.posix.basename(rels[e1 || e2]);
+        imgs.push(name);
+        //- the size the picture has on the Word page (EMU → px); screenshots are often far larger
+        const cx = (t.match(/<wp:extent cx="(\d+)"/) || [])[1];
+        if (cx) imgW[name] = Math.round(Number(cx) / 9525);
+      }
       return mm;
     });
     text += run;
@@ -179,7 +186,7 @@ function para(x, rels) {
   }
   html = html.replace(/<\/b><b>/g, '').replace(/\n/g, '<br>');
   const h = style.match(/^Heading(\d)$/);
-  return { kind: 'p', style, level: h ? Number(h[1]) : 0, ilvl, html: html.trim() ? html : '', text: text.trim(), raw: text, imgs };
+  return { kind: 'p', style, level: h ? Number(h[1]) : 0, ilvl, html: html.trim() ? html : '', text: text.trim(), raw: text, imgs, imgW };
 }
 
 function section(doc, part) {
@@ -289,6 +296,7 @@ function render(page, blocks, imgBase, usedImgs) {
   const toc = [];
   const body = [];
   let pre = null;
+  let lastLvl = -1;
   const closePre = () => { if (pre) body.push(`<pre><code>${pre.join('\n')}</code></pre>`); pre = null; };
   for (const x of groupCode(blocks)) {
     if (x.kind === 'pre') { closePre(); body.push(`<pre${x.ilvl > 0 ? ` class="l${Math.min(x.ilvl, 6)}"` : ''}><code>${esc(x.lines.join('\n'))}</code></pre>`); continue; }
@@ -312,12 +320,17 @@ function render(page, blocks, imgBase, usedImgs) {
       ids.add(id);
       if (n === 2) toc.push(`<a href="#${id}">${esc(x.text.replace(/:$/, ''))}</a>`);
       body.push(`<h${n} id="${id}">${x.html}</h${n}>`);
+      lastLvl = -1;
       continue;
     }
     if (x.html) body.push(x.ilvl >= 0 ? `<p class="li l${Math.min(x.ilvl, 6)}">${x.html}</p>` : `<p>${x.html}</p>`);
+    if (x.html) lastLvl = x.ilvl;
     for (const img of x.imgs) {
       usedImgs.add(img);
-      body.push(`<figure><img loading="lazy" src="${imgBase}/${img}" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>`);
+      //- shown at its Word size (never wider than the text column); click opens the full picture
+      const w = Math.min((x.imgW || {})[img.split('/').pop()] || 560, 680);
+      const src = `${imgBase}/${img}`;
+      body.push(`<figure${lastLvl > 0 ? ` class="l${Math.min(lastLvl, 6)}"` : ''}><a href="${src}" target="_blank" title="Open full size"><img loading="lazy" src="${src}" width="${w}" alt="screenshot" onerror="this.closest('figure').className='noimg';this.parentNode.remove()"></a></figure>`);
     }
   }
   closePre();
