@@ -17,6 +17,7 @@ export const NOTES_ROUTES: Routes = docRoutes({
     {
       title: 'Plan',
       items: [
+        { no: '00', path: 'plan-gap-tracker', label: 'Gap tracker', blurb: 'What to close, by area: strategy, front end, JS, TS, Angular, styling, deployment, architecture, testing, interview, lead.' },
         { no: '01', path: 'plan-how-i-learn', label: 'How I learn & what to produce', blurb: 'Study modes, and what every topic should end up with: cheatsheet, project, questions, errors and fixes, cookbook.' },
         { no: '02', path: 'plan-typescript-map', label: 'TypeScript learning map', blurb: '19 areas with priorities P0–P3, topics and architect questions. The TS-xx docs follow this order.' },
         { no: '03', path: 'plan-angular-concepts', label: 'Angular concepts to cover', blurb: 'Checklist of Angular concepts, grouped by area.' },
