@@ -72,3 +72,9 @@ footer { margin-top: 3rem; color: var(--muted); font-size: 0.78rem; }
 .notes figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .notes figure.noimg::after { content: "Screenshot — kept in the local copy only"; display: inline-block; padding: 0.15rem 0.6rem; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); font-size: 0.75rem; }
 @media (max-width: 760px) { .notes p.l1, .notes p.l2, .notes p.l3, .notes p.l4, .notes p.l5, .notes p.l6, .notes pre[class] { margin-left: 1rem; } }
+
+/* Gap tracker: loose topic tags, so a list does not read as ordered or complete. */
+.notes .rough { margin-left: 0.5rem; padding: 0.1rem 0.5rem; border: 1px dashed #d97706; border-radius: 999px; color: var(--warn); background: var(--warn-bg); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; vertical-align: middle; white-space: nowrap; }
+.notes .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.notes .chips span { padding: 0.25rem 0.65rem; border: 1px dashed #c7cbd6; border-radius: 8px; background: var(--card); font-size: 0.86rem; }
+.notes .chips::after { content: "…"; align-self: center; color: var(--muted); font-weight: 700; }
