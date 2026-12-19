@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular: change detection</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes · Angular</p>
+  <h1>Angular: change detection</h1>
+  <p class="lede">How change detection runs, OnPush, and questions.</p>
+</header>
+<p class="li l0"><b>One-line Summary</b></p>
+<p class="li l1"><b>Old Angular:</b> "Check everything after every event."</p>
+<p class="li l1"><b>OnPush:</b> "Check me only when my inputs change or someone explicitly marks me dirty."</p>
+<p class="li l1"><b>markForCheck():</b> "Check me in the next Angular cycle."</p>
+<p class="li l1"><b>detectChanges():</b> "Check me immediately right now."</p>
+<p class="li l1"><b>Signals (modern Angular):</b> "I changed; Angular already knows exactly what to update."</p>
+<p class="li l0"><b>Angular Change Detection (Architect Interview Quick Notes)</b></p>
+<p class="li l0"><b>1. Default vs OnPush vs Signals</b></p>
+<p class="li l0"><b>Default Change Detection</b></p>
+<p class="li l1">Any event (click, HTTP response, timer, etc.) triggers Angular change detection.</p>
+<p class="li l1">Angular checks almost the entire component tree.</p>
+<p class="li l1">Easy to use but less performant for large applications.</p>
+<p class="li l0"><b>OnPush Change Detection</b></p>
+<p class="li l1">Angular checks component only when:</p>
+<p class="li l1">@Input() reference changes</p>
+<p class="li l1">Event occurs inside component</p>
+<p class="li l1">AsyncPipe emits</p>
+<p class="li l1">Signal updates</p>
+<p class="li l1">markForCheck() is called</p>
+<p class="li l1">Reduces unnecessary component checks.</p>
+<p class="li l1">Preferred for enterprise applications.</p>
+<p class="li l0"><b>Signals</b></p>
+<p class="li l1">Fine-grained reactivity introduced in modern Angular.</p>
+<p class="li l1">Components automatically update when a consumed signal changes.</p>
+<p class="li l1">More targeted updates than traditional change detection.</p>
+<p class="li l0"><b>2. Why Use OnPush?</b></p>
+<p class="li l1">Benefits:</p>
+<p class="li l1">Better performance.</p>
+<p class="li l1">Avoids checking large component trees unnecessarily.</p>
+<p class="li l1">Works well with immutable state management (NgRx, Signals).</p>
+<p class="li l1">Example:</p>
+<p class="li l1">customers = response; // New reference</p>
+<p class="li l1">OnPush detects change and updates child component.</p>
+<p class="li l0"><b>3. Input Reference Change</b></p>
+<p class="li l1">Angular OnPush compares references, not object contents.</p>
+<p class="li l0"><b>Works</b></p>
+<p class="li l1">customers = response;</p>
+<p class="li l1">or</p>
+<p class="li l1">customers = [...customers, newCustomer];</p>
+<p class="li l1">Reference changed.</p>
+<p class="li l0"><b>Doesn't Work</b></p>
+<p class="li l1">customers.push(newCustomer);</p>
+<p class="li l1">Same reference.</p>
+<p class="li l1">Angular sees:</p>
+<p class="li l1">oldRef === newRef</p>
+<p class="li l1">and skips update.</p>
+<p class="li l0"><b>4. Mutation vs Immutable Update</b></p>
+<p class="li l0"><b>Mutation</b></p>
+<p class="li l1">Changing existing object/array.</p>
+<p class="li l1">user.name = 'John';</p>
+<p class="li l1">customers.push(newCustomer);</p>
+<p class="li l1">Same reference.</p>
+<p class="li l0"><b>Immutable Update</b></p>
+<p class="li l1">Creating a new object/array.</p>
+<p class="li l1">user = {</p>
+<p class="li l1">  ...user,</p>
+<p class="li l1">  name: 'John'</p>
+<p class="li l1">};</p>
+<p class="li l1">customers = [</p>
+<p class="li l1">  ...customers,</p>
+<p class="li l1">  newCustomer</p>
+<p class="li l1">];</p>
+<p class="li l1">New reference.</p>
+<p class="li l0"><b>5. When Do I Need Spread (...)?</b></p>
+<p class="li l0"><b>No Spread Needed</b></p>
+<p class="li l1">When API already returns a new object/array.</p>
+<p class="li l1">customers = response;</p>
+<p class="li l1">user = apiUser;</p>
+<p class="li l1">Already new reference.</p>
+<p class="li l0"><b>Spread Needed</b></p>
+<p class="li l1">When modifying existing data.</p>
+<p class="li l1">customers.push(newCustomer);</p>
+<p class="li l1">Replace with:</p>
+<p class="li l1">customers = [...customers, newCustomer];</p>
+<p class="li l0"><b>6. Real Enterprise Example</b></p>
+<p class="li l0"><b>Bad</b></p>
+<p class="li l1">customers[5].status = 'Approved';</p>
+<p class="li l1">Mutation.</p>
+<p class="li l1">May not update OnPush child.</p>
+<p class="li l0"><b>Good</b></p>
+<p class="li l1">customers = customers.map(c =&gt;</p>
+<p class="li l1">  c.id === 5</p>
+<p class="li l1">    ? { ...c, status: 'Approved' }</p>
+<p class="li l1">    : c</p>
+<p class="li l1">);</p>
+<p class="li l1">New array + new object.</p>
+<p class="li l1">OnPush updates correctly.</p>
+<p class="li l0"><b>7. Why Doesn't Angular Compare All Objects?</b></p>
+<p class="li l1">Deep comparison:</p>
+<p class="li l1">customers[0]</p>
+<p class="li l1">customers[1]</p>
+<p class="li l1">...</p>
+<p class="li l1">customers[10000]</p>
+<p class="li l1">Expensive.</p>
+<p class="li l1">Reference comparison:</p>
+<p class="li l1">oldRef !== newRef</p>
+<p class="li l1">Very fast.</p>
+<p class="li l1">This is why OnPush is performant.</p>
+<p class="li l0"><b>8. When Does OnPush Commonly Fail?</b></p>
+<p class="li l0"><b>Object Mutation</b></p>
+<p class="li l1">user.name = 'John';</p>
+<p class="li l0"><b>Array Mutation</b></p>
+<p class="li l1">users.push(user);</p>
+<p class="li l0"><b>Third-Party Library Callback</b></p>
+<p class="li l1">chartLibrary.onData(data =&gt; {</p>
+<p class="li l1">  this.users = data;</p>
+<p class="li l1">});</p>
+<p class="li l1">May need:</p>
+<p class="li l1">this.cdr.markForCheck();</p>
+<p class="li l0"><b>9. markForCheck() vs detectChanges()</b></p>
+<p class="li l0"><b>markForCheck()</b></p>
+<p class="li l1">this.cdr.markForCheck();</p>
+<p class="li l1">Schedule check in next cycle.</p>
+<p class="li l1">Preferred approach.</p>
+<p class="li l0"><b>detectChanges()</b></p>
+<p class="li l1">this.cdr.detectChanges();</p>
+<p class="li l1">Run change detection immediately.</p>
+<p class="li l1">Use only when instant refresh is required.</p>
+<p class="li l0"><b>10. Signals Use Cases</b></p>
+<p class="li l1">Best for UI state.</p>
+<p class="li l1">Examples:</p>
+<p class="li l1">loading = signal(false);</p>
+<p class="li l1">selectedUser = signal(null);</p>
+<p class="li l1">sidebarOpen = signal(false);</p>
+<p class="li l1">Update:</p>
+<p class="li l1">loading.set(true);</p>
+<p class="li l0">selectedUser.set(user);</p>
+<p class="li l0">sidebarOpen.update(v =&gt; !v);</p>
+<p class="li l0"><b>11. Signals vs RxJS</b></p>
+<p class="li l0"><b>RxJS</b></p>
+<p class="li l1">Best for:</p>
+<p class="li l1">HTTP calls</p>
+<p class="li l1">WebSockets</p>
+<p class="li l1">Event streams</p>
+<p class="li l1">Async workflows</p>
+<p class="li l0"><b>Signals</b></p>
+<p class="li l1">Best for:</p>
+<p class="li l1">Loading state</p>
+<p class="li l1">Selected row</p>
+<p class="li l1">Sidebar state</p>
+<p class="li l1">Form/UI state</p>
+<p class="li l1">Derived values</p>
+<p class="li l0"><b>12. Why Use OnPush If We Have Signals?</b></p>
+<p class="li l1">Interview Answer:</p>
+<p class="li l1">"Signals provide fine-grained reactivity, while OnPush prevents unnecessary component checks. Modern Angular applications commonly use both together for optimal performance."</p>
+<p class="li l0"><b>13. Key Interview Terms</b></p>
+<div class="table"><table><thead><tr><th> <b>Term</b></th><th><b>Meaning</b></th></tr></thead><tbody><tr><td>Mutable</td><td>Existing object modified</td></tr><tr><td>Immutable</td><td>New object created</td></tr><tr><td>Mutation</td><td>Changing same object/array</td></tr><tr><td>Reference Change</td><td>New object/array reference</td></tr><tr><td>Reactive</td><td>Automatically responds to changes</td></tr><tr><td>Observable</td><td>RxJS reactive stream</td></tr><tr><td>Signal</td><td>Angular reactive state primitive</td></tr><tr><td>Default CD</td><td>Checks many components</td></tr><tr><td>OnPush CD</td><td>Checks only when needed</td></tr></tbody></table></div>
+<p class="li l0"><b>Architect One-Line Summary</b></p>
+<p class="li l1">"OnPush improves performance by relying on reference changes instead of deep object comparison. Therefore immutable updates, Signals, and proper state management are preferred in modern Angular applications."</p>
+<h2 id="questions">Questions</h2>
+<p class="li l0">Q1: </p>
+<p class="li l1">Why cant signal here:</p>
+<p class="li l2">HTTP calls</p>
+<p class="li l2">WebSockets</p>
+<p class="li l2">Event streams</p>
+<p class="li l2">Async workflows</p>
+<p class="li l1">and why cant rxjs here:</p>
+<p class="li l2">Loading state</p>
+<p class="li l2">Selected row</p>
+<p class="li l2">Sidebar state</p>
+<p class="li l2">Form/UI state</p>
+<p class="li l2">Derived values</p>
+<p class="li l1">Answer:</p>
+<p class="li l2">Both is complimentary approach, not a competitor, But When we RXJS instead of signal, it becomes unnecessary </p>
+<p class="li l3">More code. More concepts. Less readable.</p>
+<p class="li l2">When we use signal instead rxjs for http we may miss </p>
+<p class="li l3">Retry, debounce, cancel previous request, etc</p>
+<p class="li l1"><b>Architect Mental Model</b></p>
+<p>Think of it this way:</p>
+<p class="li l1"><b>RxJS</b></p>
+<p>Best when dealing with:</p>
+<p class="li l1">Many events over time<br>↓<br>Streams</p>
+<p class="li l1">Examples:</p>
+<p class="li l2">HTTP chains </p>
+<p class="li l2">Search autocomplete </p>
+<p class="li l2">WebSockets </p>
+<p class="li l2">User typing </p>
+<p class="li l2">Scroll events </p>
+<p class="li l2">Real-time updates </p>
+<p class="li l1"><b>Signals</b></p>
+<p>Best when dealing with:</p>
+<p>Current state</p>
+<p class="li l1">Examples:</p>
+<p class="li l2">Loading = true/false </p>
+<p class="li l2">Selected User </p>
+<p class="li l2">Current Theme </p>
+<p class="li l2">Sidebar Open </p>
+<p class="li l2">Current Filter </p>
+<p class="li l2">Form Visibility</p>
+<figure><img loading="lazy" src="img/datewise/image113.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

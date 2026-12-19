@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular concepts to cover</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Plan</p>
+  <h1>Angular concepts to cover</h1>
+  <p class="lede">Checklist of Angular concepts, grouped by area.</p>
+</header>
+<p><b>1. Setup &amp; Tooling</b></p>
+<p class="li l0">Angular CLI commands</p>
+<p class="li l0">Project structure &amp; file anatomy</p>
+<p class="li l0">tsconfig &amp; strict mode</p>
+<p class="li l0">Angular versions &amp; Standalone Components</p>
+<p><b>2. TypeScript Fundamentals for Angular</b></p>
+<p class="li l0">Types, interfaces, generics</p>
+<p class="li l0">Classes &amp; decorators</p>
+<p class="li l0">Modules &amp; imports/exports</p>
+<p class="li l0">Async/await + Promises</p>
+<p class="li l0">ESNext features in Angular</p>
+<p><b>3. Components</b></p>
+<p class="li l0">Anatomy (@Component)</p>
+<p class="li l0">Template, styles, selector</p>
+<p class="li l0">Lifecycle hooks (ngOnInit, ngOnDestroy, etc.)</p>
+<p class="li l0">Component interaction</p>
+<p class="li l1">@Input, @Output</p>
+<p class="li l1">ViewChild &amp; ContentChild</p>
+<p class="li l1">Template reference variables</p>
+<p class="li l0">Smart vs Dumb components pattern</p>
+<p><b>4. Data Binding</b></p>
+<p class="li l0">Interpolation {{ }}</p>
+<p class="li l0">Property binding [prop]</p>
+<p class="li l0">Event binding (event)</p>
+<p class="li l0">Two-way binding [(ngModel)]</p>
+<p class="li l0">Binding expressions &amp; safe navigation ?.</p>
+<p><b>5. Directives</b></p>
+<p class="li l0">Structural (*ngIf, *ngFor, ngSwitch)</p>
+<p class="li l0">Attribute ([ngClass], [ngStyle])</p>
+<p class="li l0">Built-in vs Custom</p>
+<p class="li l0">Custom structural directives</p>
+<p><b>6. Pipes</b></p>
+<p class="li l0">Built-in (date, currency, json, async, etc.)</p>
+<p class="li l0">Parameterized pipes</p>
+<p class="li l0">Custom pipes</p>
+<p class="li l0">Pure vs Impure pipes</p>
+<p><b>7. Services &amp; Dependency Injection</b></p>
+<p class="li l0">Creating services (@Injectable)</p>
+<p class="li l0">DI hierarchy (root vs component scope)</p>
+<p class="li l0">Injection tokens</p>
+<p class="li l0">Optional &amp; multi-providers</p>
+<p><b>8. Routing &amp; Navigation</b></p>
+<p class="li l0">Router basics (RouterModule, routerLink, router-outlet)</p>
+<p class="li l0">Route parameters (:id)</p>
+<p class="li l0">Query parameters</p>
+<p class="li l0">Lazy loading (modules &amp; standalone)</p>
+<p class="li l0">Route Guards (CanActivate, CanDeactivate, Resolve)</p>
+<p class="li l0">Router events</p>
+<p><b>9. Forms</b></p>
+<p class="li l0">Template-driven forms</p>
+<p class="li l1">ngModel, validation, form reference</p>
+<p class="li l0">Reactive forms</p>
+<p class="li l1">FormControl, FormGroup, FormBuilder</p>
+<p class="li l1">Validators (built-in &amp; custom)</p>
+<p class="li l1">Async validators</p>
+<p class="li l0">Error handling &amp; displaying messages</p>
+<p class="li l0">Dynamic forms</p>
+<p><b>10. HTTP &amp; APIs</b></p>
+<p class="li l0">HttpClient basics (get, post, etc.)</p>
+<p class="li l0">Typing API responses</p>
+<p class="li l0">Observables &amp; subscriptions</p>
+<p class="li l0">Error handling (catchError)</p>
+<p class="li l0">Http Interceptors (Auth, Logging)</p>
+<p class="li l0">Retry, exponential backoff</p>
+<p class="li l0">File upload &amp; download</p>
+<p><b>11. RxJS in Angular</b></p>
+<p class="li l0">Observable vs Promise</p>
+<p class="li l0">Cold vs Hot observables</p>
+<p class="li l0">Subjects (Subject, BehaviorSubject, ReplaySubject)</p>
+<p class="li l0">Common operators: map, filter, switchMap, mergeMap, concatMap, debounceTime, takeUntil, etc.</p>
+<p class="li l0">Async pipe</p>
+<p class="li l0">Unsubscribing patterns</p>
+<p><b>12. State Management</b></p>
+<p class="li l0">Service-based state with BehaviorSubject</p>
+<p class="li l0">Local component state</p>
+<p class="li l0">Angular Signals (v17+)</p>
+<p class="li l0">NgRx basics (actions, reducers, selectors, effects)</p>
+<p class="li l0">Alternative libraries (Akita, NGXS)</p>
+<p><b>13. Change Detection</b></p>
+<p class="li l0">How Angular CD works</p>
+<p class="li l0">Zones &amp; Zone.js</p>
+<p class="li l0">ChangeDetectionStrategy (Default, OnPush)</p>
+<p class="li l0">trackBy in *ngFor</p>
+<p class="li l0">Detaching change detector</p>
+<p class="li l0">Zoneless Angular (future direction)</p>
+<p><b>14. Performance Optimization</b></p>
+<p class="li l0">Lazy loading &amp; preloading strategies</p>
+<p class="li l0">OnPush + immutability</p>
+<p class="li l0">trackBy usage</p>
+<p class="li l0">Async pipe vs manual subscribe</p>
+<p class="li l0">Caching with RxJS &amp; services</p>
+<p class="li l0">Tree-shaking &amp; bundle optimization</p>
+<p><b>15. Testing</b></p>
+<p class="li l0">Unit testing with Jasmine/Karma</p>
+<p class="li l0">Mocking services &amp; HttpTestingController</p>
+<p class="li l0">ComponentFixture &amp; TestBed</p>
+<p class="li l0">Testing directives &amp; pipes</p>
+<p class="li l0">E2E testing (Cypress, Playwright)</p>
+<p class="li l0">Jest as alternative to Karma</p>
+<p><b>16. UI &amp; Styling</b></p>
+<p class="li l0">Angular Material</p>
+<p class="li l0">PrimeNG</p>
+<p class="li l0">Tailwind CSS with Angular</p>
+<p class="li l0">Responsive design</p>
+<p class="li l0">Theme &amp; dark mode toggling</p>
+<p><b>17. Internationalization (i18n)</b></p>
+<p class="li l0">Angular i18n built-in support</p>
+<p class="li l0">Transloco / ngx-translate</p>
+<p class="li l0">Locale-specific pipes (currency, date)</p>
+<p><b>18. Accessibility (a11y)</b></p>
+<p class="li l0">ARIA roles</p>
+<p class="li l0">Keyboard navigation</p>
+<p class="li l0">Screen reader compatibility</p>
+<p class="li l0">Angular CDK a11y helpers</p>
+<p><b>19. Security</b></p>
+<p class="li l0">XSS &amp; sanitization (DomSanitizer)</p>
+<p class="li l0">CSRF protection</p>
+<p class="li l0">Route guards for auth</p>
+<p class="li l0">JWT authentication patterns</p>
+<p class="li l0">CORS considerations</p>
+<p><b>20. Build &amp; Deployment</b></p>
+<p class="li l0">Environments (environment.ts)</p>
+<p class="li l0">ng build configurations</p>
+<p class="li l0">Serving Angular with Nginx/Apache</p>
+<p class="li l0">CI/CD pipelines</p>
+<p class="li l0">Dockerizing Angular apps</p>
+<p class="li l0">Versioning &amp; semantic releases</p>
+<p><b>21. Advanced Angular</b></p>
+<p class="li l0">Angular Universal (SSR)</p>
+<p class="li l0">Progressive Web Apps (PWA)</p>
+<p class="li l0">Microfrontends (Webpack Module Federation)</p>
+<p class="li l0">Monorepos (Nx)</p>
+<p class="li l0">Custom schematics</p>
+<p class="li l0">Hybrid apps (Capacitor, Ionic)</p>
+<p><b>22. Best Practices &amp; Patterns</b></p>
+<p class="li l0">Feature-based folder structure</p>
+<p class="li l0">Smart vs dumb components</p>
+<p class="li l0">Use interfaces for API models</p>
+<p class="li l0">Keep business logic in services, not components</p>
+<p class="li l0">DRY with directives &amp; pipes</p>
+<p class="li l0">Avoid memory leaks (unsubscribe properly)</p>
+<p><b>JavaScript subset Angular expects</b></p>
+<p class="li l0"><b>Variables &amp; Scope</b></p>
+<p class="li l1">let, const</p>
+<p class="li l1">Block vs function scope</p>
+<p class="li l0"><b>Data Types &amp; Structures</b></p>
+<p class="li l1">Primitives: string, number, boolean, null, undefined, bigint, symbol</p>
+<p class="li l1">Objects {}, Arrays []</p>
+<p class="li l1">Maps/Sets (basic use)</p>
+<p class="li l1">JSON (JSON.parse, JSON.stringify)</p>
+<p class="li l0"><b>Operators</b></p>
+<p class="li l1">Strict equality ===, inequality !==</p>
+<p class="li l1">Logical &amp;&amp;, ||, !</p>
+<p class="li l1">Nullish coalescing ??</p>
+<p class="li l1">Optional chaining ?.</p>
+<p class="li l1">Spread/Rest ...</p>
+<p class="li l1">Destructuring (object, array, nested)</p>
+<p class="li l1">Ternary cond ? a : b</p>
+<p class="li l0"><b>Control Flow</b></p>
+<p class="li l1">if/else, switch</p>
+<p class="li l1">Loops: for, for…of, while</p>
+<p class="li l1">Early return, guard clauses</p>
+<p class="li l0"><b>Functions</b></p>
+<p class="li l1">Declarations, expressions</p>
+<p class="li l1">Arrow functions</p>
+<p class="li l1">Default &amp; rest parameters</p>
+<p class="li l1">Higher-order array ops: map, filter, reduce, find, some, every, flatMap</p>
+<p class="li l0"><b>Classes (ES)</b></p>
+<p class="li l1">Class syntax, extends, super</p>
+<p class="li l1">Static members</p>
+<p class="li l0"><b>Async &amp; Concurrency</b></p>
+<p class="li l1">Promises: .then/.catch/.finally</p>
+<p class="li l1">async/await</p>
+<p class="li l1">Promise.all, Promise.race, Promise.allSettled</p>
+<p class="li l0"><b>Modules (ESM)</b></p>
+<p class="li l1">import/export (named, default, namespace)</p>
+<p class="li l0"><b>Browser Basics (light)</b></p>
+<p class="li l1">Timers: setTimeout, setInterval</p>
+<p class="li l1">Fetch conceptually (Promise-based), though Angular uses HttpClient</p>
+<p><b>TypeScript subset Angular relies on</b></p>
+<p class="li l0"><b>Core Type System</b></p>
+<p class="li l1">string, number, boolean, null, undefined, void</p>
+<p class="li l1"><b>any</b> (escape hatch), <b>unknown</b> (safe alternative), never</p>
+<p class="li l1">Arrays T[], Array&lt;T&gt;</p>
+<p class="li l1">Tuples [T1, T2]</p>
+<p class="li l1">Union A | B, Intersection A &amp; B</p>
+<p class="li l1">Literal types ('success' | 'error', numeric literals)</p>
+<p class="li l1">Enums (string, numeric)</p>
+<p class="li l0"><b>Functions &amp; Typing</b></p>
+<p class="li l1">Typed params &amp; returns</p>
+<p class="li l1">Function types (a: A) =&gt; B</p>
+<p class="li l1">Overloads (signature list + impl)</p>
+<p class="li l1">this parameter typing</p>
+<p class="li l0"><b>Objects &amp; Contracts</b></p>
+<p class="li l1">interface (extend, optional ?, readonly)</p>
+<p class="li l1">type alias</p>
+<p class="li l1">Index signatures [key: string]: T</p>
+<p class="li l1">Structural typing (duck typing)</p>
+<p class="li l0"><b>Generics</b></p>
+<p class="li l1">Generic functions/classes/interfaces &lt;T&gt;</p>
+<p class="li l1">Constraints &lt;T extends U&gt;</p>
+<p class="li l1">Default generic params &lt;T = Default&gt;</p>
+<p class="li l0"><b>Narrowing &amp; Guards</b></p>
+<p class="li l1">typeof, instanceof, in</p>
+<p class="li l1">Equality narrowing</p>
+<p class="li l1">Control-flow analysis</p>
+<p class="li l1">User-defined type guards arg is Type</p>
+<p class="li l1">Assertion functions asserts condition</p>
+<p class="li l0"><b>Assertions &amp; Non-null</b></p>
+<p class="li l1">Type assertions as Type</p>
+<p class="li l1">Non-null assertion value!</p>
+<p class="li l1">Definite assignment prop!: Type</p>
+<p class="li l0"><b>Utility &amp; Advanced Types</b></p>
+<p class="li l1">Partial, Required, Readonly, Pick, Omit, Record, Exclude, Extract, NonNullable, ReturnType, Parameters</p>
+<p class="li l1">Indexed access T[K]</p>
+<p class="li l1">keyof, typeof (type space)</p>
+<p class="li l1">Mapped types { [K in Keys]: T }</p>
+<p class="li l1">Conditional types T extends U ? X : Y</p>
+<p class="li l1">Template literal types</p>
+<p class="li l1">infer (in conditional types)</p>
+<p class="li l1">satisfies operator</p>
+<p class="li l0"><b>Classes (TS Enhancements)</b></p>
+<p class="li l1">Access modifiers: public, private, protected</p>
+<p class="li l1">readonly</p>
+<p class="li l1">Parameter properties constructor(private svc: Svc)</p>
+<p class="li l1">Getters/Setters with types</p>
+<p class="li l0"><b>Modules &amp; Imports (TS)</b></p>
+<p class="li l1">Type-only imports/exports import type { T }</p>
+<p class="li l1">Path aliases (tsconfig paths)</p>
+<p class="li l0"><b>Decorators (Angular usage)</b></p>
+<p class="li l1">Class: @Component, @Directive, @Pipe, @Injectable, @NgModule (legacy)</p>
+<p class="li l1">Member: @Input, @Output, @ViewChild, @ViewChildren, @ContentChild, @HostBinding, @HostListener, @Inject, @Optional, @Self, @SkipSelf</p>
+<p class="li l0"><b>Strictness &amp; Config (tsconfig)</b></p>
+<p class="li l1">strict, noImplicitAny, strictNullChecks</p>
+<p class="li l1">noUncheckedIndexedAccess, exactOptionalPropertyTypes</p>
+<p class="li l1">useDefineForClassFields, target, module, moduleResolution</p>
+<p><b>RxJS (required for Angular)</b></p>
+<p class="li l0"><b>Primitives</b></p>
+<p class="li l1">Observable&lt;T&gt;, Subscription</p>
+<p class="li l1">Subjects: Subject, BehaviorSubject, ReplaySubject, AsyncSubject</p>
+<p class="li l0"><b>Creation</b></p>
+<p class="li l1">of, from, interval, timer, fromEvent, throwError, defer</p>
+<p class="li l0"><b>Transformation</b></p>
+<p class="li l1">map, pluck, scan</p>
+<p class="li l0"><b>Filtering</b></p>
+<p class="li l1">filter, take, takeUntil, skip, distinctUntilChanged, debounceTime, throttleTime</p>
+<p class="li l0"><b>Flattening</b></p>
+<p class="li l1">switchMap, mergeMap, concatMap, exhaustMap</p>
+<p class="li l0"><b>Combination</b></p>
+<p class="li l1">combineLatest, withLatestFrom, forkJoin, merge, concat</p>
+<p class="li l0"><b>Error/Completion</b></p>
+<p class="li l1">catchError, retry, retryWhen, finalize</p>
+<p class="li l0"><b>Utilities</b></p>
+<p class="li l1">tap, shareReplay, startWith</p>
+<p class="li l0"><b>Angular Patterns</b></p>
+<p class="li l1">async pipe (template)</p>
+<p class="li l1">takeUntil(destroy$) unsubscribe pattern</p>
+<p><b>Angular-specific TS patterns to know</b></p>
+<p class="li l0"><b>HttpClient Typing</b></p>
+<p class="li l1">http.get&lt;T&gt;(), post&lt;T&gt;()</p>
+<p class="li l0"><b>Strongly-typed Inputs/Outputs</b></p>
+<p class="li l1">@Input() model: Model</p>
+<p class="li l1">@Output() changed = new EventEmitter&lt;Payload&gt;()</p>
+<p class="li l0"><b>Forms Typing</b></p>
+<p class="li l1">Reactive forms with typed controls (Angular v14+ typed forms)</p>
+<p class="li l0"><b>DI &amp; Tokens</b></p>
+<p class="li l1">InjectionToken&lt;T&gt;</p>
+<p class="li l1">Provider typings (useClass, useValue, useFactory)</p>
+<p class="li l0"><b>Guards/Resolvers/Interceptors</b></p>
+<p class="li l1">Method signatures + generic types</p>
+<p class="li l0"><b>Change Detection Hints</b></p>
+<p class="li l1">Immutable patterns, trackBy types</p>
+<p><b>Minimal JS/TS for Testing (Angular)</b></p>
+<p class="li l0"><b>Unit (Jest/Karma)</b></p>
+<p class="li l1">Test function types, async tests (async/await)</p>
+<p class="li l1">Spies/mocks typings</p>
+<p class="li l0"><b>Marbles/RxJS Testing</b></p>
+<p class="li l1">TestScheduler basics (types)</p>
+<p><b>Tooling you’ll touch (type-relevant)</b></p>
+<p class="li l0"><b>ESLint + @typescript-eslint</b> (rules for any, explicit-function-return-type, etc.)</p>
+<p class="li l0"><b>Prettier</b> (formatting; type-safe configs)</p>
+<p class="li l0"><b>ts-node / ts-jest</b> (TypeScript in tests)</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

@@ -51,6 +51,10 @@ export const routes: Routes = [
         (m) => m.BEST_PRACTICES_ROUTES,
       ),
   },
+  {
+    path: 'notes',
+    loadChildren: () => import('./features/22-notes/notes.routes').then((m) => m.NOTES_ROUTES),
+  },
   // Local-only modules (empty unless built with the `local` configuration).
   ...LOCAL_ROUTES,
 

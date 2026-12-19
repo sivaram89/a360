@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular: component basics &amp; RxJS</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">TypeScript notes · 2026</p>
+  <h1>Angular: component basics &amp; RxJS</h1>
+  <p class="lede">Component basics, styling, imports, and first RxJS notes.</p>
+  <nav class="toc"><a href="#component">Component</a><a href="#rxjs">RXJS</a></nav>
+</header>
+<h2 id="component">Component </h2>
+<h3 id="component-basics">Component Basics</h3>
+<p class="li l0">Showing: template: `&lt;profile-photo /&gt;`,</p>
+<p class="li l0">What is Host element:</p>
+<p class="li l1">Angular creates an instance of the component for every matching HTML element it encounters. The DOM element that matches a component's selector is referred to as that component's <b>host element</b>. The contents of a component's template are rendered inside its host element</p>
+<h3 id="styling">Styling</h3>
+<p class="li l1"><b>scoped by default</b> (Emulated)</p>
+<p class="li l2">Styles apply <b>only inside that component</b> </p>
+<p class="li l2">Not global (like normal CSS)</p>
+<p class="li l1">Default: ViewEncapsulation.Emulated</p>
+<p class="li l2">Angular adds hidden attributes like &lt;img _ngcontent-abc /&gt;</p>
+<p class="li l3">Styles don’t leak out, other components don’t get affected </p>
+<p class="li l1">::ng-deep</p>
+<p class="li l2">T</p>
+<p class="li l2">Overusing :</p>
+<p class="li l3">Breaks encapsulation </p>
+<p class="li l3">Hard to maintain</p>
+<p class="li l2">Fix:</p>
+<p class="li l3">Use global stylesheet if needed</p>
+<p class="li l1">Questions: </p>
+<p class="li l2"><b>How does Emulated work?</b></p>
+<p class="li l3">Adds unique attributes to DOM and CSS selectors.	</p>
+<p class="li l2"><b>When would you use ViewEncapsulation.None?</b></p>
+<p class="li l3">For global styling like themes or shared styles</p>
+<p class="li l1">:host:</p>
+<p class="li l2">Why needed?</p>
+<p class="li l3">Styles are scoped. So normal CSS <b>cannot reach parent element</b></p>
+<p class="li l1"><b>Handle ngprime style</b></p>
+<p class="li l2"><b>Problem:</b></p>
+<p class="li l2"><b>Ways:</b></p>
+<p class="li l3">1) from global style</p>
+<p class="li l3">2) using ng-deep</p>
+<p class="li l3">3) using ngprime provided variables </p>
+<h3 id="imports">Imports</h3>
+<h3 id="test">test</h3>
+<p class="li l0">Data Binding</p>
+<p class="li l0">Component Communication</p>
+<p class="li l0">Lifecycle Hooks</p>
+<p class="li l0">Change Detection</p>
+<p class="li l0">Dependency Injection</p>
+<p class="li l0">Templates</p>
+<p class="li l0">Styling &amp; Encapsulation</p>
+<h2 id="rxjs">RXJS</h2>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

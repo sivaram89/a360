@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular setup &amp; Docker</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes</p>
+  <h1>Angular setup &amp; Docker</h1>
+  <p class="lede">Project setup notes, and Docker with PostgreSQL.</p>
+  <nav class="toc"><a href="#angular-setup">Angular Setup</a><a href="#docker">DOCKER</a></nav>
+</header>
+<h2 id="angular-setup">Angular Setup</h2>
+<p class="li l0">CLI</p>
+<p class="li l1">CSS or Tailwind </p>
+<p class="li l1">SSR &amp; SSG: </p>
+<p class="li l2">Build page at server side and send to browser. Good for ecommerce sites but for login portal kind of admin it is not useful. And it is useful for SEO also</p>
+<p class="li l2">If we enable it what happens?</p>
+<p class="li l3">Vv Build becomes more complex. By adding ssr related packages</p>
+<p class="li l3">Vv Some browser APIs break on server:</p>
+<p class="li l5">TypeScript</p>
+<p class="li l5">window</p>
+<p class="li l5">document</p>
+<p class="li l5">localStorage</p>
+<p class="li l5">sessionStorage</p>
+<p class="li l4">Because server doesn't have browser objects.</p>
+<p class="li l4">Example : localStorage.getItem('token') – fais at SSR </p>
+<p class="li l2"><b>SSR is only useful</b></p>
+<p class="li l3"><b>SEO &amp; Public websites </b></p>
+<p class="li l1">AI tool configure:</p>
+<p class="li l2">Vv Angular AI configuration adds tool-specific instruction files (Copilot, Cursor, Claude, etc.) so AI-generated code follows Angular best practices like Signals, standalone components, and style guidelines</p>
+<p class="li l0">Folder, file structure – Plan</p>
+<h2 id="docker">DOCKER</h2>
+<h3 id="docker-with-postgres">Docker with postgres:</h3>
+<p class="li l1">Understanding postgres and docker:</p>
+<p class="li l2"><b>Docker + PostgreSQL + pgAdmin (5-line Notes)</b></p>
+<p class="li l2">pgAdmin is only a <b>client tool</b>, not the actual database server.</p>
+<p class="li l2">PostgreSQL is running inside the Docker container <b>postgres_app</b>.</p>
+<p class="li l2">Docker configuration is usually defined in a <b>docker-compose.yml</b> file.</p>
+<p class="li l2">Port mapping 5435:5432 means localhost:5435 → PostgreSQL container:5432.</p>
+<p class="li l2">Flow: <b>pgAdmin → localhost:5435 → Docker → postgres_app → PostgreSQL Database</b>.</p>
+<p class="li l1">docker run vs compose up</p>
+<p class="li l2"><b>docker run</b> = start one container directly from an image. </p>
+<p class="li l2"><b>docker compose up</b> = start containers defined in docker-compose.yml.</p>
+<p class="li l1">What happens when Docker starts</p>
+<p class="li l2">Docker Engine starts. </p>
+<p class="li l2">Docker reads container definitions/configuration. </p>
+<p class="li l2">Containers marked for startup are launched. </p>
+<p class="li l2">PostgreSQL process starts inside postgres_app. </p>
+<p class="li l2">Port mapping 5435 → 5432 becomes active, allowing pgAdmin to connect</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

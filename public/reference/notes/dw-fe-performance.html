@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-end performance</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes</p>
+  <h1>Front-end performance</h1>
+  <p class="lede">Performance notes.</p>
+</header>
+<h2 id="performance">Performance</h2>
+<p class="li l0">console.time, timend, etc	perfomance 		</p>
+<p class="li l0">LCP, CLS, INP, Interaction, Layout shift score	</p>
+<p><b>Frontend Performance Roadmap</b></p>
+<p><b>1. Core Web Vitals &amp; Metrics</b></p>
+<p class="li l0"><b>LCP (Largest Contentful Paint)</b> → Optimize images, preload critical assets, reduce render-blocking CSS/JS.</p>
+<p class="li l0"><b>FID (First Input Delay)</b> → Break up long tasks, minimize JS execution, use Web Workers.</p>
+<p class="li l0"><b>CLS (Cumulative Layout Shift)</b> → Reserve space for media, avoid layout shifts, preload fonts.</p>
+<p class="li l0"><b>TTI (Time to Interactive)</b> → Reduce bundle size, defer non-critical scripts.</p>
+<p class="li l0"><b>TBT (Total Blocking Time)</b> → Split heavy JS tasks, async operations.</p>
+<p><b>2. Rendering &amp; UI Performance</b></p>
+<p class="li l0"><b>DOM Efficiency</b> → Batch updates, avoid forced reflows.</p>
+<p class="li l0"><b>Virtualization</b> → Render only visible items in large lists.</p>
+<p class="li l0"><b>Animations</b> → Use CSS transitions, GPU-friendly properties (transform, opacity).</p>
+<p class="li l0"><b>Fonts</b> → Use font-display: swap, preload critical fonts.</p>
+<p class="li l0"><b>Reflows/Repaints</b> → Minimize layout thrashing, avoid unnecessary style recalculations.</p>
+<p><b>3. Asset &amp; Network Optimization</b></p>
+<p class="li l0"><b>Bundling &amp; Minification</b> → Smaller payloads.</p>
+<p class="li l0"><b>Code Splitting</b> → Route-based or component-level splitting.</p>
+<p class="li l0"><b>Lazy Loading</b> → Defer non-critical images, modules, scripts.</p>
+<p class="li l0"><b>Caching</b> → HTTP cache headers, service workers, CDN.</p>
+<p class="li l0"><b>Compression</b> → Gzip/Brotli for text, WebP/AVIF for images.</p>
+<p class="li l0"><b>Preloading/Prefetching</b> → Critical resources upfront, anticipate future navigation.</p>
+<p><b>4. JavaScript Execution</b></p>
+<p class="li l0"><b>Reduce bundle size</b> → Tree-shaking, remove dead code.</p>
+<p class="li l0"><b>Async/Await handling</b> → Proper error handling, avoid blocking.</p>
+<p class="li l0"><b>Web Workers</b> → Offload heavy computations.</p>
+<p class="li l0"><b>Debounce/Throttle</b> → For scroll, resize, input events.</p>
+<p class="li l0"><b>Memory Management</b> → Avoid leaks (clear intervals, unsubscribe observables).</p>
+<p><b>5. CSS &amp; Styling Performance</b></p>
+<p class="li l0"><b>Critical CSS</b> → Inline above-the-fold styles.</p>
+<p class="li l0"><b>Minify &amp; compress CSS</b> → Reduce payload.</p>
+<p class="li l0"><b>Efficient selectors</b> → Keep CSS simple.</p>
+<p class="li l0"><b>GPU acceleration</b> → transform: translateZ(0) for smooth animations.</p>
+<p class="li l0"><b>Component-level styles</b> → Scope styles to reduce global bloat.</p>
+<p><b>6. Framework-Specific Optimizations</b></p>
+<p class="li l0"><b>Angular</b>: OnPush change detection, trackBy in *ngFor, lazy load modules, AsyncPipe.</p>
+<p class="li l0"><b>React</b>: Memoization (React.memo, useMemo), avoid unnecessary re-renders, Suspense/lazy loading.</p>
+<p class="li l0"><b>Vue</b>: Computed properties, lazy components, keep-alive caching.</p>
+<p><b>7. Stability &amp; Resilience</b></p>
+<p class="li l0"><b>Error Handling</b> → Catch, log, rethrow, recover.</p>
+<p class="li l0"><b>Graceful Degradation</b> → Fallbacks for slow networks.</p>
+<p class="li l0"><b>Progressive Enhancement</b> → Core features first, advanced features later.</p>
+<p class="li l0"><b>Monitoring</b> → Use tools like Lighthouse, WebPageTest, Sentry.</p>
+<p><b>🧠 Architect’s Learning Path</b></p>
+<p class="li l0"><b>Start with Metrics</b> → Learn Web Vitals (LCP, FID, CLS).</p>
+<p class="li l0"><b>Move to Rendering/UI</b> → DOM, animations, virtualization.</p>
+<p class="li l0"><b>Dive into Assets/Network</b> → Bundling, caching, compression.</p>
+<p class="li l0"><b>Master JS Execution</b> → Async, workers, memory management.</p>
+<p class="li l0"><b>Explore CSS Performance</b> → Critical CSS, GPU acceleration.</p>
+<p class="li l0"><b>Framework-Specific</b> → Angular/React/Vue optimizations.</p>
+<p class="li l0"><b>Resilience</b> → Error handling, monitoring, graceful degradation.</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

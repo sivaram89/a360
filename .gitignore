@@ -53,3 +53,5 @@ tools/report.json
 /src/app/local/local.private.ts
 /src/app/features/19-projects/
 /public/reference/projects/
+/public/reference/notes/img/
+/tools/notes.local.json

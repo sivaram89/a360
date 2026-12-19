@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular: RxJS</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes · Angular</p>
+  <h1>Angular: RxJS</h1>
+  <p class="lede">Core concepts, hot vs cold, semantics.</p>
+  <nav class="toc"><a href="#intro">Intro</a><a href="#core-concepts">Core concepts</a><a href="#overall">Overall</a><a href="#semantics">Semantics</a></nav>
+</header>
+<h2 id="intro">Intro</h2>
+<p>Why RXJS made</p>
+<p class="li l1">RxJS didn't make impossible things possible.</p>
+<p class="li l1">RxJS made complex async code composable.</p>
+<p class="li l1">Without RxJS:</p>
+<p class="li l2">Handle events manually.</p>
+<p class="li l1">With RxJS:</p>
+<p class="li l2">    Treat events as data and transform the</p>
+<p class="li l1">Example: Search Autocomplete</p>
+<p class="li l0">Summary:</p>
+<figure><img loading="lazy" src="img/datewise/image114.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">What is rxjs:</p>
+<p class="li l1"><b>RxJS (Reactive Extensions for JavaScript)</b> is a library for composing asynchronous and event-based programs using observable sequences.</p>
+<p class="li l1">It provides powerful operators to handle events, AJAX requests, WebSockets, and more in a declarative way.</p>
+<p class="li l0">Promise vs RXJS:</p>
+<figure><img loading="lazy" src="img/datewise/image115.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Why RXJS</p>
+<p class="li l1">Handles <b>complex async flows</b> (e.g., user input, API calls, real-time updates).</p>
+<p class="li l1">Provides <b>declarative composition</b> of events and data streams.</p>
+<p class="li l1">Simplifies <b>error handling</b> and <b>retry logic</b>.</p>
+<p class="li l1">Enables <b>cleaner, more maintainable code</b> for asynchronous tasks.</p>
+<p class="li l0">Common Operators</p>
+<figure><img loading="lazy" src="img/datewise/image116.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h2 id="core-concepts">Core concepts</h2>
+<p class="li l0"><b>Reactive Programming</b>: A paradigm focused on asynchronous data streams.</p>
+<p class="li l0"><b>Observables</b>: Represent data streams that can emit values over time.</p>
+<p class="li l0"><b>Observers</b>: Consumers that subscribe to observables to react to emitted values.</p>
+<p class="li l0"><b>Subscriptions</b>: Handle the execution of observables and allow cancellation.</p>
+<p class="li l0"><b>Operators</b>: Functions that transform, filter, or combine streams.</p>
+<h2 id="overall">Overall:</h2>
+<p>Yes. For <b>future revision notes</b>, I'd compress it much more.</p>
+<p>Think of this as a <b>2-3 page Angular Architect RxJS Cheat Sheet</b>.</p>
+<p><b>RXJS FOUNDATION</b></p>
+<p><b>Q: What problem does RxJS solve?</b></p>
+<p><b>Without RxJS</b></p>
+<p>Can handle async/events using:</p>
+<p>addEventListener()</p>
+<p>Promise</p>
+<p>setTimeout()</p>
+<p>WebSocket.onmessage()</p>
+<p>But becomes manual for:</p>
+<p>Filtering</p>
+<p>Combining</p>
+<p>Cancelling</p>
+<p>Retrying</p>
+<p>Debouncing</p>
+<p>State propagation</p>
+<p><b>With RxJS</b></p>
+<p>Everything becomes:</p>
+<p>Observable Stream</p>
+<p>Apply operators:</p>
+<p>map</p>
+<p>filter</p>
+<p>switchMap</p>
+<p>debounce</p>
+<p>retry</p>
+<p>combineLatest</p>
+<p><b>Q: What is a Stream?</b></p>
+<p>A sequence of values/events over time.</p>
+<p>Examples:</p>
+<p>Click Click Click</p>
+<p>k</p>
+<p>ku</p>
+<p>kum</p>
+<p>kuma</p>
+<p>kumar</p>
+<p>Message1</p>
+<p>Message2</p>
+<p>Message3</p>
+<p><b>Q: Without RxJS can't we handle streams?</b></p>
+<p>YES.</p>
+<p>Example:</p>
+<p>addEventListener('click')</p>
+<p>But RxJS provides:</p>
+<p>Common API</p>
+<p>Composition</p>
+<p>Cancellation</p>
+<p>Transformation</p>
+<p><b>REACTIVE PROGRAMMING</b></p>
+<p><b>Q: What is Reactive Programming?</b></p>
+<p>Instead of:</p>
+<p>Update A manually</p>
+<p>Update B manually</p>
+<p>Update C manually</p>
+<p>Declare relationships.</p>
+<p>A changes</p>
+<p> ↓</p>
+<p>B updates</p>
+<p> ↓</p>
+<p>C updates</p>
+<p>Changes automatically propagate.</p>
+<p>Think:</p>
+<p>Data Flow</p>
+<p>instead of</p>
+<p>Manual Updates</p>
+<p><b>Angular Context</b></p>
+<p>Signals:</p>
+<p>count()</p>
+<p>Computed:</p>
+<p>total()</p>
+<p>Observable:</p>
+<p>data$</p>
+<p>All are reactive.</p>
+<p><b>ASYNC EVOLUTION</b></p>
+<p>Callback</p>
+<p> ↓</p>
+<p>Promise</p>
+<p> ↓</p>
+<p>Async/Await</p>
+<p> ↓</p>
+<p>RxJS</p>
+<p>Promise:</p>
+<p>One future value</p>
+<p>RxJS:</p>
+<p>Many future values</p>
+<p><b>RXJS CORE IDEA</b></p>
+<p><b>Q: Biggest RxJS Concept?</b></p>
+<p>Everything = Stream</p>
+<p>Examples:</p>
+<p>HTTP</p>
+<p>Event</p>
+<p>WebSocket</p>
+<p>Promise</p>
+<p>Timer</p>
+<p>converted into:</p>
+<p>Observable</p>
+<p><b>CREATION OPERATORS</b></p>
+<p><b>of()</b></p>
+<p>Create stream from known values.</p>
+<p>of(1,2,3)</p>
+<p><b>from()</b></p>
+<p>Create stream from:</p>
+<p>Array</p>
+<p>Promise</p>
+<p>Iterable</p>
+<p><b>interval()</b></p>
+<p>interval(1000)</p>
+<p>Output:</p>
+<p>0 1 2 3...</p>
+<p><b>fromEvent()</b></p>
+<p>Converts browser events into Observable.</p>
+<p>fromEvent(btn,'click')</p>
+<p><b>EVENT ALREADY STREAM?</b></p>
+<p><b>Q: Event is already a stream. Why fromEvent()?</b></p>
+<p>Correct.</p>
+<p>Events are already streams conceptually.</p>
+<p>fromEvent converts event source into:</p>
+<p>Observable Stream</p>
+<p>so RxJS operators can work.</p>
+<p><b>Q: Why Not Just EventListener?</b></p>
+<p>Simple use:</p>
+<p>addEventListener()</p>
+<p>Complex use:</p>
+<p>debounce</p>
+<p>throttle</p>
+<p>retry</p>
+<p>combine</p>
+<p>cancel</p>
+<p>transform</p>
+<p>RxJS wins.</p>
+<p><b>COMPOSITION</b></p>
+<p><b>Q: What is Composition?</b></p>
+<p>Building pipelines.</p>
+<p>Click Stream</p>
+<p>      ↓</p>
+<p>filter</p>
+<p>      ↓</p>
+<p>map</p>
+<p>      ↓</p>
+<p>debounce</p>
+<p>      ↓</p>
+<p>Result</p>
+<p><b>PURITY</b></p>
+<p><b>Pure Function</b></p>
+<p>Rules:</p>
+<p>Same Input → Same Output</p>
+<p>No Side Effects</p>
+<p>Example:</p>
+<p>x =&gt; x + 1</p>
+<p><b>Impure</b></p>
+<p>let count = 0;</p>
+<p>++count</p>
+<p>External state modified.</p>
+<p><b>RxJS Version</b></p>
+<p>scan(count =&gt; count + 1, 0)</p>
+<p>State travels inside stream.</p>
+<p><b>Mental Model</b></p>
+<p>Bad:</p>
+<p>Global Mutable State</p>
+<p>Good:</p>
+<p>State flows through pipeline</p>
+<p><b>OBSERVABLE TERMS</b></p>
+<p><b>Observable</b></p>
+<p>Producer</p>
+<p>Produces values.</p>
+<p><b>Observer</b></p>
+<p>Consumer</p>
+<p>Receives values.</p>
+<p><b>subscribe()</b></p>
+<p>Start listening</p>
+<p><b>Observable vs Subscribable</b></p>
+<p>Practically:</p>
+<p>Observable =</p>
+<p>Subscribable Stream</p>
+<p>because it supports:</p>
+<p>.subscribe()</p>
+<p><b>OF VS FROMEVENT</b></p>
+<p><b>of()</b></p>
+<p>Known values already exist.</p>
+<p>of(1,2,3)</p>
+<p><b>fromEvent()</b></p>
+<p>Values arrive in future.</p>
+<p>fromEvent(...)</p>
+<p><b>PROMISE VS RXJS</b></p>
+<p><b>Use Promise</b></p>
+<p>Single result.</p>
+<p>Login</p>
+<p>Save</p>
+<p>Load Config</p>
+<p>Read File</p>
+<p>await getUser()</p>
+<p><b>Use RxJS</b></p>
+<p>Stream of values.</p>
+<p>Typing</p>
+<p>WebSocket</p>
+<p>Realtime Updates</p>
+<p>Polling</p>
+<p>Events</p>
+<p><b>COMPLETE vs UNSUBSCRIBE vs FINALIZE</b></p>
+<p><b>next()</b></p>
+<p>Got a value</p>
+<p><b>complete()</b></p>
+<p>No more values ever</p>
+<p><b>unsubscribe()</b></p>
+<p>I don't want values anymore</p>
+<p><b>finalize()</b></p>
+<p>Runs on:</p>
+<p>Complete</p>
+<p>Error</p>
+<p>Unsubscribe</p>
+<p>Best place for cleanup.</p>
+<p><b>subject.complete()</b></p>
+<p>Producer action.</p>
+<p>Close stream</p>
+<p><b>complete:()=&gt;{}</b></p>
+<p>Consumer callback.</p>
+<p>Notify when stream closes</p>
+<p><b>Does complete callback run on error?</b></p>
+<p>NO.</p>
+<p>Success -&gt; complete</p>
+<p>Error -&gt; error</p>
+<p><b>HOT vs COLD</b></p>
+<p><b>Cold</b></p>
+<p>Starts on subscribe.</p>
+<p>Examples:</p>
+<p>http.get()</p>
+<p>of()</p>
+<p>from()</p>
+<p>interval()</p>
+<p>timer()</p>
+<p><b>Hot</b></p>
+<p>Already running.</p>
+<p>Examples:</p>
+<p>Subject</p>
+<p>BehaviorSubject</p>
+<p>fromEvent()</p>
+<p>WebSocket</p>
+<p><b>EASY MEMORY</b></p>
+<p>Cold:</p>
+<p>Netflix</p>
+<p>Press Play → Starts</p>
+<p>Hot:</p>
+<p>Live Cricket Match</p>
+<p>Already Running</p>
+<p><b>UNICAST vs MULTICAST</b></p>
+<p><b>Unicast</b></p>
+<p>One producer</p>
+<p>Per subscriber</p>
+<p>Example:</p>
+<p>http.get()</p>
+<p>Subscriber A:</p>
+<p>API Call</p>
+<p>Subscriber B:</p>
+<p>API Call</p>
+<p><b>Multicast</b></p>
+<p>One producer</p>
+<p>Shared by all</p>
+<p>Examples:</p>
+<p>Subject</p>
+<p>BehaviorSubject</p>
+<p>WebSocket</p>
+<p><b>HOT OBSERVABLE PITFALLS</b></p>
+<p><b>1. Missing Old Data</b></p>
+<p>Late subscriber misses previous values.</p>
+<p><b>2. Memory Leaks</b></p>
+<p>Forgot unsubscribe.</p>
+<p><b>3. Duplicate Subscriptions</b></p>
+<p>Multiple handlers receive same event.</p>
+<p><b>4. Multiple WebSockets</b></p>
+<p>Accidentally creating many connections.</p>
+<p><b>LIVE DASHBOARD</b></p>
+<p>Why Hot?</p>
+<p>Server continuously sends updates.</p>
+<p>Examples:</p>
+<p>Price Update</p>
+<p>Item Update</p>
+<p>Session Update</p>
+<p>Producer exists independently of subscribers.</p>
+<p>Hence:</p>
+<p>Hot + Multicast</p>
+<p><b>BEHAVIORSUBJECT</b></p>
+<p><b>Purpose</b></p>
+<p>Hot stream + remember latest value.</p>
+<p>new BehaviorSubject(initialValue)</p>
+<p>New subscriber immediately gets current value.</p>
+<p><b>Use Cases</b></p>
+<p>Current User</p>
+<p>Theme</p>
+<p>Selected Item</p>
+<p>Current Price</p>
+<p>Items List</p>
+<p>Sidebar State</p>
+<p><b>SHAREREPLAY(1)</b></p>
+<p><b>Purpose</b></p>
+<p>Share execution</p>
+<p>+</p>
+<p>Cache latest value</p>
+<p>Without:</p>
+<p>Header -&gt; API</p>
+<p>Sidebar -&gt; API</p>
+<p>Profile -&gt; API</p>
+<p>With:</p>
+<p>shareReplay(1)</p>
+<p>One API Call</p>
+<p>Shared Result</p>
+<p><b>What Does 1 Mean?</b></p>
+<p>Remember latest value</p>
+<p>for future subscribers.</p>
+<p><b>BEHAVIORSUBJECT vs SHAREREPLAY(1)</b></p>
+<p><b>BehaviorSubject</b></p>
+<p>You own state.</p>
+<p>subject.next(...)</p>
+<p>Examples:</p>
+<p>Selected User</p>
+<p>Current Theme</p>
+<p>Loading</p>
+<p>Price</p>
+<p><b>shareReplay(1)</b></p>
+<p>You don't own data.</p>
+<p>Usually:</p>
+<p>http.get(...)</p>
+<p>Examples:</p>
+<p>Current User API</p>
+<p>Permissions</p>
+<p>Config</p>
+<p>Feature Flags</p>
+<p><b>CAN HTTP USE BEHAVIORSUBJECT?</b></p>
+<p>YES.</p>
+<p>http.get(...)</p>
+<p>.subscribe(</p>
+<p> data =&gt; subject.next(data)</p>
+<p>)</p>
+<p>But more code.</p>
+<p>Usually:</p>
+<p>http.get(...)</p>
+<p>.pipe(</p>
+<p> shareReplay(1)</p>
+<p>)</p>
+<p>Cleaner.</p>
+<p><b>ARCHITECT RULE</b></p>
+<p>HTTP</p>
+<p>→ Cold</p>
+<p>HTTP shared by many</p>
+<p>→ shareReplay(1)</p>
+<p>State</p>
+<p>→ BehaviorSubject</p>
+<p>Events</p>
+<p>→ Subject</p>
+<p>WebSocket</p>
+<p>→ Hot</p>
+<p>Need latest value</p>
+<p>→ BehaviorSubject / shareReplay(1)</p>
+<p>SharedReplay()</p>
+<p>	- shareReplay(1) converts a cold/unicast Observable (like HTTP) into a shared cached Observable, preventing duplicate API calls and instantly serving the latest value to new subscribers.</p>
+<p>debounce vs throttle, both looks same right</p>
+<p>	Ans:</p>
+<p>	Debounce = Delay execution until there has been no activity for X ms.</p>
+<p>	Throttle = Execute immediately, then prevent execution again for X ms</p>
+<p><b>1-LINE SUMMARY</b></p>
+<p>Promise = One Future Value</p>
+<p>RxJS = Stream Of Future Values</p>
+<p>BehaviorSubject = Own &amp; Manage Current State</p>
+<p>shareReplay(1) = Share &amp; Cache Existing Data</p>
+<p>Cold = Subscribe Starts Producer</p>
+<p>Hot = Producer Already Running</p>
+<p class="li l0">how subscribes can miss data? usually in code we write subscribe right?</p>
+<p class="li l1">Example:</p>
+<p>Imagine a live dashboard.</p>
+<p>Service starts first:</p>
+<p>constructor() {</p>
+<p>websocket.connect();</p>
+<p>}</p>
+<p>Server sends:</p>
+<p>APP_CONFIG</p>
+<p>Service receives it:</p>
+<p>itemsSubject.next(items);</p>
+<p>Now user navigates.</p>
+<p>Component created later:</p>
+<p>ngOnInit() {</p>
+<p>this.items$</p>
+<p>.subscribe(...);</p>
+<p>}</p>
+<p>Problem:</p>
+<p>APP_CONFIG already happened.</p>
+<p>Component gets nothing.</p>
+<p>This is the "late subscriber problem".</p>
+<p class="li l1">Solution :</p>
+<p class="li l2">Using BehaviousSubject : this stores latest value</p>
+<p class="li l2">SK Note:  in cold observable like this.http: Subscription happens first so no problem </p>
+<h2 id="semantics">Semantics</h2>
+<p>Doubts:</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

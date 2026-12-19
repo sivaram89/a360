@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript in depth</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes</p>
+  <h1>JavaScript in depth</h1>
+  <p class="lede">Memory, caching, async and the event loop, closures, this, debugging, error handling, functions and objects.</p>
+  <nav class="toc"><a href="#memory-management">Memory management</a><a href="#detect-changes-vs-markforcheck">Detect changes vs markforcheck</a><a href="#cache">Cache</a><a href="#asynchronous">Asynchronous</a><a href="#closure">Closure</a><a href="#debugging">DEBUGGING</a><a href="#error-and-exception-handling">Error and Exception handling</a><a href="#functions-objects">FUNCTIONS &amp; OBJECTS</a><a href="#oop">OOP</a><a href="#advanced">Advanced</a><a href="#object-by-reference">Object – By reference</a></nav>
+</header>
+<p>June-16-2026</p>
+<h2 id="memory-management">Memory management</h2>
+<p class="li l0">JS uses "Reachability" — if no one can reach an object, it's garbage → freed.</p>
+<p class="li l0">// / Primitives — stored in STACK (small, fast, auto-cleaned)</p>
+<p class="li l0">// Objects — stored in HEAP (bigger, needs garbage collection)</p>
+<figure><img loading="lazy" src="img/datewise/image11.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image12.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">To keep in mind</p>
+<p class="li l1">Unsubscribe Every Subscription (Angular's #1 Leak)</p>
+<p class="li l1">Clear Timers &amp; Listeners on Destroy</p>
+<p class="li l1">Don't Accumulate</p>
+<p class="li l1">Primitives (string, number, boolean)  →  STACK  →  auto-cleaned ✅</p>
+<p class="li l1">Objects, Arrays, Functions             →  HEAP   →  needs GC</p>
+<p class="li l1">Heap objects stay alive as long as something references them</p>
+<figure><img loading="lazy" src="img/datewise/image13.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image14.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image15.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="how-to-detect-leaks-chrome-devtools">How to Detect Leaks (Chrome DevTools)</h3>
+<h2 id="detect-changes-vs-markforcheck">Detect changes vs markforcheck</h2>
+<p class="li l0">When to use?</p>
+<p class="li l1">90% of cases → DO NOTHING</p>
+<p class="li l1">When to use detectChanges()</p>
+<p class="li l2">👉 Use ONLY when:<b>Angular is NOT aware of the change</b></p>
+<p class="li l2">Use Case 1: Outside Angular (setTimeout / external API)</p>
+<p class="li l2">Use Case 2: Third-party callbacks (WebSocket / external lib)</p>
+<p class="li l2">Use Case 3: Immediate UI update needed (rare)</p>
+<p class="li l1">When to use markForCheck()</p>
+<p class="li l2">👉 Use when you use:ChangeDetectionStrategy.OnPush</p>
+<p class="li l2">Use Case 1: API response in OnPush component</p>
+<p class="li l2">Use Case 2: State updated but no input change</p>
+<figure><img loading="lazy" src="img/datewise/image16.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1"><b>🧠 One-line memory</b></p>
+<p><b>Angular already updates UI — only use detectChanges when Angular doesn’t know about the change</b></p>
+<h2 id="cache">Cache</h2>
+<p>June-18-6-26</p>
+<p class="li l0">Cache = store response → reuse → faster → fewer server calls</p>
+<figure><img loading="lazy" src="img/datewise/image17.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image18.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Hash Versioning (VERY IMPORTANT)</p>
+<p class="li l1">content change → filename change → browser downloads new file</p>
+<p class="li l0">Summary:</p>
+<p class="li l1">Caching is a technique used to <b>store a copy of data (API response, files like JS/CSS)</b> so that future requests don’t need to go back to the server every time. This improves performance, reduces server load, and makes the UI faster.</p>
+<p class="li l1">Etag:</p>
+<p class="li l2">✅ What it means : <b>“Check with server if data changed before</b> using cache”</p>
+<p class="li l2">How works: </p>
+<p class="li l3">Summary: </p>
+<pre><code>ETag flow:
+1. Server sends ETag with response
+2. Browser later sends If-None-Match with same ETag
+3. Server → same = 304 (use cache), changed = 200 (new data)</code></pre>
+<p class="li l3">ETag = “I already have this — tell me if it changed” → server replies 304 or 200</p>
+<h2 id="asynchronous">Asynchronous </h2>
+<p>June-21-6-26</p>
+<p class="li l0">Asynchronous </p>
+<p class="li l1">JavaScript is single-threaded.👉 UI runs on the same thread. </p>
+<p class="li l1">So, If something blocks → UI freezes</p>
+<p class="li l1">Why:</p>
+<p class="li l2">Asynchronous JavaScript is a programming approach that enables the non-blocking execution of tasks, allowing concurrent operations, improved responsiveness, and efficient handling of time-consuming operations in web applications, JavaScript is a single-threaded and synchronous language. The code is executed in order one at a time</p>
+<p class="li l1">Async Patterns (Evolution)</p>
+<p class="li l2">Callback → Promise → Async/Await</p>
+<figure><img loading="lazy" src="img/datewise/image19.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">C. Execution Order</p>
+<p class="li l2">Sync → Microtask (Promise) → Macrotask (setTimeout)</p>
+<p class="li l1">D.Parallel vs Sequential</p>
+<p class="li l2">Sequential → await A → await B</p>
+<p class="li l2">Parallel   → Promise.all([A, B])</p>
+<p class="li l1">E. COMMON PROBLEMS (MUST KNOW)</p>
+<p class="li l2">1. Race Condition</p>
+<p class="li l3">👉 multiple async → wrong order</p>
+<p class="li l3">✔ Fix:</p>
+<p class="li l4">latest request wins</p>
+<p class="li l4">cancel previous</p>
+<p class="li l2">2. UI Freeze</p>
+<p class="li l3">heavy sync work blocks thread</p>
+<p class="li l3">Fix:</p>
+<p class="li l4">avoid blocking</p>
+<p class="li l2">Too many API calls</p>
+<p class="li l3">✔ Fix:</p>
+<p class="li l4">debounce / throttle</p>
+<p class="li l1">Angular side:</p>
+<p class="li l2">ENTER RXJS (WHY ANGULAR USES IT)</p>
+<figure><img loading="lazy" src="img/datewise/image20.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image21.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image22.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">DOUBTS:</p>
+<h3 id="why-it-is-event-driven">Why it is event driven? </h3>
+<p class="li l3">Event-driven = code runs based on events</p>
+<figure><img loading="lazy" src="img/datewise/image23.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">WHY JavaScript is designed this way</p>
+<p class="li l4">✅ Reason 1: UI is event-based </p>
+<p class="li l5">JS must <b>react</b>, not control </p>
+<p class="li l4">✅ Reason 2: Non-blocking behavior</p>
+<figure><img loading="lazy" src="img/datewise/image24.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4">✅  Reason 3: Loose coupling (important for architecture)</p>
+<p class="li l5">No direct dependency</p>
+<p class="li l5">Scalable design</p>
+<p class="li l3">event driven vs any other mechanism</p>
+<p class="li l4">1. Three Main Programming Styles (to compare)</p>
+<p class="li l5">1. Procedural (step-by-step) </p>
+<p class="li l6">How it works:</p>
+<p class="li l6">You control everything Fix flow → step by step</p>
+<p class="li l6">Start → Step1 → Step2 → Step3 → End</p>
+<p class="li l6">Key Characteristics</p>
+<p class="li l6">Sequential execution</p>
+<p class="li l6">Problem for UI</p>
+<p class="li l6">User clicks randomly ❌</p>
+<p class="li l6">Data arrives anytime ❌</p>
+<p class="li l6">Events unpredictable ❌</p>
+<p>👉 Procedural cannot handle this well</p>
+<p class="li l5">2. Request/Response (call and wait) </p>
+<p class="li l6">Common backend style</p>
+<p class="li l6">Client → request → server → response → wait</p>
+<p class="li l6"><b>Characteristics</b></p>
+<p class="li l6">Synchronous mindset (even if async used) .Tight coupling</p>
+<p class="li l6">Used in:</p>
+<p class="li l6">APIs</p>
+<p class="li l6">DB calls</p>
+<p class="li l6">authentication</p>
+<figure><img loading="lazy" src="img/datewise/image25.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l5">3. Event-driven (react to events)</p>
+<p class="li l6">How it works</p>
+<p class="li l6">Something happens → react</p>
+<p class="li l6">No fixed flow, 👉 System reacts dynamically</p>
+<p class="li l6"><b>Characteristics</b></p>
+<p class="li l6">✔ No fixed execution order</p>
+<p class="li l6">✔ Reacts to events</p>
+<p class="li l6">✔ Non-blocking</p>
+<p class="li l6">✔ Asynchronous</p>
+<p class="li l6">✔ Decoupled</p>
+<figure><img loading="lazy" src="img/datewise/image26.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="what-problem-rxjs-solves-over-promise-need-more-in">What problem rxjs solves over promise? Need more info to understand</h3>
+<p class="li l3">First… what is the limitation of Promise? </p>
+<p class="li l4">Problem 1: Handles Only ONE value</p>
+<p class="li l5">But real apps have: Click-click-click-click</p>
+<p class="li l5">Promise cannot handle continuous flow well</p>
+<p class="li l4">Problem 2: No cancellation</p>
+<p class="li l5">once started → cannot stop</p>
+<p class="li l6">👉 Even if user navigates away ❌</p>
+<p class="li l6">👉 wasted API / wrong UI</p>
+<p class="li l5">Rxjs:</p>
+<p class="li l6">With sub.unsubscribe(); it stops immediately</p>
+<p class="li l6">Also Solves race conditions, unwanted API calls, memory leaks</p>
+<p class="li l4">Problem 3: </p>
+<p class="li l5">Early execution</p>
+<p class="li l5">Rxjs: </p>
+<p class="li l6">Lazy execution. Nothing runs until “.subscribe()” is called</p>
+<p class="li l4">Problem 4: No stream transformation</p>
+<p class="li l5">You cannot easily do:</p>
+<pre><code>filter
+debounce
+combine multiple sources
+Rxjs:</code></pre>
+<figure><img loading="lazy" src="img/datewise/image27.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<pre><code></code></pre>
+<figure><img loading="lazy" src="img/datewise/image28.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Callback</p>
+<p class="li l1">Callbacks are functions passed as arguments to be executed after an asynchronous operation completes</p>
+<p class="li l1"><b>When to Use and Avoid Callbacks</b></p>
+<p class="li l2"><b>Use callbacks when</b></p>
+<p class="li l3">Handling asynchronous tasks (API calls, file reading).</p>
+<p class="li l3">Implementing event-driven programming.</p>
+<p class="li l3">Creating higher-order functions.</p>
+<p class="li l2"><b>Avoid callbacks when:</b></p>
+<p class="li l3">Code becomes nested and unreadable (use Promises or async/await).</p>
+<p class="li l1">More on:	</p>
+<p class="li l2"><b>https://www.geeksforgeeks.org/javascript/javascript-callbacks/</b></p>
+<p class="li l0">Promises</p>
+<p class="li l1">Promises are objects representing the eventual completion (or failure) of an asynchronous operation, providing better handling of asynchronous code with .then() and .catch()</p>
+<h3 id="event-loop">Event Loop</h3>
+<p class="li l1">Event Loop = JavaScript’s scheduler</p>
+<p class="li l1">How it works: </p>
+<p class="li l2">Run sync code → then run Promise (microtask) → then run setTimeout (macrotask)</p>
+<figure><img loading="lazy" src="img/datewise/image29.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Common Issues Related to the Event Loop</p>
+<p class="li l2">1. <b>Blocking the Main Thread</b></p>
+<p class="li l3">Heavy computations block the event loop, making the app unresponsive</p>
+<p class="li l2">2. <b>Delayed Execution of setTimeout</b></p>
+<p class="li l3">setTimeout doesn’t always run exactly after the specified time.</p>
+<p class="li l3">A blocking loop keeps the Call Stack busy, delaying setTimeout execution</p>
+<p class="li l2">3. <b>Priority of Microtasks Over Callbacks</b></p>
+<p class="li l3">Microtasks run before setTimeout, even setTimeout is set with 0ms delay</p>
+<figure><img loading="lazy" src="img/datewise/image30.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Other</p>
+<h3 id="how-to-handle-race-conditions">How to handle Race conditions</h3>
+<p class="li l2">Example:</p>
+<p class="li l3">user clicks twice → 2 API calls → wrong result</p>
+<p class="li l2">Method 1: Cancel previous request using AbortController</p>
+<p class="li l2">Method 2: Serving the latest request</p>
+<p class="li l2">Method 2: Use Debounce for typing – waiting before sending</p>
+<figure><img loading="lazy" src="img/datewise/image31.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Using promise.all – for sequential processing </p>
+<p class="li l2">Using throttle – processing with settimeout for buttons</p>
+<h2 id="closure">Closure</h2>
+<h3 id="closure-2">Closure		</h3>
+<p class="li l2">Function that remembers its surrounding variables </p>
+<p class="li l2">A closure is just an INNER FUNCTION that remembers the variables from its OUTER FUNCTION, even after the outer function finished</p>
+<p class="li l2">WHY do we need closures?</p>
+<p class="li l3">mm Makes async code work (timers, promises, events). </p>
+<p class="li l3">Like setTimeout(() =&gt; this.foo())</p>
+<p class="li l2">mm Why does JS allow this?</p>
+<figure><img loading="lazy" src="img/datewise/image32.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">mm WITHOUT closure — variables die when function ends</p>
+<figure><img loading="lazy" src="img/datewise/image33.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">WITH closure — variables survive</p>
+<figure><img loading="lazy" src="img/datewise/image34.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="arrow-vs-regular">Arrow vs regular:</h3>
+<p class="li l3">Arrow captures this, regular doesn't</p>
+<figure><img loading="lazy" src="img/datewise/image35.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="closure-used-in-angular">Closure used in angular </h3>
+<p class="li l2">1. RxJS subscriptions (closure captures this), event listeners, etc</p>
+<figure><img loading="lazy" src="img/datewise/image36.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="this">this:	</h3>
+<p class="li l2">Regular function</p>
+<p class="li l3">In a regular function, this depends on <b>HOW it's called</b></p>
+<p class="li l2">Arrow</p>
+<p class="li l3">Arrow functions <b>inherit this from where they were created</b>.</p>
+<p class="li l3">They don't have their own this — they use the surrounding context's this</p>
+<figure><img loading="lazy" src="img/datewise/image37.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Workaround for regular functions (old way):</p>
+<p class="li l3">Passing like : const self = this;  </p>
+<h3 id="when-to-use-regular-functions">When to use regular functions:</h3>
+<p class="li l2">1) Class methods:</p>
+<figure><img loading="lazy" src="img/datewise/image38.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">Class methods MUST be regular functions for these reasons:</p>
+<p class="li l3">Each instance shares the same method (memory efficient)</p>
+<p class="li l3">Can be inherited/overridden by subclasses</p>
+<p class="li l3">Works with super.method() calls</p>
+<p class="li l2">2) Object methods:</p>
+<p class="li l3"><b>Object methods need this from CALLER (the object).</b> Arrow functions can't do that.</p>
+<figure><img loading="lazy" src="img/datewise/image39.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">3) Constructor functions</p>
+<p class="li l3">mm <b>Arrow functions can NEVER be constructors.</b> They don't have this of their own.</p>
+<h3 id="when-arrow-functions-are-correct">When ARROW functions are CORRECT</h3>
+<p class="li l2">Case 1: Callbacks that use this</p>
+<p class="li l3">mm In callbacks where you need this of outer context → arrow function.</p>
+<figure><img loading="lazy" src="img/datewise/image40.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">mm Case 2: Array methods </p>
+<p class="li l3">mm For short transformations → arrow function is cleaner</p>
+<figure><img loading="lazy" src="img/datewise/image41.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Case 3: Event handlers in classes</p>
+<figure><img loading="lazy" src="img/datewise/image42.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h2 id="debugging">DEBUGGING</h2>
+<h3 id="debugger">debugger 	</h3>
+<h2 id="error-and-exception-handling">Error and Exception handling</h2>
+<p class="li l1">Uses try and catch to detect and handle runtime errors safely.</p>
+<p class="li l1">throw allows creating custom error messages for better clarity.</p>
+<p class="li l1">finally runs cleanup code regardless of whether an error occurs.</p>
+<figure><img loading="lazy" src="img/datewise/image43.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">When to use throw:</p>
+<p>For custom logic, bcz Js hadles already for </p>
+<p>API failure</p>
+<p>JSON parsing</p>
+<p>browser issues</p>
+<p>third-party libs</p>
+<p><b>Example:</b></p>
+<p>try {</p>
+<p>  JSON.parse(data);</p>
+<p>} catch {</p>
+<p class="li l1">Do we need try/catch everywhere?</p>
+<p class="li l2">try/catch is NOT for normal logic</p>
+<p class="li l2">try/catch is only for risky code</p>
+<p class="li l2">Simple decision rule (IMPORTANT)</p>
+<p class="li l3">1. Do I <b>know the condition?</b></p>
+<p class="li l4">Use if </p>
+<p class="li l5">vv if (!user) return;</p>
+<p class="li l3">2. Can it <b>fail unexpectedly? Or unpredictable</b></p>
+<p class="li l4">👉 Use try/catch</p>
+<figure><img loading="lazy" src="img/datewise/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Use cases for Try catch</p>
+<p class="li l1">Example:</p>
+<figure><img loading="lazy" src="img/datewise/image45.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Can we use if here?</p>
+<figure><img loading="lazy" src="img/datewise/image46.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">👉 <b>Usually NO ❌</b></p>
+<p class="li l2"><b>Why? </b>Because you don’t know what happens inside: “registerIframe()”</p>
+<p class="li l1">vv Can we replace try with if?</p>
+<figure><img loading="lazy" src="img/datewise/image47.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image48.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image49.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image50.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Custom error:</p>
+<p class="li l2">What’s the difference between new Error() and custom error? Both have message only right?</p>
+<figure><img loading="lazy" src="img/datewise/image51.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Example</p>
+<figure><img loading="lazy" src="img/datewise/image52.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Without custom error</p>
+<figure><img loading="lazy" src="img/datewise/image53.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">With custom error</p>
+<figure><img loading="lazy" src="img/datewise/image54.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h2 id="functions-objects">FUNCTIONS &amp; OBJECTS</h2>
+<p class="li l1">Why function:</p>
+<p class="li l2">They allow you to organize, reuse, and modularize code. They can take inputs, perform actions, and return outputs</p>
+<p class="li l1">Argument:</p>
+<figure><img loading="lazy" src="img/datewise/image55.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Return</p>
+<p class="li l2">vv The return statement is used to send a result back from a function.</p>
+<p class="li l2">When return executes, the function stops running at that point</p>
+<p class="li l1">Type of functions  below:</p>
+<p class="li l1">Classic function:</p>
+<p class="li l1">Arrow:</p>
+<p class="li l2">Why created: to solve the problem of ‘this’</p>
+<p class="li l2">This owns parents ‘this’</p>
+<p class="li l2">Why cant we use arrow function in all the places like the recent onSearch in home.ts:</p>
+<p class="li l3">Only for ‘this’ it works fine</p>
+<p class="li l3">But for every object creation ‘Arrow’ function’ creates new instance so more <b>memory</b> it takes </p>
+<p class="li l3">Regular:</p>
+<figure><img loading="lazy" src="img/datewise/image56.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">Arrow:</p>
+<figure><img loading="lazy" src="img/datewise/image57.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Callback:</p>
+<figure><img loading="lazy" src="img/datewise/image58.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Here<b> () =&gt;</b> <b>{} </b>is callback</p>
+<p class="li l0">Other callback Examples:</p>
+<figure><img loading="lazy" src="img/datewise/image59.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Why callback: </p>
+<p class="li l3">Vv in <b>Event-driven</b> programming to run “Later”</p>
+<p class="li l1">Higher Order Function</p>
+<p class="li l2">What is it</p>
+<p class="li l3">A function is a Higher Order Function if:</p>
+<p class="li l4">Option 1</p>
+<p class="li l5">It receives another function</p>
+<p class="li l4">Option 2:</p>
+<p class="li l5">It returns Function</p>
+<p class="li l4">Example: .map(), .filter()</p>
+<p class="li l2">Without HOF:</p>
+<p class="li l3">vv Is it impossible without HOF? No, But code becomes</p>
+<figure><img loading="lazy" src="img/datewise/image60.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">Vv HOF is a design pattern, not a necessity.</p>
+<p class="li l2">callback vs Higher order function</p>
+<p class="li l2">Callback vs higher Order Function:</p>
+<p class="li l3">Callback: Function passed into another function.</p>
+<p class="li l3">HOF: Function receiving callback.</p>
+<p class="li l3">Vv array.map(item =&gt; item.name)</p>
+<p class="li l4">Here map is HOF, item=&gt; is callback</p>
+<p class="li l2">But How  to design own HOF, what is the use case: **IMP**</p>
+<p class="li l1">Immediately Invoked Function Expression (IIFE)</p>
+<p class="li l2">vv Rare nowadays but important to know</p>
+<p class="li l2">Why created: Scope - Everything leaked globally</p>
+<p class="li l3">Now solved with let, const</p>
+<p class="li l3">But with IIFE earlier After execution, Not accessible so scope is protected</p>
+<p class="li l3">Before IIFE: Accessible </p>
+<figure><img loading="lazy" src="img/datewise/image61.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">With IIFE below is not accessible:</p>
+<figure><img loading="lazy" src="img/datewise/image62.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Function Expression:</p>
+<p class="li l2">vv Why function Expression, difference with classic function:</p>
+<p class="li l3">Frequently used in <a href="https://www.geeksforgeeks.org/javascript/javascript-callbacks/" target="_blank" rel="noopener">callbacks</a>, <a href="https://www.geeksforgeeks.org/javascript/closure-in-javascript/" target="_blank" rel="noopener">closures</a>, and dynamic function</p>
+<p class="li l3">Function expressions can be named or anonymous.</p>
+<p class="li l3">They are not <a href="https://www.geeksforgeeks.org/javascript/javascript-hoisting/" target="_blank" rel="noopener">hoisted</a>, meaning they are accessible only after their definition</p>
+<p class="li l2">Use Cases :</p>
+<p class="li l3">vv  Can be used as callbacks, event handlers</p>
+<figure><img loading="lazy" src="img/datewise/image63.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image64.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">creation</p>
+<p class="li l3">With hosing: </p>
+<figure><img loading="lazy" src="img/datewise/image65.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image66.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Why fucntion Expression is useful, when, how to use? /</p>
+<p class="li l3">Vv First: When do I NOT need Function Expression?</p>
+<figure><img loading="lazy" src="img/datewise/image67.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>No use above Just because it's possible.</p>
+<p class="li l3">Real reason Function Expressions exist</p>
+<p class="li l4">Note :</p>
+<p class="li l5">Variable holding data changes data</p>
+<p class="li l5">Variable holding function changes Behavior based on need dynamically</p>
+<p class="li l4">Example on Angular</p>
+<figure><img loading="lazy" src="img/datewise/image68.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Stores Behavior:</p>
+<figure><img loading="lazy" src="img/datewise/image69.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4">Js Example </p>
+<figure><img loading="lazy" src="img/datewise/image70.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image71.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image72.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image73.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">IMP: Function Expression VS HOF</p>
+<p class="li l2">Vv Why HOF was invented?</p>
+<p class="li l3">To avoid repetition </p>
+<figure><img loading="lazy" src="img/datewise/image74.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image75.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Why Function Expression?</p>
+<p class="li l3">stores different functions.You're changing behavior at runtime</p>
+<figure><img loading="lazy" src="img/datewise/image76.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image77.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">What problems FE solved:</p>
+<p class="li l4">Store behavior in variable</p>
+<figure><img loading="lazy" src="img/datewise/image78.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image79.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image80.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">HOF:</p>
+<p>Problem solved: You are repeating same process.</p>
+<p class="li l4">Without HOF</p>
+<figure><img loading="lazy" src="img/datewise/image81.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4">With HOF:</p>
+<figure><img loading="lazy" src="img/datewise/image82.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Solving: Reuse common process.</p>
+<p class="li l1">Vv</p>
+<p class="li l1">vv</p>
+<h2 id="oop">OOP</h2>
+<h2 id="advanced">Advanced </h2>
+<h3 id="highr-order-fucntion">HIGHR ORDER FUCNTION</h3>
+<h3 id="scope">SCOPE</h3>
+<h3 id="hosting">HOSTING </h3>
+<h3 id="closure-3">CLOSURE </h3>
+<h2 id="object-by-reference">Object – By reference:</h2>
+<p><b>✅ 1. Objects by Reference</b></p>
+<p><b>✅ Concept</b></p>
+<p class="li l0">Objects are <b>passed by reference</b></p>
+<p class="li l0">Multiple variables can point to the <b>same object</b></p>
+<p>TypeScript</p>
+<p>let a = { val: 1 };</p>
+<p>let b = a;</p>
+<p>b.val = 2;</p>
+<p>console.log(a.val); // 2 ✅ (same object)</p>
+<p>Show more lines</p>
+<p><b>❌ Problem</b></p>
+<p class="li l0">Changing one variable affects others unexpectedly</p>
+<p>👉 Common bugs:</p>
+<p class="li l0">Form editing updates original data</p>
+<p class="li l0">UI shows wrong values</p>
+<p class="li l0">Difficult debugging</p>
+<p><b>✅ Solution</b></p>
+<p class="li l0">Create <b>clone for safe editing</b></p>
+<p class="li l0">Restore using <b>assign</b></p>
+<p><b>✅ 2. Spread Operator {...obj}</b></p>
+<p><b>✅ What it does</b></p>
+<p>TypeScript</p>
+<p>const copy = { ...obj };</p>
+<p>Show more lines</p>
+<p>👉 Creates a <b>new object (clone)</b></p>
+<p><b>✅ Use cases</b></p>
+<p class="li l0">Backup before edit</p>
+<p class="li l0">Avoid modifying original</p>
+<p class="li l0">Update safely</p>
+<p>TypeScript</p>
+<p>const updated = { ...user, name: 'new' };</p>
+<p>Show more lines</p>
+<p><b>⚠️ Important (VERY IMPORTANT)</b></p>
+<p>👉 Spread is <b>shallow copy</b></p>
+<p>TypeScript</p>
+<p>const a = { x: { val: 1 } };</p>
+<p>const b = { ...a };</p>
+<p>b.x.val = 2;</p>
+<p>console.log(a.x.val); // 2 ❌</p>
+<p>Show more lines</p>
+<p>👉 Nested objects are still shared</p>
+<p><b>✅ 3. Replace vs Clone vs Assign</b></p>
+<p><b>🔹 1. Replace (=)</b></p>
+<p>TypeScript</p>
+<p>row = newRow;</p>
+<p>Show more lines</p>
+<p><b>✅ Meaning</b></p>
+<p class="li l0">New object created</p>
+<p class="li l0">Old reference lost</p>
+<p><b>✅ Use when</b></p>
+<p class="li l0">Fresh data load</p>
+<p class="li l0">No dependency on old object</p>
+<p><b>❌ Problem</b></p>
+<p class="li l0">Breaks UI tracking (PrimeNG, Angular)</p>
+<p><b>🔹 2. Clone ({...obj})</b></p>
+<p>TypeScript</p>
+<p>const copy = { ...row };</p>
+<p>Show more lines</p>
+<p><b>✅ Meaning</b></p>
+<p class="li l0">New separate object</p>
+<p><b>✅ Use when</b></p>
+<p class="li l0">Backup</p>
+<p class="li l0">Safe editing</p>
+<p class="li l0">Avoid side effects</p>
+<p><b>🔹 3. Assign (Object.assign)</b></p>
+<p>TypeScript</p>
+<p>Object.assign(row, clone);</p>
+<p>Show more lines</p>
+<p><b>✅ Meaning</b></p>
+<p class="li l0">Updates SAME object</p>
+<p class="li l0">Keeps reference intact</p>
+<p><b>✅ Use when</b></p>
+<p class="li l0">UI already using object</p>
+<p class="li l0">Restore original values</p>
+<p class="li l0">Update existing data</p>
+<p><b>✅ 4. Replace vs Clone vs Assign (Comparison)</b></p>
+<div class="table"><table><thead><tr><th><b>Operation</b></th><th><b>Code</b></th><th><b>Creates New Object</b></th><th><b>Keeps Same Reference</b></th><th><b>Use Case</b></th></tr></thead><tbody><tr><td>Replace</td><td>row = newRow</td><td>✅</td><td>❌</td><td>New state</td></tr><tr><td>Clone</td><td>{...row}</td><td>✅</td><td>❌</td><td>Backup</td></tr><tr><td>Assign</td><td>Object.assign(row, clone)</td><td>❌</td><td>✅</td><td>Restore/update</td></tr></tbody></table></div>
+<p><b>✅ 5. Replace + Clone? (Common confusion)</b></p>
+<p><b>❌ This DOES NOT work for UI</b></p>
+<p>TypeScript</p>
+<p>row = { ...clone };</p>
+<p>``</p>
+<p>Show more lines</p>
+<p>👉 Problem:</p>
+<p class="li l0">New object created</p>
+<p class="li l0">UI still pointing old object</p>
+<p><b>✅ Correct approach</b></p>
+<p>TypeScript</p>
+<p>Object.assign(row, clone);</p>
+<p>Show more lines</p>
+<p>👉 Updates same object → UI updates correctly</p>
+<p><b>✅ 6. Array Update Issue (UI problems)</b></p>
+<p><b>❌ Problem</b></p>
+<p>TypeScript</p>
+<p>this.data[index] = newRow;</p>
+<p>Show more lines</p>
+<p>👉 Replaces object → UI tracking breaks</p>
+<p>Symptoms:</p>
+<p class="li l0">Edit mode not closing</p>
+<p class="li l0">UI inconsistency</p>
+<p class="li l0">Change detection issues</p>
+<p><b>✅ Fix</b></p>
+<p>TypeScript</p>
+<p>Object.assign(this.data[index], newRow);</p>
+<p>Show more lines</p>
+<p>👉 Keeps same object → UI works correctly</p>
+<p><b>✅ 7. Real-World Mapping (Your case)</b></p>
+<div class="table"><table><thead><tr><th><b>Step</b></th><th><b>What happens</b></th><th><b>What to use</b></th></tr></thead><tbody><tr><td>Start edit</td><td>need backup</td><td>{...row}</td></tr><tr><td>User typing</td><td>modifies original</td><td>ngModel</td></tr><tr><td>Cancel/invalid</td><td>restore original</td><td>Object.assign(row, clone)</td></tr><tr><td>Outside click</td><td>same restore + close edit</td><td>assign + cancelRowEdit</td></tr><tr><td>Replace row</td><td>❌ avoid</td><td></td></tr></tbody></table></div>
+<p><b>✅ 8. Key Rules (Important)</b></p>
+<p>1. Objects are references → changes affect all references</p>
+<p>2. Clone when you want to protect original</p>
+<p>3. Assign when you want to update existing object</p>
+<p>4. Never replace object during UI editing</p>
+<p>5. Spread is shallow → nested objects still shared</p>
+<p><b>✅ 9. One-Line Quick Memory</b></p>
+<p>=            → replace (new object)</p>
+<p>{...obj}     → clone (copy)</p>
+<p>Object.assign→ update same object</p>
+<p><b>✅ Final Simple Understanding</b></p>
+<p>Clone → for backup</p>
+<p>Assign → for restore</p>
+<p>Replace → for new state</p>
+<p><b>10 .✅ Nested Reference Issue (Short)</b></p>
+<figure><img loading="lazy" src="img/datewise/image83.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p><b>✅ Key Point</b></p>
+<p>Spread (...obj) = shallow copy</p>
+<p><b>❌ Problem</b></p>
+<p>TypeScript</p>
+<p>const a = { x: { val: 1 } };</p>
+<p>const b = { ...a };</p>
+<p>b.x.val = 2;</p>
+<p>console.log(a.x.val); // 2 ❌</p>
+<p>Show more lines</p>
+<p>👉 Nested object is still <b>shared</b></p>
+<p><b>✅ Why</b></p>
+<p>Top level → copied ✅</p>
+<p>Nested objects → reference shared ❌</p>
+<p><b>✅ Where it causes issues</b></p>
+<p class="li l0">Form editing → original data changes</p>
+<p class="li l0">Cancel/undo fails</p>
+<p class="li l0">Unexpected UI updates</p>
+<p><b>✅ Solution</b></p>
+<p><b>✅ Deep clone (safe)</b></p>
+<p>TypeScript</p>
+<p>structuredClone(obj)</p>
+<p>Show more lines</p>
+<p><b>✅ or</b></p>
+<p>TypeScript</p>
+<p>JSON.parse(JSON.stringify(obj))</p>
+<p>Show more lines</p>
+<p><b>✅ Rule to remember</b></p>
+<p>Flat object → {...obj} ✅</p>
+<p>Nested object → use deep clone ✅</p>
+<p><b>✅ One-line memory</b></p>
+<p>Spread copies values, NOT nested objects</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

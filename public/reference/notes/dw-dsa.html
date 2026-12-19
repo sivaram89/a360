@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA &amp; algorithms for front end</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes</p>
+  <h1>DSA &amp; algorithms for front end</h1>
+  <p class="lede">Plan, data structures, complexity analysis, and where each applies in UI work.</p>
+  <nav class="toc"><a href="#pre-planned">Pre Planned</a><a href="#ds">DS</a></nav>
+</header>
+<h2 id="pre-planned">Pre Planned</h2>
+<h3 id="1-need-objective">1.Need / Objective</h3>
+<h3 id="2-ds">2. DS</h3>
+<figure><img loading="lazy" src="img/datewise/image84.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="3-algorithms">3.ALGORITHMS:</h3>
+<figure><img loading="lazy" src="img/datewise/image85.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="4-must-know-concepts">4.MUST KNOW CONCEPTS</h3>
+<figure><img loading="lazy" src="img/datewise/image86.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="5-use-cases-frontend-dsa-use-cases-with-small-note">5. Use cases: Frontend DSA — Use cases (with small note)</h3>
+<p class="li l1"><b>Rendering lists / tables / grids</b><br>👉 Arrays used to display and iterate UI data</p>
+<p class="li l1"><b>Filtering / sorting UI data</b><br>👉 Remove/show items, sort rows based on user selection</p>
+<p class="li l1"><b>Transform API response → UI format</b><br>👉 Convert backend structure into UI-friendly structure</p>
+<p class="li l1"><b>Grouping data (section/table grouping)</b><br>👉 groupBy logic for categories, sections, charts</p>
+<p class="li l1"><b>Flatten nested data</b><br>👉 Convert deep nested API objects into flat list</p>
+<p class="li l1"><b>Fast lookup (id → object mapping)</b><br>👉 Use Map/Object instead of looping every time</p>
+<p class="li l1"><b>Avoid nested loops (performance)</b><br>👉 Replace O(n²) with direct lookup O(1)</p>
+<p class="li l1"><b>Caching API responses</b><br>👉 Store fetched data to reuse without calling API</p>
+<p class="li l1"><b>Caching computed values (memoization)</b><br>👉 Avoid recalculating expensive operations</p>
+<p class="li l1"><b>Remove duplicates</b><br>👉 Use Set to ensure unique values</p>
+<p class="li l1"><b>Check item existence (selection state)</b><br>👉 Track selected items efficiently</p>
+<p class="li l1"><b>Search functionality (filter/search bar)</b><br>👉 Find matching records from list</p>
+<p class="li l1"><b>Autocomplete / suggestions</b><br>👉 Match input with dataset efficiently</p>
+<p class="li l1"><b>Handle nested UI (menus, comments)</b><br>👉 Tree structure traversal (parent-child UI)</p>
+<p class="li l1"><b>Traverse component/DOM structure</b><br>👉 Walk through nested components or elements</p>
+<p class="li l1"><b>Recursive UI rendering</b><br>👉 Render nested structures dynamically</p>
+<p class="li l1"><b>Process nested API responses</b><br>👉 Recursively extract or transform data</p>
+<p class="li l1"><b>Undo / redo feature</b><br>👉 Stack used for history tracking</p>
+<p class="li l1"><b>Navigation history handling</b><br>👉 Track movement across views</p>
+<p class="li l1"><b>Queue API calls / tasks</b><br>👉 Process requests sequentially (avoid overload)</p>
+<p class="li l1"><b>Handle async event flow</b><br>👉 Manage execution order of tasks</p>
+<p class="li l1"><b>Debounce input (search typing)</b><br>👉 Avoid API call on every keystroke</p>
+<p class="li l1"><b>Throttle scrolling / events</b><br>👉 Limit high-frequency events</p>
+<p class="li l1"><b>Optimize large datasets</b><br>👉 Reduce re-renders, avoid repeated loops</p>
+<p class="li l1"><b>Efficient UI updates</b><br>👉 Minimize unnecessary computations</p>
+<h3 id="performance-thinking-add-this">Performance Thinking (ADD THIS)</h3>
+<figure><img loading="lazy" src="img/datewise/image87.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="other">OTHER:</h3>
+<p class="li l1">Browser rendering pipeline</p>
+<h2 id="ds">DS: </h2>
+<h3 id="from-https-www-geeksforgeeks-org-dsa-learn-data-st">FROM: https://www.geeksforgeeks.org/dsa/learn-data-structures-with-javascript-dsa-tutorial/</h3>
+<h3 id="intro">Intro:</h3>
+<p class="li l1">Data structures are specialized formats for organizing and storing data in a computer so that it can be used efficiently. They provide a means to manage large amounts of data efficiently for uses such as large databases and internet indexing services. They are critical to programming and are used in almost all software systems including web development, operating systems, image editing, and much more. Some common types of data structures are arrays, linked lists, queues, stacks, trees, and graphs. The choice of the data structure often begins from the choice of an abstract data type, a broad type encapsulating various possible data structures</p>
+<p class="li l1">Note: For mind map</p>
+<figure><img loading="lazy" src="img/datewise/image88.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="key-terms">Key Terms</h3>
+<p class="li l1">Space</p>
+<p class="li l1">Big o notation</p>
+<p class="li l2">Big O notation is a mathematical tool used in computer science to describe the performance, scalability, or complexity of an algorithm</p>
+<h3 id="analysis-of-algorithms">Analysis of Algorithms</h3>
+<h4 id="basics">Basics</h4>
+<p class="li l1">Why Important:</p>
+<p>Helps you:</p>
+<p class="li l2">Avoid slow UI (large table, search, filters)</p>
+<p class="li l2">Choose right approach (Map vs Array)</p>
+<p class="li l2">Prevent unnecessary loops / re-renders</p>
+<p class="li l2">Build scalable UI (100 → 10,000 records)</p>
+<h5 id="worst-average-best-case">Worst / Average / Best Case</h5>
+<p class="li l3">Worst case → matters most (design based on this) </p>
+<p class="li l4">This is the most commonly used analysis of algorithms</p>
+<p class="li l4">In the worst-case analysis, we calculate the upper bound on the running time of an algorithm. We must know the case that causes a maximum number of operations to be executed.</p>
+<p class="li l4">For <a href="https://www.geeksforgeeks.org/dsa/linear-search/" target="_blank" rel="noopener">Linear Search</a>, the worst case happens when the element to be searched (x) is not present in the array. When x is not present, the search() function compares it with all the elements of arr[] one by one</p>
+<p class="li l3">Best case (Very rarely used)</p>
+<p class="li l4">In the best-case analysis, we calculate the lower bound on the running time of an algorithm. We must know the case that causes a minimum number of operations to be executed.</p>
+<p class="li l4">For <a href="https://www.geeksforgeeks.org/dsa/linear-search/" target="_blank" rel="noopener">linear search</a>, the best case occurs when x is present at the first location</p>
+<p class="li l3">Average → optional</p>
+<h5 id="examples-with-their-complexity-analysis">Examples with their complexity analysis</h5>
+<p class="li l2">Linear search Algorithm:	</p>
+<figure><img loading="lazy" src="img/datewise/image89.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image90.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4"><b>Time Complexity:</b></p>
+<p class="li l5"><b>Best Case:</b> </p>
+<p class="li l6">In the best case, the key might be present at the first index. </p>
+<p class="li l6">So the best case complexity is O(1)</p>
+<p class="li l5"><b>Worst Case:</b></p>
+<p class="li l6">In the worst case, the key might be present at the last index i.e., opposite to the end from which the search has started in the list. </p>
+<p class="li l6">So the worst-case complexity is O(N) where N is the size of the list.</p>
+<p class="li l5"><b>Average Case:</b> O(N)</p>
+<p class="li l5"><b>Best Case: </b></p>
+<p class="li l6">Constant Time irrespective of input size. This will take place if the element to be searched is on the first index of the given list. So, the number of comparisons, in this case, is 1.</p>
+<p class="li l5"><b>Average Case: </b></p>
+<p class="li l6">Linear Time, This will take place if the element to be searched is at the middle index (in an average search) of the given list.</p>
+<p class="li l5"><b>Worst Case:</b> </p>
+<p class="li l6">The element to be searched is not present in the list</p>
+<p class="li l4"><b>Space Complexity:</b></p>
+<p class="li l5">Auxiliary Space: O(1) as except for the variable to iterate through the list, no other variable is used</p>
+<p class="li l4"><b>Applications of Linear Search Algorithm:</b></p>
+<p class="li l5"><b>Unsorted Lists:</b> When we have an unsorted array or list, linear search is most commonly used to find any element in the collection.</p>
+<p class="li l5"><b>Small Data Sets:</b> Linear Search is preferred over binary search when we have small data sets with</p>
+<h5 id="order-of-growth">Order of growth</h5>
+<p class="li l3">Focus on how code behaves when data grows</p>
+<h5 id="asymptotic-analysis"><a href="https://www.geeksforgeeks.org/dsa/asymptotic-notation-and-analysis-based-on-input-size-of-algorithms/" target="_blank" rel="noopener">Asymptotic Analysis</a></h5>
+<p class="li l3">Asymptotic analysis evaluates an algorithm’s performance based on input size, ignoring actual running time. It measures the order of growth of time or space;	</p>
+<h5 id="note">Note:</h5>
+<p class="li l3"><b>Time vs Space (trade-off)</b></p>
+<p class="li l4">Example:</p>
+<p class="li l5">Use Map → more memory ✅</p>
+<p class="li l5">But faster lookup </p>
+<p class="li l4">Sometimes use more memory to make app faster</p>
+<h4 id="asymptotic-notations">Asymptotic Notations</h4>
+<p class="li l2">Intro:</p>
+<p class="li l3"><b>Asymptotic notation</b> is a mathematical framework used to describe the execution time or space requirements of an algorithm as the input size grows toward infinity</p>
+<p class="li l3">👉 It answers only one question: How does my code behave when data becomes large</p>
+<p class="li l3">So we use <b>Big-O, Ω, Θ</b> to describe this growth</p>
+<p class="li l2">Core idea:</p>
+<figure><img loading="lazy" src="img/datewise/image91.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Big o notation</p>
+<figure><img loading="lazy" src="img/datewise/image92.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image93.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Time Complexity</p>
+<p class="li l3"> 👉 How much time grows with input</p>
+<p class="li l3"> Instead of measuring actual time required in executing each statement in the code, Time Complexity considers how many times each statement executes.</p>
+<p class="li l3">Example:</p>
+<figure><img loading="lazy" src="img/datewise/image94.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">Example </p>
+<figure><img loading="lazy" src="img/datewise/image95.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4"><b>Time Complexity: </b>In the above code “Hello World !!!” is printed only <b>n times</b> on the screen, as the value of n can change. <br>So, the time complexity is <b>linear: O(n)</b> i.e. every time, a linear amount of time is required to execute code</p>
+<p class="li l2"> Space Complexity</p>
+<p class="li l3">👉 How much memory used</p>
+<p class="li l3"> Auxiliary Space is the extra space or temporary space used by an algorithm</p>
+<p class="li l3"> Space complexity is a parallel concept to time complexity. If we need to create an array of size n, this will require O(n) space. If we create a two-dimensional array of size n*n, this will require O(n2) space</p>
+<p class="li l3">Example:</p>
+<figure><img loading="lazy" src="img/datewise/image96.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="ds-2">DS:</h3>
+<h4 id="simple-memory-map">Simple Memory Map:</h4>
+<p>Array → store &amp; display data </p>
+<p>Map → fast lookup</p>
+<p>Set → uniqueness </p>
+<p>Tree → nested UI </p>
+<p>Stack → history </p>
+<p>Queue → processing order</p>
+<h3 id="apply-in-ui">Apply in UI: </h3>
+<p class="li l0">Example 1: Autocomplete</p>
+<figure><img loading="lazy" src="img/datewise/image97.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Example 2: Table rendering</p>
+<figure><img loading="lazy" src="img/datewise/image98.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Example 3: Duplicate removal</p>
+<figure><img loading="lazy" src="img/datewise/image99.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

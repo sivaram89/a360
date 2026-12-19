@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS: flex &amp; grid</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes</p>
+  <h1>CSS: flex &amp; grid</h1>
+  <p class="lede">Flexbox and grid notes.</p>
+</header>
+<p>June 15 2026</p>
+<h4 id="flex">Flex</h4>
+<p class="li l1">Common flex Gotchas</p>
+<p class="li l1">Flex shirnk, grow, etc</p>
+<h4 id="grid">Grid</h4>
+<p class="li l0">Flex vs Grid</p>
+<p class="li l1">Flexbox = Content-first layout : "I have these items. Arrange them in a line."</p>
+<p class="li l1">Grid = Layout-first design : "I have this structure. Place items into it."</p>
+<h2 id="sass">SASS</h2>
+<p class="li l0">Extend:</p>
+<p class="li l1"> %button-base {], .btn {@extend %button-base}</p>
+<p class="li l0">Partial: </p>
+<p class="li l1">_base-theme.sass, @use ‘base_theme’</p>
+<p class="li l0">Mixin: </p>
+<p class="li l1">Like functions. @mixin button-base($radius : 4px) {}, </p>
+<p class="li l1">@include button-base() or @include button-base(8px)</p>
+<p class="li l0">Q &amp; A:</p>
+<p class="li l1">Vv @mixin reuses styles by copying CSS and can accept parameters, while @extend reuses styles by merging selectors and cannot accept parameters. In modern Angular projects, mixins are generally preferred</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

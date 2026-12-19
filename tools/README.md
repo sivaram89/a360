@@ -40,3 +40,14 @@ A360_DOCS_SRC="../somewhere/Complete" node tools/port-reference-docs.js --dry
 
 Newer docs (TypeScript, project case studies) do not go through the porter at all — they are
 plain html files in `public/reference/`, shown by `shared/components/doc-frame`.
+
+## docx-to-notes.js — the "My Notes" pages
+
+```bash
+node tools/docx-to-notes.js          # or: A360_NOTES_SRC="../somewhere" node tools/docx-to-notes.js
+```
+
+Converts personal Word / text notes into `public/reference/notes/*.html`. The page list is
+`PAGES` in the script. Screenshots are extracted to `public/reference/notes/img/`, which is
+git-ignored. An optional git-ignored `tools/notes.local.json` adds local-only pages, word
+replacements, and patterns that make the run fail if they appear in a public page.

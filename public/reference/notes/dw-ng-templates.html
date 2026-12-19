@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular: templates</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes · Angular</p>
+  <h1>Angular: templates</h1>
+  <p class="lede">Binding, events, two-way binding, control flow, pipes, ng-content, ng-template, ng-container.</p>
+  <nav class="toc"><a href="#overview">Overview</a><a href="#binding-dynamic-text-properties-and-attributes">Binding dynamic text, properties and attributes</a><a href="#adding-event-listeners">Adding event listeners</a><a href="#two-way-binding">Two-way binding</a><a href="#control-flow">Control flow</a><a href="#pipes">Pipes</a><a href="#render-templates-from-a-parent-component-with-ng-c">Render templates from a parent component with ng-content</a><a href="#create-template-fragments-with-ng-template">Create template fragments with ng-template</a><a href="#grouping-elements-with-ng-container">Grouping elements with ng-container</a></nav>
+</header>
+<h2 id="overview">Overview</h2>
+<h2 id="binding-dynamic-text-properties-and-attributes">Binding dynamic text, properties and attributes</h2>
+<h2 id="adding-event-listeners">Adding event listeners</h2>
+<h2 id="two-way-binding">Two-way binding</h2>
+<h2 id="control-flow">Control flow</h2>
+<p class="li l1">What is this:</p>
+<p class="li l2">conditionally show, hide, and repeat elements</p>
+<p class="li l1">@if</p>
+<p class="li l2">Conditional display </p>
+<p class="li l3">@if (a &gt; b) {}</p>
+<p class="li l2">vv <a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">Referencing the conditional expression's result</a></p>
+<p class="li l3">The @if conditional supports saving the result of the conditional expression into a variable for reuse inside of the block</p>
+<p class="li l3">@if (user.profile.settings.startDate; as startDate) {  {{ startDate }}}</p>
+<p class="li l1">@for:</p>
+<p class="li l2">Use <b>track</b> to avoid unnecessary rerenders when items change</p>
+<p class="li l2">Unlike JavaScript loops, Angular’s @for does <b>not support flowcontrol statements</b> like break or continue</p>
+<p class="li l2">Track:</p>
+<p class="li l3">track tells Angular how to uniquely identify each item (like trackBy in *ngFor), improving performance</p>
+<p class="li l3">Why track:</p>
+<p class="li l3">Options for track</p>
+<p class="li l4">Unique property(best practice )</p>
+<pre><code>Use id: @for (item of items; track item.id) </code></pre>
+<p class="li l4">$index: (for static collections)</p>
+<p class="li l5">For static collections that never change, you can use $index to track each item </p>
+<p class="li l4">Item reference (fallback)</p>
+<p class="li l5">Avoid if possible — slower updates because Angular can’t map items efficiently when references mutates</p>
+<p class="li l2">*NgFor vs @for:</p>
+<p class="li l3">*ngFor often destroys/recreates elements when tracked properties change.</p>
+<p class="li l3">@for prioritizes <b>view reuse</b>: if the object reference is the same, Angular updates bindings instead of recreating the element.</p>
+<p class="li l3">ngFor uses Trackby @for uses track</p>
+<p class="li l2"><a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">Contextual variables in @for blocks</a></p>
+<p class="li l3">$count</p>
+<p class="li l3"> $index,</p>
+<p class="li l3"> $first: Whether the current row is the first row</p>
+<p class="li l3">$last</p>
+<div class="table"><table><thead><tr><th>$even: Whether the current row index is even<br>$odd<br>Above can be used with <b>let</b> also<br><a href="https://angular.dev/guide/templates/control-flow" target="_blank" rel="noopener">@for</a> with @empty<br>@empty block displays when there are no items</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="li l1">@Switch:</p>
+<figure><img loading="lazy" src="img/datewise/image103.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2"><b>No fallthrough</b></p>
+<p class="li l3">In JS, if you forget <b>break</b>, execution “falls through” to the next case.</p>
+<p class="li l3">In Angular’s <b>@switch</b>, <b>each case is isolated</b> — no need for break or return.</p>
+<p class="li l2">Note: it uses === compare </p>
+<p class="li l2">Exhaustive type checking</p>
+<figure><img loading="lazy" src="img/datewise/image104.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image105.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">If later you extend Status with 'pending', Angular will throw a template type error until you add a matching @case.</p>
+<p class="li l3">👉 This prevents runtime surprises and enforces futureproof safety.</p>
+<p class="li l2">Note:</p>
+<p class="li l3">Type Narrowing Works Only on Variables</p>
+<figure><img loading="lazy" src="img/datewise/image106.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">But <b>Workaround with @let</b></p>
+<p class="li l4">Assign the function/signal result to a variable first:</p>
+<p class="li l2"><b>Why This Matters</b></p>
+<p class="li l3"><b>Exhaustive checking</b> ensures you don’t miss cases when union types evolve.</p>
+<p class="li l2"><b>Type narrowing on variables</b> gives Angular the ability to validate your template at compile time.</p>
+<p class="li l1">My Question and clarification </p>
+<p class="li l2"><b>why the </b>track <b>expression </b>@for<b> blocks is so important</b></p>
+<p class="li l3">Imagine you have a list of items If you add, remove, or reorder items, Angular needs to decideWithout a <b>stable identity</b>, Angular can’t tell if an item is “the same” as before — so it may unnecessarily throw away DOM nodes and rebuild them, which is costly.</p>
+<p class="li l3">How track helps:</p>
+<p class="li l4">Angular uses item.id to map data &amp; DOM node</p>
+<p class="li l4">Without track : </p>
+<figure><img loading="lazy" src="img/datewise/image107.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l5">If you reorder items, Angular may throw away all &lt;input&gt; elements and recreate them</p>
+<p class="li l4">With track item.id</p>
+<figure><img loading="lazy" src="img/datewise/image108.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l5">Angular knows which &lt;input&gt; belongs to which item</p>
+<p class="li l5">Vv Reordering keeps the DOM nodes intact</p>
+<p class="li l1">Other relevant concept:</p>
+<p class="li l2"><b>What “Mutating” Means</b></p>
+<p class="li l3">Mutation means changing the inside of an object while keeping the same reference.</p>
+<p class="li l3"><b>Mutation</b> = changing the contents of an object <b>without changing its reference</b>.</p>
+<figure><img loading="lazy" src="img/datewise/image109.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image110.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Mutation more:</p>
+<p class="li l3"><b>🟢 Mutation &amp; Memory</b></p>
+<p class="li l4">In JavaScript, every object lives at a <b>memory address</b>.</p>
+<p class="li l4">A variable points to that address (the reference).</p>
+<p class="li l4"><b>Mutation</b> means: you change the contents of the object at that address, but the reference stays the same.</p>
+<figure><img loading="lazy" src="img/datewise/image111.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4">Angular sees the same reference → DOM node is reused, only bindings update.</p>
+<p class="li l3">if item is muted, i.e, new value entered then with item.id it is still same refence right then how angular identify?</p>
+<p class="li l4">vv <b>🟢 DOM Node Reuse vs Binding Update</b></p>
+<p class="li l5">When Angular reuses a DOM node, it doesn’t mean the content stays frozen.</p>
+<p class="li l5">Angular’s <b>change detection</b> runs after every mutation or replacement.</p>
+<p class="li l5">Change detection reevaluates template bindings ({{ item.name }}, [value]="item.name", etc.) and updates the DOM node’s properties accordingly.</p>
+<p class="li l4"><b>Why This Is Efficient</b></p>
+<p class="li l5">Reusing the DOM node avoids destroying and recreating the element (which is expensive).</p>
+<p class="li l5">Updating bindings is lightweight: Angular just sets the new property value on the existing node.</p>
+<p class="li l4">ANSWER:</p>
+<p class="li l5">When you mutate an object, Angular reuses the same DOM node because the reference and tracked property are stable, but its <b>change detection updates the bindings</b>, so the reused node reflects the new content without being recreated.</p>
+<h2 id="pipes">Pipes</h2>
+<p class="li l0">Pipe</p>
+<p class="li l1">Pipe: Pipes are special operators in Angular template expressions that allow you to transform data declaratively in your template. Uses Unix Pipe |</p>
+<p class="li l1">Example: &lt;h1&gt;Purchases from {{ company | titlecase }} on {{ purchasedOn | date }}&lt;/h1&gt;</p>
+<p class="li l1">Combining pipes: &lt;p&gt;The event will occur on {{ scheduledOn | date | uppercase }}.&lt;/p&gt;</p>
+<p class="li l1">Built-in Pipes:</p>
+<p class="li l2">Add with table for </p>
+<div class="table"><table><thead><tr><th><b>Pipe</b></th><th><b>Purpose</b></th><th><b>Example Usage</b></th></tr></thead><tbody></tbody></table></div>
+<p class="li l1">Passing parameters to pipes: &lt;p&gt;The event will occur at {{ scheduledOn | date: 'hh:mm' }}.&lt;/p&gt; So we can modify default Pipe Result,</p>
+<p class="li l1">Multiple parameters: &lt;p&gt;The event will occur at {{ scheduledOn | date: 'hh:mm' : 'UTC' }}.&lt;/p&gt;</p>
+<p class="li l1">How pipes work: Conceptually, pipes are functions that accept an input value and return a transformed value.</p>
+<p class="li l1">Pipe operator precedence: </p>
+<p class="li l2"> The pipe operator has lower precedence than other binary operators, including +, -, *, /, %, &amp;&amp;, ||, and ??.</p>
+<p class="li l2">&lt;!-- firstName and lastName are concatenated before the result is passed to the uppercase pipe --&gt;  {{ firstName + lastName | uppercase }}</p>
+<p class="li l2">The pipe operator has higher precedence than the conditional (ternary) operator.</p>
+<p class="li l1">Change detection with pipes:</p>
+<p class="li l2">Pure Pipes (Default)</p>
+<figure><img loading="lazy" src="img/datewise/image112.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Creating Custom pipes: </p>
+<p class="li l1">Using @Pipe decorator. Name and method is required</p>
+<p class="li l1">Implement “PipeTransform”</p>
+<p class="li l1">Note:	</p>
+<p class="li l2"> cameCase for name </p>
+<p class="li l3">@Pipe({ name: 'myCustom' })</p>
+<p class="li l3">PascalCase for method:</p>
+<pre><code>export class MyCustomPipe implements PipeTransform { ... }</code></pre>
+<p class="li l3">Can be customized for accepting parameters</p>
+<p class="li l1"><a href="https://angular.dev/guide/templates/pipes" target="_blank" rel="noopener">Detecting change within arrays or objects</a></p>
+<p class="li l2">By giving pure:false</p>
+<p class="li l0">For my understanding:</p>
+<p class="li l1">Pure, impure pipe, how pipe detect mutation</p>
+<p class="li l2"><b>Execution rule</b>: Pure pipes only re-run when the <b>input reference changes</b>.</p>
+<p class="li l3">For primitives (string, number, boolean, symbol) → value comparison.</p>
+<p class="li l3">For objects/arrays → reference comparison (===).</p>
+<p class="li l3"><b>Mutation problem</b>: If you mutate an object or array (change its contents but keep the same reference), Angular does not re-run the pipe.</p>
+<p class="li l4">arr.push(3); // same reference, mutated</p>
+<p>→ Pipe won’t re-execute.</p>
+<p class="li l1">Impure Pipe:</p>
+<p class="li l2"><b>Execution rule</b>: Impure pipes run <b>on every change detection cycle</b>, regardless of whether the input reference changed.</p>
+<p class="li l2"><b>vv</b> <b>Trade-off:</b> Less performant — can cause performance issues in large apps because they run very frequently.</p>
+<p class="li l1">How Pipes Detect Mutation</p>
+<p class="li l2"><b>Summary in one line:</b> Pure pipes only re-run when input references change, so mutations aren’t detected; impure pipes re-run every cycle and catch mutations, but they’re slower — immutability is the recommended way to make pure pipes reliable</p>
+<p class="li l0"><a href="https://angular.dev/guide/templates/pipes" target="_blank" rel="noopener">Using pipe logic outside templates</a></p>
+<p class="li l1">Pipes are template operators designed to transform data declaratively in templates. When you need the same transformation logic in a service, a utility class, or any other non-template context, <b>avoid injecting the pipe class</b>. Pipes are not designed as injectable services</p>
+<p class="li l1">Solution 1:	</p>
+<p class="li l2">Keep the logic in service, not the Pipe 😊</p>
+<p class="li l2">Again don’t import custom pipes into service </p>
+<p class="li l2">Add Example</p>
+<p class="li l1">Solution 2: </p>
+<p class="li l2"><a href="https://angular.dev/guide/templates/pipes" target="_blank" rel="noopener">Use formatting functions for built-in pipes</a></p>
+<p class="li l2">Add Example </p>
+<h2 id="render-templates-from-a-parent-component-with-ng-c">Render templates from a parent component with ng-content</h2>
+<h2 id="create-template-fragments-with-ng-template">Create template fragments with ng-template</h2>
+<p class="li l1"><b>Core Concept</b></p>
+<p class="li l0">&lt;ng-template&gt; is inspired by the native HTML &lt;template&gt; element.</p>
+<p class="li l0">It defines a <b>template fragment</b> that is <b>not rendered by default</b>.</p>
+<p class="li l0">Angular represents it as a TemplateRef object, which you can render dynamically.</p>
+<p class="li l1">Why do we need it?</p>
+<p class="li l2">Without ng-template: Angular renders immediately.</p>
+<p class="li l2">With this: Angular keeps it hidden until someone says: "Render this template now."</p>
+<p class="li l1"><b>1. Create Fragment</b></p>
+<p>&lt;ng-template #message&gt;</p>
+<p>&lt;p&gt;Hello User&lt;/p&gt;</p>
+<p>&lt;/ng-template&gt;</p>
+<p>Nothing appears on screen yet.</p>
+<p class="li l1"><b>2. Get TemplateRef</b></p>
+<p class="li l2">Option A: Template Reference Variable (Simplest)</p>
+<p>&lt;ng-template #message&gt;</p>
+<p>&lt;p&gt;Hello User&lt;/p&gt;</p>
+<p>&lt;/ng-template&gt;</p>
+<p>			&lt;!-- Reference it elsewhere in the template --&gt;</p>
+<p class="li l2">Option B: Using viewChild Query</p>
+<p>message = viewChild&lt;TemplateRef&lt;unknown&gt;&gt;('message');</p>
+<p class="li l2">Option C: Injecting in a directive</p>
+<p>templateRef = inject(TemplateRef);</p>
+<p class="li l1">Structural directive:</p>
+<p class="li l2"><b>Structural Directives</b>: Control <b>what renders</b> in the DOM (condition, loops, etc.)</p>
+<p class="li l2"><b>Syntax</b>: *</p>
+<p class="li l2">Common Built-in Structural Directives</p>
+<p class="li l3">*ngIf - Conditional Rendering</p>
+<p class="li l3">*ngFor</p>
+<p class="li l3">*ngSwitch - Multiple Conditions</p>
+<p>&lt;p *ngIf="isVisible"&gt;This shows when condition is true&lt;/p&gt;</p>
+<h2 id="grouping-elements-with-ng-container">Grouping elements with ng-container</h2>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auth strategies &amp; JS basics</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes</p>
+  <h1>Auth strategies &amp; JS basics</h1>
+  <p class="lede">Opening notes: change detection triggers, auth strategies, variables, void, instanceof, errors.</p>
+</header>
+<p class="li l0">MarkforCheck</p>
+<p class="li l1">When is needed:</p>
+<p class="li l2">For Asyc data receiving</p>
+<p class="li l1">Auto updated on</p>
+<p class="li l2">Input() data from parent</p>
+<p class="li l0">Type assertion “as”</p>
+<p class="li l1">For compile time check only</p>
+<p class="li l1">Instance of, isArray() : checks run time</p>
+<h3 id="auth-stratigies">AUTH STRATIGIES</h3>
+<figure><img loading="lazy" src="img/datewise/image1.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image2.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image3.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p><b>XSS vs CSRF, Asymmetry vs Symmetry, httpOnly</b></p>
+<h2 id="js">JS</h2>
+<p class="li l0">Case sensitive</p>
+<h4 id="variable">Variable</h4>
+<p class="li l0">Var vs let</p>
+<p class="li l1">Var can be redeclared , var x =10, var x=12; but not let</p>
+<p class="li l1">let and const does <b>not bind</b> to this</p>
+<p class="li l1">let and const are <b>not hoisted</b> [ Meaning: You can use the variable before it is declared ]</p>
+<p class="li l0">Const:</p>
+<p class="li l1">JavaScript const variables must be assigned a value when they are declared:</p>
+<figure><img loading="lazy" src="img/datewise/image4.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Misleading: For array, object: It does not define a constant value. It defines a constant reference to a value.</p>
+<p class="li l2">We can change value, but not re create the ARRAY</p>
+<p class="li l1">By default block scope</p>
+<p class="li l1">IMMUTABLE: if we want immutability use object.freeze(obj) or readonly in typescript</p>
+<p class="li l0">Data Types: variable to hold 8 types of data</p>
+<p class="li l1">String, number, bigInt, Boolean, object, null, undefined, symbol</p>
+<h4 id="void">Void</h4>
+<h4 id="instance-of">Instance of</h4>
+<p class="li l0"><b>TL;DR</b> — In today's Angular/TS, instanceof is primarily used for <b>error handling</b>, <b>type narrowing</b>, and <b>checking class-based objects</b> (forms, custom errors, DOM events). It does <b>not</b> work on plain API JSON objects — use in or type guards for those</p>
+<figure><img loading="lazy" src="img/datewise/image5.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image6.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image7.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/datewise/image8.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">TypeError, etc</p>
+<h4 id="error">Error</h4>
+<p class="li l0">Super</p>
+<p class="li l1">super() is mandatory when you extends.</p>
+<figure><img loading="lazy" src="img/datewise/image9.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Constructors for derived classes must contain a 'super' call.</p>
+<figure><img loading="lazy" src="img/datewise/image10.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

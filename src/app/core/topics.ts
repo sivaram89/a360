@@ -78,6 +78,12 @@ export const TOPIC_GROUPS: TopicGroup[] = [
       ...LOCAL_TOPICS,
       { no: '20', path: 'sz', label: 'sz', icon: '🚀', blurb: 'sz.' },
     ],
+  },
+  {
+    title: 'My Notes',
+    topics: [
+      { no: '22', path: 'notes', label: 'Plans & raw notes', icon: '📒', blurb: 'Learning plans and unpolished study notes: TypeScript, JavaScript, Angular, CSS, DSA, testing, Docker.', done: true },
+    ],
   }
 ];
 

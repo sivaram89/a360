@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit tests &amp; code coverage</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Angular quick refresh · 2025</p>
+  <h1>Unit tests &amp; code coverage</h1>
+  <p class="lede">Jasmine, Karma, TestBed, and reading a coverage report.</p>
+  <nav class="toc"><a href="#unit-test-case">UNIT TEST CASE</a><a href="#code-coverage">CODE COVERAGE</a></nav>
+</header>
+<h2 id="unit-test-case">UNIT TEST CASE</h2>
+<p>Jasmine:</p>
+<p class="li l0">Jasmine and Karma are usually used together to perform Unit testing or integration testing</p>
+<p class="li l0"><b>Karma Integration:</b> Karma, a test runner created by the Angular team, facilitates running Jasmine tests in real browsers, enabling testing across various environments</p>
+<p>Jasmine: The Testing Framework</p>
+<p class="li l0"><b>Role</b>: Jasmine is a JavaScript testing framework that allows you to write and organize your tests. </p>
+<p class="li l0"><b>Syntax</b>: It provides functions to structure your tests:</p>
+<p class="li l1">describe(): Groups related tests together. </p>
+<p class="li l1">it(): Defines an individual test case. </p>
+<p class="li l1">beforeEach(): Executes code before each test case to set up the environment. </p>
+<p class="li l1">expect(): Used to make assertions about the code's behavior. </p>
+<p>TestBed:</p>
+<p class="li l0">The TestBed prepares the environment, and then you use Jasmine's describe, it, and expect to write the actual test logic</p>
+<p class="li l0">Jasmine is a language or syntax for writing tests; the TestBed is a tool for setting up the environment for those tests within an Angular application</p>
+<p class="li l0">Jasmine is a general JavaScript testing framework, while the TestBed is specific to testing Angular components and modules</p>
+<p>Why jasmine:</p>
+<p class="li l0">Default Integration by angualar</p>
+<p class="li l0">Built-in Features</p>
+<p class="li l0"><a href="https://jasmine.github.io/" target="_blank" rel="noopener"><b>Jasmine</b></a> is a behavior-driven development <b>framework for testing</b> JavaScript code. It does not depend on any other JavaScript frameworks. It does not require a DOM. And it has a clean, obvious syntax so that you can easily write tests</p>
+<p class="li l0"><b>Community and Documentation:</b> It has a well-established community</p>
+<p class="li l0"><b>Behavior-Driven Development (BDD):</b> Jasmine follows a BDD style, providing a clear and readable syntax for writing tests using describe, it, and expect functions</p>
+<p>Testing:</p>
+<p class="li l0"><b>Testing pyramid</b></p>
+<p class="li l0">Unit test 70%</p>
+<p class="li l0">Integration test 15 %</p>
+<p class="li l0">E2E test 15%</p>
+<p class="li l1">Playright  - popular</p>
+<p class="li l1">Protractor  - popular but deprecated</p>
+<p>Note:</p>
+<p class="li l0">Jest is popular nowadays</p>
+<p class="li l0"><b>(popular + modern choice):</b></p>
+<p class="li l1">Jest + Angular Testing Library for unit tests,</p>
+<p class="li l1">Playwright (or Cypress) for E2E,</p>
+<p class="li l1">ESLint + Prettier for lint/format,</p>
+<p class="li l1">SonarQube + Husky for quality in CI,</p>
+<p class="li l1">GitHub Actions for automation.</p>
+<p>Concepts:</p>
+<p class="li l0"><b>Randomize tests</b></p>
+<p class="li l0">Excluding files from coverage</p>
+<p class="li l1">Use patterns to ignore generated/irrelevant files</p>
+<p class="li l0"><b>Tips to improve coverage (and what to test)</b></p>
+<p><b>Test runner:</b></p>
+<p><b>Keywords:</b></p>
+<p class="li l0">Assertion:</p>
+<p class="li l1">A statement in your test that checks if actual result equals expected result. </p>
+<p class="li l1">Example: <b>expect(service.add(2,3)).toBe(5);</b></p>
+<p class="li l0">TestBed (Angular specific)</p>
+<p class="li l1">Angular utility for creating a test environment with dependency injection</p>
+<p class="li l0">Mock / Stub / Spy</p>
+<p class="li l1">Mock</p>
+<p class="li l1">Stub</p>
+<p class="li l1">Spy</p>
+<p class="li l0">tdd vs bdd</p>
+<p class="li l1">Tdd: focus on code</p>
+<p class="li l1">Bdd: focus on requirement </p>
+<h2 id="code-coverage">CODE COVERAGE</h2>
+<p>Code change:</p>
+<p class="li l0">Use  imports: [AppComponent],</p>
+<p class="li l0">schemas: [NO_ERRORS_SCHEMA],       // to ignore unknown elements</p>
+<p class="li l0">TestBed:</p>
+<p class="li l1">What:</p>
+<p class="li l2"> It’s Angular’s <b>testing utility</b> that lets you create a <b>mini Angular environment</b> inside your test</p>
+<p class="li l1">Why use:</p>
+<p class="li l2">It provides Angular’s <b>dependency injection</b>, change detection, and template compilation so you can test components/services <b>the same way Angular runs them</b></p>
+<p class="li l1"><b>TestBed</b> is used to simulate Angular’s runtime environment inside your unit tests.<br>It gives you:</p>
+<p class="li l2">Dependency Injection</p>
+<p class="li l2">Template compilation</p>
+<p class="li l2">Change detection</p>
+<p class="li l2">Control to swap real services with mocks</p>
+<p class="li l0">Fixure:</p>
+<p class="li l1">When we call TestBed.createComponent(SomeComponent), Angular gives back a <b>ComponentFixture</b></p>
+<p class="li l1">It’s a wrapper around both:</p>
+<p class="li l2">The <b>component instance</b> (class: componentInstance), and</p>
+<p class="li l2">The <b>rendered DOM</b> of that component (via nativeElement).</p>
+<p class="li l1">Why fixure:</p>
+<p class="li l2">Without fixture, you’d only be testing the <b>class</b> (no HTML, no Angular lifecycle).<br>With fixture, you test both the <b>component logic</b> and the <b>template rendering</b> — like Angular really runs it.</p>
+<p class="li l1">Common properties:</p>
+<p class="li l2">fixture.componentInstance → the actual TypeScript class instance (MyComponent).</p>
+<p class="li l2">fixture.nativeElement → the compiled DOM (like using document.querySelector).</p>
+<p class="li l2">fixture.debugElement → Angular’s richer wrapper for DOM + DI lookups.</p>
+<p class="li l2">fixture.detectChanges() → runs Angular change detection, updating the DOM with the latest values.</p>
+<p class="li l2">fixture.whenStable() → resolves when all async tasks (Promises, timers) in the component finish.</p>
+<figure><img loading="lazy" src="img/quick/image22.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image23.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Describe</p>
+<p class="li l1">Used to <b>group related tests</b> together</p>
+<p class="li l1">Takes 2 arguments:</p>
+<p class="li l2">A string → name of the group (shows up in test output).</p>
+<p class="li l2">A function → contains the actual tests (it(...)) and setup code.</p>
+<figure><img loading="lazy" src="img/quick/image24.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image25.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0"><b>beforeEach</b></p>
+<p class="li l1">Runs <b>before every it test inside the same describe block</b></p>
+<p class="li l1">Why:</p>
+<p class="li l2">Without beforeEach, one test could modify component state (like changing title), and that state might leak into the next test → flaky tests</p>
+<p class="li l2">beforeEach: ensures <b>isolation</b> (tests won’t interfere with each other).</p>
+<p class="li l2"><b>beforeEach</b> = reset/setup before every test, so each test is independent</p>
+<p>Oct 2025</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

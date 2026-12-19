@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angular: components</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Date-wise notes · Angular</p>
+  <h1>Angular: components</h1>
+  <p class="lede">Component notes.</p>
+</header>
+<p>Components:</p>
+<p>1) Anatomy of a component: </p>
+<p>2) selectors</p>
+<p>3) styling</p>
+<p class="li l0">Concept</p>
+<p class="li l1">Style scoping</p>
+<p class="li l0">Code:</p>
+<p class="li l1">ng:deep, :host</p>
+<p class="li l1">ViewEncapsulation.Emulated, ViewEncapsulation.Shadow</p>
+<p class="li l0">Takeaway: </p>
+<p class="li l1">Style scoping:</p>
+<p class="li l2">ViewEncapsulation.Emulated[angular attaches unique attributes], </p>
+<p class="li l2">ViewEncapsulation.ShadowDom, </p>
+<p class="li l2">ViewEncapsulation.None</p>
+<p class="li l1">::ng-deep is depricated: use global style for ngprime, :host for host element</p>
+<p class="li l1">ViewEncapsulation.Shadow vs ViewEncapsulation.Emulated: </p>
+<p class="li l2">Emulated: Simulated Scoping. Best for most apps</p>
+<p class="li l2">Shadow: native scoping. Best for reusable web components or any strict isolation require.Pros: Styles wont leak, Cons: Harder to override by global like bootstrap</p>
+<p class="li l1">Tips: Use ViewEncapsulation.None to make any style as global</p>
+<p class="li l1">Tips: Use ViewEncapsulation.None to make any style as global</p>
+<p>4)Accepting data with input properties</p>
+<p class="li l0">Syntax:</p>
+<p class="li l1">Input</p>
+<p class="li l2">Old: Decorator based input</p>
+<p class="li l3">@Input() name = 0;</p>
+<p class="li l3">Like @input hidemenu = false;</p>
+<p class="li l2">Signal based</p>
+<p class="li l3">name = input(“value”)</p>
+<p class="li l3">Why signal<b>: </b></p>
+<p class="li l4"><b>Reactive by default</b>: Inputs are signals, so you can plug them directly into computed or effect. </p>
+<p class="li l4">So No need for manual change detection or ngOnChanges</p>
+<p class="li l4">Transforms Builtin. Example</p>
+<p class="li l5">Vv widthPx = input('', { transform: (v: number) =&gt; `${v}px` });</p>
+<p class="li l1">Model Inputs</p>
+<p class="li l2">Define with model() instead of input(): Angular auto-creates an output</p>
+<p class="li l1">Output</p>
+<p>5) Custom events with outputs</p>
+<p class="li l0">Syntax</p>
+<p class="li l1">@Output, emit</p>
+<figure><img loading="lazy" src="img/datewise/image100.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Alias:</p>
+<p class="li l2">Using different name for outside binding and different for internal</p>
+<p class="li l3">Help in migrating old project, etc</p>
+<p>6) Content projection with ng-content</p>
+<p class="li l0">What it does:</p>
+<p class="li l1">Acts as a <b>placeholder</b> inside a component’s template. It renders inside ng-content</p>
+<p class="li l0">Use of this:</p>
+<p class="li l1"><b>Reusability</b> → One component, many uses</p>
+<p class="li l1">Note: Just acts as a placeholder so dynamically we can pass content . So useful for building reusable component like Modal window, etc. So <b>Reusable</b> by different modal dynamically.Not fixed data, and data just comes from parent where component is called like <b>&lt;card&gt; // dynamic data &lt;h1&gt;Title&lt;/h1&gt; &lt;/card&gt;</b></p>
+<p class="li l0">Syntax:</p>
+<pre><code>&lt;ng-content&gt;&lt;/ng-content&gt;
+ngProjectAs:just alias to custom tag so that we can reuse native elements also for content projection
+Default content</code></pre>
+<p class="li l0">Key features:</p>
+<p class="li l1">Multiple slots</p>
+<p class="li l1">Fallback content support</p>
+<p class="li l0">Caveat:</p>
+<p class="li l1">&lt;ng-content&gt; is <b>static</b> → cannot be added/removed at runtime. Avoid Avoid conditional rendering with <b>@if/@for</b> directly on &lt;ng-content&gt;</p>
+<p class="li l1">Even though <b>projected content</b> (via &lt;ng-content&gt;) is displayed inside the child component, it is still <b>owned by the parent</b></p>
+<p class="li l1"><b>Side effect: </b>Change detection → Projected content is checked when the parent runs change detection</p>
+<p>7) Component host elements</p>
+<p class="li l0">How it works under the hood:</p>
+<p class="li l1">Angular creates an instance of a component for every HTML element that matches the component's selector, ie host element.</p>
+<p class="li l0">Use Cases:</p>
+<p class="li l1">Add <b>accessibility attributes</b> (roles, ARIA)</p>
+<p class="li l1">Handle <b>events directly on the host</b> (e.g., keydown, click).</p>
+<p class="li l1">Apply <b>dynamic styles</b> or CSS variables for theming</p>
+<p class="li l1">Read <b>static attributes</b> from the host for configuration </p>
+<p class="li l0">Binding Collisions</p>
+<p class="li l1">Example:</p>
+<p class="li l2">Parent:</p>
+<pre><code>&lt;profile-photo role="group" [id]="otherId"&gt;&lt;/profile-photo&gt;
+</code></pre>
+<p class="li l2">Child :</p>
+<pre><code>@Component({
+  selector: 'profile-photo',
+  host: {
+    'role': 'presentation',
+    '[id]': 'id'
+  }
+})
+export class ProfilePhoto {
+  id = 'compId';
+}</code></pre>
+<p class="li l1">Rules:</p>
+<p class="li l2"> Note:</p>
+<p class="li l3">What is static:</p>
+<p class="li l4">&lt;profile-photo role="group" id="fixedId"&gt;&lt;/profile-photo&gt;</p>
+<p class="li l3">Dynamic:</p>
+<p class="li l4">&lt;profile-photo [id]="otherId"&gt;&lt;/profile-photo&gt;</p>
+<p class="li l2">both <b>static</b> -  the parent wins.</p>
+<p class="li l3">&lt;profile-photo role="group"&gt; → role = "group".</p>
+<p class="li l2">Static vs <b>dynamic</b> - dynamic wins.</p>
+<p class="li l3">If component binds [id]="id", it overrides static id="123"</p>
+<p class="li l2">Both <b>dynamic</b>, the <b>component’s host binding wins</b>.</p>
+<p class="li l3">If parent [id]="otherId" and component [id]="id", the component’s binding takes priority</p>
+<p class="li l0">Inject Host Attributes</p>
+<p class="li l1">What: </p>
+<p class="li l2">Sometimes you want to <b>read static attributes</b> from the host element for configuration without explicitly passing using @Input</p>
+<p class="li l2">If the parent writes &lt;app-button variation="primary"&gt;, the child can peek at that label</p>
+<p class="li l1">Use of this:</p>
+<p class="li l2">This is useful for <b>lightweight configuration</b> (themes, modes, variations) without needing inputs/signals</p>
+<p class="li l1">Note:</p>
+<p class="li l2"><b>Static only</b> → You cannot use [variation]="dynamicValue". That won’t work</p>
+<p>8) Component Lifecycle</p>
+<p class="li l0">What is this:</p>
+<p>A component's <b>lifecycle</b> is the sequence of steps that happen between the component's creation and its destruction</p>
+<p class="li l0">But components responds automaticaly to @input chnage right why ngOnChnages</p>
+<p class="li l1">If you just want the new value reflected in the template → Angular does it automatically. BUT, below</p>
+<p class="li l1">For example , based on input value change if we need to load api with new id we can use this. Value is being set by default but for further operation on input change we might need this.</p>
+<p class="li l0">Think of it this way:</p>
+<p class="li l1">Setup state → constructor, ngOnInit</p>
+<p class="li l1">React to changes → ngOnChanges, ngDoCheck</p>
+<p class="li l1">Work with DOM → ngAfterContentInit, ngAfterViewInit</p>
+<p class="li l1">Cleanup → ngOnDestroy</p>
+<p class="li l0">ngAfterContentInit vs ngAfterViewInit</p>
+<p class="li l1">Once, after Angular inserts external content into the component</p>
+<p class="li l2">It watches : <b>Projected content</b> → elements passed from the parent into &lt;ng-content&gt; slots</p>
+<p class="li l1">Once, after Angular initializes the component’s own template</p>
+<p class="li l2">It watches : <b>View children</b> → elements declared inside the component’s own template (@ViewChild, @ViewChildren)</p>
+<p>9) Referencing component children with queries</p>
+<p class="li l0"><b>What This Is About</b></p>
+<p class="li l1">This guide explains how Angular components can <b>reference their child elements</b> (components, directives, DOM nodes) using <b>queries</b>. Queries let you programmatically access children inside your component’s <b>own template (view queries)</b> or <b>projected content (content queries)</b></p>
+<p class="li l0"><b>But why this is needed at all:</b></p>
+<p class="li l1">Vv without this Query:</p>
+<p class="li l2">You could rely on @Input<b> / </b>@Output for parent-child communication</p>
+<p class="li l2">hack with <b>template refs (</b>#var<b>)</b> and DOM selectors</p>
+<p class="li l3">But: These work fine for simple cases, but they break down when you need <b>direct references</b> to child components or DOM nodess</p>
+<p class="li l1">Why Queries Are Needed</p>
+<p class="li l2">Vv Queries exist because sometimes you don't want to talk to a child component through data/events, you want the actual child component instance so you can call its methods or access its DOM directly</p>
+<p class="li l1">But why template reference needed? </p>
+<p class="li l1">But why do need to control children</p>
+<p class="li l0">Example:</p>
+<p>With id:The problem: You're getting the DOM element, not the Angular form object</p>
+<p>Form Validation: Why Query Is Required</p>
+<p>typescript</p>
+<p>// ❌ DOESN'T WORK (won't give you what you expect)</p>
+<p>@Component({</p>
+<p>  template: `&lt;form id="myForm"&gt;&lt;input type="email" /&gt;&lt;/form&gt;`</p>
+<p>})</p>
+<p>export class LoginComponent {</p>
+<p>  submit() {</p>
+<p>    const form = document.getElementById('myForm'); // Gets HTMLElement</p>
+<p>    console.log(form.valid);  // ❌ ERROR! HTMLElement has no .valid property</p>
+<p>  }</p>
+<p>}</p>
+<p class="li l0"> Types</p>
+<p class="li l1"><b>View queries</b> → your own template children.</p>
+<p class="li l2">Target elements inside the component’s <b>own template</b>.</p>
+<p class="li l2">Functions: viewChild, viewChildren.</p>
+<p class="li l1"><b>Content queries</b> → parent-projected children.</p>
+<p class="li l2">Target elements <b>projected into </b>&lt;ng-content&gt;<b> slots</b> by a parent.</p>
+<p class="li l2">Functions: contentChild, contentChildren.</p>
+<p class="li l1">Required Queries</p>
+<p class="li l2">viewChild.required() or contentChild.required() → ensures the child <b>must exist</b>.</p>
+<p class="li l2">If missing, Angular throws an error.</p>
+<p class="li l0">Viewchild(function) vs @viewchild(Decorator)</p>
+<p class="li l1">Table comparison:</p>
+<div class="table"><table><thead><tr><th><b>Result type</b></th><th>Signal (reactive)</th><th>Direct reference</th></tr></thead><tbody><tr><td><b>Availability</b></td><td>Reactive immediately</td><td>After ngAfterViewInit (or ngOnInit if static: true)</td></tr><tr><td><b>Updates</b></td><td>Auto-updates via signal</td><td>Updates, but not reactive in computed contexts</td></tr><tr><td><b>Best for</b></td><td>New projects using signals</td><td>Legacy projects or decorator-based style</td></tr></tbody></table></div>
+<p class="li l1">@Viewchild:</p>
+<p class="li l2">Value becomes available only after ngAfterViewInit.</p>
+<p>10) Using DOM APIs</p>
+<p class="li l0"><b>The Full Picture</b></p>
+<p>Angular gives you <b>multiple ways</b> to interact with DOM, in order of preference:</p>
+<p class="li l0">Template Bindings (best) - (Avoid DOM APIs)</p>
+<p>&lt;input [value]="name" (click)="onClick()" /&gt;</p>
+<p><b>Why:</b> Angular automatically updates DOM. No manual manipulation.</p>
+<p class="li l0">Queries (good) - (When You Need to Control Children)</p>
+<p>@ViewChild('input') input!: ElementRef;</p>
+<p><b>Why:</b> Scoped, type-safe, Angular manages lifecycle.</p>
+<p class="li l0">DOM APIs (necessary evil) -  Rare</p>
+<p>ElementRef, Renderer2, afterEveryRender</p>
+<p><b>Level 3: DOM APIs (Rare Cases)</b></p>
+<p>From the official docs, <b>only use when:</b></p>
+<p class="li l0">Managing focus</p>
+<p class="li l0">Measuring element geometry (getBoundingClientRect)</p>
+<p class="li l0">Reading text content</p>
+<p class="li l0">Setting up observers (MutationObserver, ResizeObserver)</p>
+<p><b>3A. ElementRef (Access host element)</b></p>
+<p>typescript</p>
+<p>// Access THIS component's host element</p>
+<p>@Component({</p>
+<p>  selector: 'app-profile',</p>
+<p>  template: `&lt;div&gt;Profile&lt;/div&gt;`</p>
+<p>})</p>
+<p>export class ProfileComponent {</p>
+<p>  constructor() {</p>
+<p>    const elementRef = inject(ElementRef);</p>
+<p>    console.log(elementRef.nativeElement);  // The &lt;app-profile&gt; element</p>
+<p>  }</p>
+<p>}</p>
+<p><b>3B. afterEveryRender / afterNextRender (Safe timing)</b></p>
+<p>typescript</p>
+<p>// ✅ SAFE - Runs after DOM fully renders</p>
+<p>@Component({</p>
+<p>  template: `&lt;input /&gt;`</p>
+<p>})</p>
+<p>export class SearchComponent {</p>
+<p>  constructor() {</p>
+<p>    afterNextRender(() =&gt; {</p>
+<p>      // DOM is guaranteed to exist here</p>
+<p>      document.querySelector('input')?.focus();</p>
+<p>    });</p>
+<p>  }</p>
+<p>}</p>
+<p><b>Why:</b> Angular guarantees DOM is ready. Lifecycle hooks don't guarantee this.</p>
+<p><b>3C. Renderer2 (Style encapsulation + animations)</b></p>
+<p>typescript</p>
+<p>// For operations that need Angular integration</p>
+<p>@Component({...})</p>
+<p>export class MyComponent {</p>
+<p>  constructor(private renderer: Renderer2) {</p>
+<p>    // Renderer2 respects style encapsulation</p>
+<p>    // Integrates with Angular animations</p>
+<p>  }</p>
+<p>}</p>
+<p><b>When to use:</b> Rarely. Only when you need Angular's style/animation integration.</p>
+<p class="li l0">Direct DOM (never) - Never</p>
+<p>document.getElementById, innerHTML</p>
+<p><b>Why:</b></p>
+<p class="li l0">No timing guarantee (might not exist yet)</p>
+<p class="li l0">Global scope (conflicts)</p>
+<p class="li l0">No type safety</p>
+<p class="li l0">XSS vulnerability (innerHTML)</p>
+<p class="li l0">Angular doesn't know about it</p>
+<figure><img loading="lazy" src="img/datewise/image101.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Common mistakes:</p>
+<p><b>Common Mistakes</b></p>
+<p>❌ <b>Accessing DOM in ngOnInit</b></p>
+<p>typescript</p>
+<p>ngOnInit() {</p>
+<p>  this.input.nativeElement.focus();  // ❌ DOM not ready</p>
+<p>}</p>
+<p>✅ <b>Use afterNextRender instead</b></p>
+<p>typescript</p>
+<p>constructor() {</p>
+<p>  afterNextRender(() =&gt; {</p>
+<p>    this.input.nativeElement.focus();  // ✅ DOM guaranteed</p>
+<p>  });</p>
+<p>}</p>
+<p>❌ <b>Setting innerHTML</b></p>
+<p>typescript</p>
+<p>this.container.nativeElement.innerHTML = userInput;  // ❌ XSS!</p>
+<p>✅ <b>Use binding instead</b></p>
+<p>typescript</p>
+<p>template: `&lt;div [innerHTML]="userInput"&gt;&lt;/div&gt;`  // ✅ Angular sanitizes</p>
+<p>❌ <b>Directly modifying child state</b></p>
+<p>typescript</p>
+<p>this.child.value = 'new';  // ❌ Breaks change detection</p>
+<p>✅ <b>Call public method instead</b></p>
+<p>typescript</p>
+<p>this.child.setValue('new');  // ✅ Clean</p>
+<p class="li l0">Avoid:</p>
+<p class="li l1"><b>Avoid direct DOM manipulation whenever possible.</b> Always prefer expressing your DOM's structure in component templates and updating that DOM with bindings.</p>
+<p class="li l1"><b>Render callbacks never run during server-side rendering or build-time pre-rendering.</b></p>
+<p class="li l1"><b>Never directly manipulate the DOM inside of other Angular lifecycle hooks</b>. Angular does not guarantee that a component's DOM is fully rendered at any point other than in render callbacks. Further, reading or modifying the DOM during other lifecycle hooks can negatively impact page performance by causing <a href="https://web.dev/avoid-large-complex-layouts-and-layout-thrashing" target="_blank" rel="noopener">layout thrashing</a>.</p>
+<p class="li l0">Angular System Basics</p>
+<p class="li l1">Angular manages the <b>DOM for you</b> — it creates, updates, and removes elements when state changes.</p>
+<p class="li l1">You normally don’t touch the DOM directly (like document.querySelector) because Angular already keeps everything in sync.</p>
+<p class="li l1">But sometimes you need <b>special control</b> (focus, measure, integrate with libraries). That’s where <b>queries + DOM APIs</b> come in.</p>
+<p class="li l0"><b>🧩 Why Not Just Use id or class</b></p>
+<p class="li l1">id/class only give you <b>raw DOM nodes</b>, not Angular component instances.</p>
+<p class="li l1">They don’t update reactively when Angular re-renders.</p>
+<p class="li l1">They bypass Angular’s lifecycle → can break or cause errors.</p>
+<p class="li l1">Queries ensure you get the <b>right element at the right time</b>.</p>
+<p class="li l0">why dom api (ElementRef.nativeElement, Renderer2)? why cant id or class</p>
+<p class="li l1">Why cant id:</p>
+<p class="li l2">id/class are <b>global DOM selectors</b> (document.getElementById, querySelector).</p>
+<p class="li l2">They don’t know about Angular’s <b>component tree</b> or lifecycle.</p>
+<p class="li l2">If Angular re-renders, hides, or recreates elements, your raw DOM reference may break.</p>
+<p class="li l2">They only give you a <b>bare DOM node</b>, not the Angular <b>component instance</b> (so you can’t call child methods like form.reset()).</p>
+<p class="li l1"><b>Why ElementRef.nativeElement</b></p>
+<p class="li l2">ElementRef is Angular’s wrapper around a DOM element.</p>
+<p class="li l2">It gives you the <b>host element</b> of a component or a specific child safely.</p>
+<p class="li l1"><b>🚀 Practical Use Cases</b></p>
+<p class="li l2"><b>ElementRef</b>:</p>
+<p class="li l3">Focus an input (input.nativeElement.focus()).</p>
+<p class="li l3">Measure geometry (getBoundingClientRect()).</p>
+<p class="li l3">Pass DOM node to a chart/map library.</p>
+<p class="li l2"><b>Renderer2</b>:</p>
+<p class="li l3">Dynamically set styles (setStyle).</p>
+<p class="li l3">Add/remove classes (addClass, removeClass).</p>
+<p class="li l3">Attach event listeners (listen).</p>
+<p class="li l3">Update animation properties safely.</p>
+<p class="li l1">👉 <b>Summary in one line:</b></p>
+<p class="li l2">id/class = raw DOM, unsafe, not Angular-aware.</p>
+<p class="li l2">ElementRef.nativeElement = safe reference to a DOM node inside Angular.</p>
+<p class="li l2">Renderer2 = Angular’s secure, cross-platform way to manipulate DOM.</p>
+<p>11) Inheritance</p>
+<p>12) Programmatically rendering components</p>
+<p>13) Advanced component configuration</p>
+<p>14) Angular elements overview</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

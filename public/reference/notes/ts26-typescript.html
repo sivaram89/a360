@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript: types, assertions, narrowing</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">TypeScript notes · 2026</p>
+  <h1>TypeScript: types, assertions, narrowing</h1>
+  <p class="lede">any vs unknown, never, index signatures, enum vs union, utility types, assertions, type guards.</p>
+  <nav class="toc"><a href="#assertions">Assertions</a><a href="#type-guards-narrowing">Type Guards, Narrowing</a><a href="#revisit-more-example-don-t-get-it-now">Revisit / more example / don’t get it now</a></nav>
+</header>
+<h3 id="types">Types:</h3>
+<h4 id="any-vs-unknown">Any vs unknown:</h4>
+<p class="li l0">Use unknown instead of any &amp; narrow it </p>
+<p class="li l0">any → disables type checking, unknown → forces type checking before usage</p>
+<figure><img loading="lazy" src="img/ts26/image1.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h4 id="never">Never</h4>
+<p class="li l0">“This value will NEVER exist”</p>
+<p class="li l0">Use cases</p>
+<p class="li l1">1: Function that never returns any value</p>
+<figure><img loading="lazy" src="img/ts26/image2.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>“This function never gives back a value”</p>
+<p class="li l1">1: Used in exhaustive checking</p>
+<p class="li l2">Like : const x: never = value;</p>
+<figure><img loading="lazy" src="img/ts26/image3.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h4 id="index-signature">index signature</h4>
+<p class="li l0">When to use: I don’t know all the keys beforehand, but I know the type of keys and type of values</p>
+<p class="li l0">Example: type Scores = { [key: string]: number; }</p>
+<p class="li l0">Interview:</p>
+<p class="li l1">// ❌ Bad<br>type Bad = { [key: string]: string; age: number; // conflict };</p>
+<p class="li l1">Index signature forces all values same type</p>
+<figure><img loading="lazy" src="img/ts26/image4.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image5.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Index vs Record</p>
+<p class="li l1">Step 1:</p>
+<p class="li l2">type Scores = { [key: string]: number;};</p>
+<p class="li l2">👉 Meaning:  “Any key → value must be number”</p>
+<p class="li l1">Step 2: Now slightly improve thinking</p>
+<p class="li l2">“Not ANY key… only THESE keys”</p>
+<p class="li l3">type Students = "ravi" | "priya";</p>
+<p class="li l2">With index signature:</p>
+<figure><img loading="lazy" src="img/ts26/image6.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image7.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image8.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image9.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h4 id="common-errors">Common Errors:</h4>
+<p class="li l0">Type 'undefined' is not assignable</p>
+<p class="li l0">Problem:</p>
+<figure><img loading="lazy" src="img/ts26/image10.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Fix:</p>
+<figure><img loading="lazy" src="img/ts26/image11.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Object is possibly null</p>
+<figure><img loading="lazy" src="img/ts26/image12.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image13.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image14.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Property does not exist</p>
+<figure><img loading="lazy" src="img/ts26/image15.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image16.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Type mismatch</p>
+<p class="li l0">Runtime error (TS can't save you)</p>
+<figure><img loading="lazy" src="img/ts26/image17.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h4 id="using">using “?",   “!”  , “??” </h4>
+<p class="li l0">?. Optional Chaining</p>
+<p class="li l1">Use only if exists</p>
+<figure><img loading="lazy" src="img/ts26/image18.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">?? Nullish Coalescing</p>
+<p class="li l1">Give default if null/undefined : “If missing → use fallback”</p>
+<figure><img loading="lazy" src="img/ts26/image19.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Non-null Assertion	</p>
+<p class="li l1">“I guarantee it exists”</p>
+<p class="li l1">Example:</p>
+<figure><img loading="lazy" src="img/ts26/image20.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image21.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image22.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Interview Questions:</p>
+<p class="li l2">When will ?? trigger?</p>
+<figure><img loading="lazy" src="img/ts26/image23.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Why is ! dangerous? </p>
+<p class="li l3">Because:</p>
+<p class="li l4">It removes TypeScript safety </p>
+<p class="li l4">Can cause runtime crash</p>
+<p class="li l2">But if ! risk means why using it</p>
+<p class="li l3">Not recommended, avoid and use ?? or not null check, etc</p>
+<p class="li l0">Comparison:</p>
+<figure><img loading="lazy" src="img/ts26/image24.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h4 id="enum-vs-interface">Enum vs interface </h4>
+<h5 id="core-difference-remember-this-line">🔥 Core difference (remember this line)</h5>
+<p class="li l1">enum = set of fixed values (constants)</p>
+<p class="li l1"> interface = shape of an object</p>
+<h5 id="enum-vs-union">Enum vs Union:</h5>
+<figure><img loading="lazy" src="img/ts26/image25.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image26.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Modern TS prefers:<b> Union types instead of enum</b></p>
+<p class="li l2">No runtime code </p>
+<p class="li l2">Simpler</p>
+<h5 id="combine-enum-union">Combine ENUM &amp; UNION:</h5>
+<figure><img loading="lazy" src="img/ts26/image27.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h5 id="interview">Interview </h5>
+<figure><img loading="lazy" src="img/ts26/image28.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image29.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h4 id="tuple">Tuple</h4>
+<p class="li l1">Function return </p>
+<p class="li l2">For small internal functions → tuple is OK</p>
+<p class="li l2">For real-world models → object is better</p>
+<figure><img loading="lazy" src="img/ts26/image30.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image31.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="utility-types">Utility Types</h3>
+<h4 id="record">Record </h4>
+<p class="li l0">Record = don’t repeat keys, reuse keys</p>
+<p class="li l0">Record vs Index vs normal object:</p>
+<figure><img loading="lazy" src="img/ts26/image32.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Unknown Keys:</p>
+<p class="li l2">Use Index signature</p>
+<figure><img loading="lazy" src="img/ts26/image33.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Manual keys:</p>
+<figure><img loading="lazy" src="img/ts26/image34.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Keys from type:</p>
+<figure><img loading="lazy" src="img/ts26/image35.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">When to use?</p>
+<p class="li l1">When we have fixed keys</p>
+<p class="li l1">What is record:</p>
+<p class="li l2">Generic utility type for mapping keys to values.</p>
+<p class="li l1">Risk:</p>
+<p class="li l2">Doesn’t prevent runtime undefined access</p>
+<p class="li l1">Interface vs Record </p>
+<p class="li l2">Same:</p>
+<p class="li l3">Gives error for missing property or extra property</p>
+<figure><img loading="lazy" src="img/ts26/image36.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image37.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Difference</p>
+<p class="li l3">Supports dynamic keys:</p>
+<figure><img loading="lazy" src="img/ts26/image38.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image39.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image40.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h2 id="assertions">Assertions</h2>
+<h5 id="as">As</h5>
+<p class="li l1">Assertion = <b>“Trust me TypeScript, I know better”</b></p>
+<p class="li l1">What is this:</p>
+<p class="li l2">It overrides TypeScript’s inferred type without runtime checks. It should be used only when the developer has more knowledge than the compiler</p>
+<p class="li l1">Basic usage:</p>
+<figure><img loading="lazy" src="img/ts26/image41.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image42.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">When to use</p>
+<p class="li l1">When TS doesn’t know type but YOU know </p>
+<p class="li l1">API responses (loosely typed) </p>
+<p class="li l1">DOM access</p>
+<p class="li l1">Example:</p>
+<figure><img loading="lazy" src="img/ts26/image43.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Without As:</p>
+<figure><img loading="lazy" src="img/ts26/image44.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image45.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">That means:</p>
+<p class="li l3">Could be &lt;div&gt; </p>
+<p class="li l3">Could be &lt;span&gt; </p>
+<p class="li l3">Could be &lt;input&gt; </p>
+<p class="li l3">Could be null </p>
+<p class="li l2">👉 And HTMLElement does NOT have .value</p>
+<p class="li l1">With HTMLInputElement</p>
+<figure><img loading="lazy" src="img/ts26/image46.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image47.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h5 id="risks-but-there-are-2-hidden-risks">Risks: But there are 2 hidden risks</h5>
+<p class="li l0">Run time error: Element might NOT be input</p>
+<figure><img loading="lazy" src="img/ts26/image48.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image49.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Element might be null</p>
+<figure><img loading="lazy" src="img/ts26/image50.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h5 id="safer-alternatives-very-important">Safer alternatives (VERY IMPORTANT)</h5>
+<p class="li l1">Option 1: Type narrowing (BEST)</p>
+<figure><img loading="lazy" src="img/ts26/image51.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Option 2: Combine with null check</p>
+<figure><img loading="lazy" src="img/ts26/image52.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Option 3: Non-null assertion (shortcut)	</p>
+<figure><img loading="lazy" src="img/ts26/image53.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h5 id="as-any">As any</h5>
+<p class="li l0">migrating legacy code, not used often</p>
+<p class="li l0">When to use:</p>
+<p class="li l1">Disables TypeScript completely </p>
+<p class="li l1">Like writing plain JS</p>
+<p class="li l0">When acceptable (rare)</p>
+<p class="li l1">Quick debugging </p>
+<p class="li l1">Third-party bad typings</p>
+<h5 id="as-const">As const</h5>
+<p class="li l1">Why?</p>
+<p class="li l2">It prevents type widening by converting values to literal types and makes properties readonly. This helps in creating safer, more predictable code, especially for configs and union type derivation.</p>
+<p class="li l1">Freezes values → makes them <b>readonly + literal types</b></p>
+<figure><img loading="lazy" src="img/ts26/image54.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image55.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Real word example </p>
+<figure><img loading="lazy" src="img/ts26/image56.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image57.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h5 id="what-is-the-purpose-of-making-readonly-and-literal">What is the purpose of making readonly and literal with as const</h5>
+<p class="li l2">Prevent accidental changes	</p>
+<h5 id="example">Example:</h5>
+<figure><img loading="lazy" src="img/ts26/image58.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/ts26/image59.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">type ColumnKey = typeof COLUMN_KEYS[number];</p>
+<p class="li l1">Means:“Give me the type of any value inside this array”</p>
+<p class="li l1">array[number] = union of all elements</p>
+<h5 id="non-null-assertion">Non-null assertion</h5>
+<p class="li l0">Using “!”</p>
+<p class="li l1">It tells TypeScript to ignore null/undefined checks, but it does not add runtime safety</p>
+<p class="li l1">When to use:</p>
+<p class="li l2">Angular lifecycle guarantees</p>
+<p class="li l1">Avoid when</p>
+<p>❌ unsure data<br>❌ API responses</p>
+<p class="li l0">But why needed when ? or not null is there</p>
+<p class="li l1">When Crash is actually GOOD (fail fast)</p>
+<p class="li l1">Using ?. here is dangerous</p>
+<p class="li l2">If element missing → nothing happens. 👉 Bug gets hidden</p>
+<h5 id="common-erros-and-fix">Common erros and fix</h5>
+<h5 id="interview-questions">Interview Questions</h5>
+<p class="li l0">Const vs as const:</p>
+<p class="li l1">const → variable cannot be reassigned </p>
+<p class="li l1">as const → makes value deeply immutable + literal type</p>
+<h2 id="type-guards-narrowing">Type Guards, Narrowing</h2>
+<figure><img loading="lazy" src="img/ts26/image60.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<h3 id="instance-of">Instance of</h3>
+<h3 id="typeof">Typeof</h3>
+<p class="li l1"><b>Difference between type and interface?</b></p>
+<p class="li l2">Both define shapes. </p>
+<p class="li l2">Interface better for object contracts and extension. </p>
+<p class="li l2">Type better for unions, primitives, mapped types, aliases.</p>
+<h3 id="equality">Equality</h3>
+<h3 id="truthiness">Truthiness</h3>
+<h3 id="type-predicates">Type Predicates </h3>
+<h2 id="revisit-more-example-don-t-get-it-now">Revisit / more example / don’t get it now:</h2>
+<p class="li l0">Record</p>
+<p class="li l0">Array and methods</p>
+<p class="li l0">Never: Unable to understand</p>
+<p>Angular:</p>
+<p class="li l0">Components</p>
+<p class="li l0">Templates</p>
+<p class="li l0">Directives</p>
+<p class="li l0">RXJS</p>
+<p class="li l0">Forms</p>
+<p class="li l0">Signal / Http /</p>
+<p class="li l0">Project Understanding:</p>
+<p>2nd:</p>
+<p class="li l0">Performance</p>
+<p class="li l0">Best practices in angular web</p>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>

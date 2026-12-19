@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScript cheatsheets</title>
+<link rel="stylesheet" href="notes.css">
+</head>
+<body>
+<main class="doc notes">
+<header>
+  <p class="kicker">Angular quick refresh · 2025</p>
+  <h1>TypeScript cheatsheets</h1>
+  <p class="lede">Two TypeScript cheatsheets worked through with examples.</p>
+  <nav class="toc"><a href="#1-link-https-github-com-delprzemo-typescript-cheat">1. Link: https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file#Generics</a><a href="#2-link-https-devhints-io-typescript">2. Link: https://devhints.io/typescript</a></nav>
+</header>
+<h2 id="1-link-https-github-com-delprzemo-typescript-cheat">1. Link: https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file#Generics</h2>
+<p>Topics:</p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Types, variables and functions</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Basic variable types</a></p>
+<p class="li l1">Tuple</p>
+<p class="li l2">When to Use Object Instead?</p>
+<p class="li l3">Use object when you need named fields (better readability, flexible length).</p>
+<p class="li l3">Use tuple when:</p>
+<p class="li l4">Order matters</p>
+<p class="li l4">Length is fixed</p>
+<p class="li l1">Any</p>
+<p class="li l1">Enum:</p>
+<p class="li l2">Use cases:</p>
+<p class="li l3">Role of permission, theme modes</p>
+<p class="li l3">Status: Shipped, delivered, etc</p>
+<p class="li l3">Switch case</p>
+<p class="li l3">API status code</p>
+<p class="li l2">When not to use?</p>
+<p class="li l2">Enum Vs Union:</p>
+<figure><img loading="lazy" src="img/quick/image164.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Destructing and spread</a></p>
+<p class="li l1">let [first, second] = input or let [first, …<b>rest</b>] = input</p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Array functions</a></p>
+<p><b>Iteration &amp; Transformation</b></p>
+<p class="li l0">forEach() → run a function on each element.</p>
+<p class="li l0">map() → create a new array with transformed values.</p>
+<figure><img loading="lazy" src="img/quick/image165.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">filter() → return only elements matching a condition.</p>
+<p class="li l1">Filter vs Angular Pipe</p>
+<p class="li l2">For performance, prefer using a <b>pipe</b> if the filter is heavy</p>
+<p class="li l0">reduce() → accumulate to a single value (sum, object, etc.).</p>
+<p class="li l0">flatMap() → map and flatten in one go.</p>
+<p><b>Searching &amp; Checking</b></p>
+<p class="li l0">find() → get the <b>first matching element</b>.</p>
+<p class="li l0">findIndex() → get the index of the match.</p>
+<p class="li l0">some() → check if <b>any element</b> matches.</p>
+<p class="li l0">every() → check if <b>all elements</b> match.</p>
+<p class="li l1">Every vs foreach:</p>
+<p class="li l2">Use every() when you need to perform a boolean check on every element in an array and can stop the iteration early if a condition fails</p>
+<p class="li l2">Use forEach() when you need to execute a function for every element in an array and don't need to return a new array</p>
+<figure><img loading="lazy" src="img/quick/image166.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image167.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image168.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">includes() → check if array contains a value.</p>
+<p><b>Sorting &amp; Ordering</b></p>
+<p class="li l0">sort() → custom sorting (often used for UI lists).</p>
+<p class="li l0">reverse() → reverse order.</p>
+<p class="li l0">slice() → get a sub-array (non-mutating).</p>
+<p class="li l1">Slice vs map:</p>
+<p class="li l2">slice() and map() are both non-mutating array methods in JavaScript, but they are used for fundamentally different purposes. </p>
+<p class="li l2">slice() extracts a portion of an array, while map() transforms each element of an array</p>
+<p class="li l0">splice() → add/remove elements (mutates).</p>
+<p><b>Combining &amp; Restructuring</b></p>
+<p class="li l0">concat() → merge arrays.</p>
+<p class="li l0">join() → convert to string (useful for template display).</p>
+<p class="li l0">flat() → flatten nested arrays.</p>
+<p class="li l0">Spread operator [...a, ...b] (very common in Angular).</p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Functions</a></p>
+<p class="li l1">Named function , Anonymous function , Arrow function</p>
+<p class="li l2">Anonymous function:</p>
+<p class="li l3">Rare, used like const fun = function(){}</p>
+<p class="li l2">Names vs arrow function:</p>
+<p class="li l3">Main reason : Hoisting, readable  vs ‘this’ context</p>
+<p class="li l3"><b>Final Rule of Thumb</b></p>
+<p class="li l3">Named Functions</p>
+<p class="li l4">Best for reusable, testable, independent logic (<b>services, utilities, pipes</b>).</p>
+<p class="li l3">Arrow Functions</p>
+<p class="li l4">Best for callbacks, RxJS, event handlers, <b>async</b> tasks where ‘<b>this’</b> must stay bound</p>
+<p class="li l3">“<b>this</b>”</p>
+<figure><img loading="lazy" src="img/quick/image169.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3"><b>Hoisting</b> </p>
+<figure><img loading="lazy" src="img/quick/image170.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l4">So don’t call arrow function inside constructor. Call from ngOnInit.</p>
+<p class="li l1">Why const in function</p>
+<p class="li l2">Const makes sure the function <b>cannot be reassigned</b> accidentally</p>
+<figure><img loading="lazy" src="img/quick/image171.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Lexical scope</p>
+<p class="li l2">Or static scope	</p>
+<p class="li l2">Lexical scoping (or static scoping) determines a variable's scope based on its location in the source code, while dynamic scoping determines it based on the runtime calling sequence of functions</p>
+<p class="li l2">Below one is interesting:</p>
+<figure><img loading="lazy" src="img/quick/image172.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Classes</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Inheritance</a>	</p>
+<p class="li l1">Super:</p>
+<p class="li l2">To call parent class</p>
+<p class="li l2">Note:</p>
+<p class="li l3">Always call super() <b>before using this</b> in the child constructor</p>
+<p class="li l3">If the parent class has no constructor, super() isn’t needed.</p>
+<p class="li l2">Use case:</p>
+<p class="li l3">Base components with shared lifecycle or properties.</p>
+<p class="li l3">Base services with common HTTP logic</p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Accessors</a> [Getters, Setters]</p>
+<p class="li l1">Getters:</p>
+<p class="li l2"><b>What it does:</b> computed, read-only property accessed like a <b>field</b> </p>
+<p class="li l2">Use case:</p>
+<p class="li l3"><b>Simplified</b> <b>Template</b> Syntax: Getters can be accessed in Angular templates using standard property access syntax, making the template code cleaner and more readable compared to calling a method.</p>
+<figure><img loading="lazy" src="img/quick/image173.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image174.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">Encapsulation inside getter</p>
+<p class="li l1">Setters:</p>
+<p class="li l2">normalize/validate inputs; avoid heavy work</p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Abstract class</a></p>
+<p class="li l1">enforce required methods <b>and</b> share base behavior</p>
+<p class="li l1">When to use:</p>
+<p class="li l2">If you only need a shape (no shared code), use an interface. OR</p>
+<p class="li l2">Use abstract when you also provide reusable implementation.</p>
+<p class="li l1">Abstract vs interface:</p>
+<p class="li l2">If you only want to define the <b>shape</b> (no logic), use an <b>interface</b> instead of abstract</p>
+<p class="li l2">Use Abstract class for <b>base/shared logic</b></p>
+<p class="li l1">Rule of Thumb in Angular</p>
+<p class="li l2">Use extends → when you need to reuse logic (base component, base service).</p>
+<p class="li l2">Use implements → when you need to guarantee structure (lifecycle hooks, guards, resolvers, models).</p>
+<p class="li l2">Use abstract → when you want both: some shared code + some required contract (common in base services, base directives).</p>
+<p class="li l1"><b>Why abstract is not instantiable?</b></p>
+<p class="li l2">Because it may have incomplete methods (abstract ones) → TypeScript prevents you from creating a half-baked object.</p>
+<p class="li l1"><b>Extends without abstract: </b>When you just use extends, it means</p>
+<p class="li l2">Child gets all parent’s logic (methods, properties).</p>
+<p class="li l2">But child is not forced to override or add anything.</p>
+<p class="li l1">Abstract class without abstract method:</p>
+<p class="li l2">Optional to implement in child, but abstract method is mandatory to implement </p>
+<p class="li l0">Access Modifiers</p>
+<p class="li l1">Private</p>
+<p class="li l2">Template can’t access private. If the template needs it, make it public</p>
+<p class="li l2"><b>What it does:</b> restricts access to within the class (protected allows subclasses)</p>
+<p class="li l2">Use cases:</p>
+<p class="li l3">Hide implementation details (timers, subjects, caches).</p>
+<p class="li l3">Services: keep low-level pieces private, expose a clean API.</p>
+<p class="li l3">Components: keep helper methods private if they’re not used in templates.</p>
+<p class="li l1">Readonly</p>
+<p class="li l2">In Class: A readonly class property can be assigned a value when it is declared or within the class's constructor. Any subsequent attempts to reassign,errors</p>
+<figure><img loading="lazy" src="img/quick/image175.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">In Interfaces:	  requiring initialization upon object creation and preventing later modification</p>
+<figure><img loading="lazy" src="img/quick/image176.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l2">Use cases:</p>
+<p class="li l2">Const vs readonly:</p>
+<p class="li l3">For objects/arrays, const <b>only freezes the reference</b>, not contents</p>
+<figure><img loading="lazy" src="img/quick/image177.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l3">Angular usage</p>
+<p class="li l4">Use const:for local constants/variables inside components, services, utils.</p>
+<p class="li l4">Use readonly: for class-level immutability, especially DI services or modal properties</p>
+<figure><img loading="lazy" src="img/quick/image178.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Tip:</p>
+<p>For arrays: readonly items: ReadonlyArray&lt;Item&gt; to prevent push/splice.</p>
+<p class="li l0">Interface</p>
+<p class="li l1">With class</p>
+<p class="li l0">Static members</p>
+<p class="li l1"><b>What it does:</b> members live on the class, not instances.</p>
+<p class="li l1"><b>Use cases:</b></p>
+<p class="li l2">constants &amp; pure helpers that don’t need this</p>
+<p class="li l1">Why:</p>
+<p class="li l2"><b>No state needed</b> → creating an object is noise and cost.</p>
+<p class="li l2"><b>Memory</b> → one function on the class vs N copies on N instances</p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Interfaces</a></p>
+<p class="li l0">An <b>interface</b> defines a <b>shape (contract)</b> of an object or class.</p>
+<p class="li l0">Key Points:</p>
+<p class="li l1">Compile-time only (no runtime JS).</p>
+<p class="li l1">Describes properties, methods, and their types.</p>
+<p class="li l0">Features:</p>
+<p class="li l1">Optional: price?:number</p>
+<p class="li l1">Readonly</p>
+<p class="li l0">Function type interface:</p>
+<p class="li l1">describe the <b>signature of a function</b>:</p>
+<figure><img loading="lazy" src="img/quick/image179.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Interface with call signature:</p>
+<figure><img loading="lazy" src="img/quick/image180.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Index signature</a></p>
+<p class="li l1">Used when keys are dynamic</p>
+<figure><img loading="lazy" src="img/quick/image181.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Key idea:</p>
+<p class="li l2">Property names are not known in advance.</p>
+<p class="li l2">But you enforce that all values are the same type (string here).</p>
+<figure><img loading="lazy" src="img/quick/image182.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image183.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image184.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image185.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">With vs without index signature:</p>
+<figure><img loading="lazy" src="img/quick/image186.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image187.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">?? operator</p>
+<figure><img loading="lazy" src="img/quick/image188.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Interface Benefits</p>
+<p class="li l1">Type safety :</p>
+<p class="li l2"> If backend changes (email → mailId), TS will <b>error at compile time</b> instead of silent runtime bug</p>
+<figure><img loading="lazy" src="img/quick/image189.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Autocomplete in IDE<b>:</b></p>
+<p class="li l2"> When typing users[0]., you get suggestions (id, username, email)</p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Generics</a></p>
+<p class="li l0">Need?</p>
+<p class="li l1">Generics - For reusable components</p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Extending generics</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Enums</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Constant and computed enum members</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Reverse enum member</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Advanced types</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Types intersection and union</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Type guards</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Type aliases</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Conditional types</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Index types</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Infer</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Symbols</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Modules</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Namespaces</a></p>
+<p class="li l0"><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Ambient modules</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Decorators</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Generators</a></p>
+<p><a href="https://github.com/delprzemo/typescript-cheatsheet?tab=readme-ov-file" target="_blank" rel="noopener">Interview questions</a></p>
+<h2 id="2-link-https-devhints-io-typescript">2. Link: <a href="https://devhints.io/typescript" target="_blank" rel="noopener">https://devhints.io/typescript</a></h2>
+<p>Basic types: Tuple, union, never</p>
+<figure><img loading="lazy" src="img/quick/image190.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">A union type allows a variable to hold a value that can be one of several specified types</p>
+<p class="li l0">A tuple is a typed array with a fixed number of elements, where each element can have a specific, pre-defined type at a particular index. It represents an ordered list of elements with known types at each position</p>
+<p class="li l0">Use case: Union, Tuple</p>
+<figure><img loading="lazy" src="img/quick/image191.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image192.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Type Assertion</p>
+<p class="li l0"><b>Rule of Thumb</b></p>
+<p>✅ Use type assertion when:</p>
+<p class="li l0">Data shape is known at runtime (API, DOM, JSON).</p>
+<p class="li l0">TypeScript can’t infer automatically.</p>
+<p class="li l0">You’re certain about the type.</p>
+<p>❌ Avoid type assertion when:</p>
+<p class="li l0">You’re just bypassing errors instead of fixing real typing issues</p>
+<p class="li l0"><b>When to Use Type Assertion</b></p>
+<p class="li l0">When TypeScript <b>can’t infer the type</b>, but <b>you know it at runtime</b>.</p>
+<p class="li l0">Mostly for <b>API data, DOM elements, or Angular template refs</b></p>
+<figure><img loading="lazy" src="img/quick/image193.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0"><b>Use cases in Angular:</b></p>
+<p class="li l1">API response</p>
+<figure><img loading="lazy" src="img/quick/image194.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">DOM / Template Reference</p>
+<figure><img loading="lazy" src="img/quick/image195.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Union Narrowing</p>
+<figure><img loading="lazy" src="img/quick/image196.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0"><b>Simple Way to Remember:</b></p>
+<p>👉 “If TS doesn’t know, but I do, use as.”</p>
+<p class="li l1">If the <b>shape is fixed and known</b> → use <b>interfaces</b>.</p>
+<p class="li l1">If the <b>shape is dynamic but guaranteed at runtime</b> → use <b>type assertion (as)</b></p>
+<p class="li l0">In Angular projects:</p>
+<p class="li l1"><b>Interfaces</b> for most API responses (clean &amp; reusable).</p>
+<p class="li l1"><b>Type assertion</b> only for special cases (DOM, unknown data, narrowing).</p>
+<p class="li l0">But why? Need</p>
+<p class="li l1">you can assert its type to regain type safety and get intelligent autocompletion</p>
+<p class="li l0">Error and fix:</p>
+<figure><img loading="lazy" src="img/quick/image197.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Reason:</p>
+<figure><img loading="lazy" src="img/quick/image198.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image199.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image200.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Reason:</p>
+<figure><img loading="lazy" src="img/quick/image201.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image202.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<figure><img loading="lazy" src="img/quick/image203.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Type Alias:</p>
+<p class="li l0">What is this:</p>
+<p class="li l1">A <b>type alias</b> gives a name to a type</p>
+<p class="li l1">It’s like creating a shorthand for <b>unions, primitives, objects, functions, or complex combos</b></p>
+<figure><img loading="lazy" src="img/quick/image204.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Type Alias vs Interface:</p>
+<p class="li l1"><b>Interfaces</b>: mainly for object shapes and class contracts.</p>
+<p class="li l1"><b>Type aliases</b> : more flexible: unions, primitives, tuples, mapped types.</p>
+<figure><img loading="lazy" src="img/quick/image205.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Use cases</p>
+<p class="li l1">Union type, API status</p>
+<figure><img loading="lazy" src="img/quick/image206.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Reusable API models</p>
+<figure><img loading="lazy" src="img/quick/image207.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Tuple Type</p>
+<figure><img loading="lazy" src="img/quick/image208.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Function Signature</p>
+<figure><img loading="lazy" src="img/quick/image209.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l1">Type Alias Vs Interface:</p>
+<p class="li l1">Need?:</p>
+<p class="li l2">Reusability</p>
+<figure><img loading="lazy" src="img/quick/image210.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Intersection</p>
+<p class="li l0">Combines multiple types</p>
+<figure><img loading="lazy" src="img/quick/image211.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p>Function type:</p>
+<p class="li l0">Function type</p>
+<figure><img loading="lazy" src="img/quick/image212.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Interface with call signature:</p>
+<figure><img loading="lazy" src="img/quick/image180.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<p class="li l0">Function type vs interface with call signature</p>
+<p class="li l1"><b>Almost same </b></p>
+<p>Generics:</p>
+<p class="li l0">Generics:</p>
+<p class="li l1">Generics give you compile-time guarantees and reuse without unsafe casts</p>
+<p class="li l0">Generics VS Type assertion(as):</p>
+<p class="li l1">With as, you cast at every call site.</p>
+<p class="li l1">With a generic, you declare the logic once; callers get correct types automatically</p>
+<p class="li l0">Other: Type assertion vs Interface</p>
+<p>Type Extraction:</p>
+<figure><img loading="lazy" src="img/quick/image213.png" alt="screenshot" onerror="this.parentNode.className='noimg';this.remove()"></figure>
+<footer>Personal study notes, converted from my own documents by tools/docx-to-notes.js. Raw and unpolished on purpose.</footer>
+</main>
+</body>
+</html>
